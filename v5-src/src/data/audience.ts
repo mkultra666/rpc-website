@@ -16,13 +16,14 @@ import { PAST_EVENTS } from './pastEvents'
 
 export type Channel = 'instagram' | 'historias' | 'tiktok' | 'rrpp' | 'qr' | 'directo'
 
+/** Colores validados para fondo oscuro (paleta de referencia de dataviz, orden fijo) */
 export const CHANNELS: { id: Channel; label: string; color: string }[] = [
-  { id: 'instagram', label: 'Instagram · feed', color: '#F141D2' },
-  { id: 'historias', label: 'Historias', color: '#B46CFF' },
-  { id: 'tiktok', label: 'TikTok', color: '#3DE0FF' },
-  { id: 'rrpp', label: 'RRPP', color: '#FFB627' },
-  { id: 'qr', label: 'Flyer QR', color: '#B6FF3B' },
-  { id: 'directo', label: 'Directo', color: '#8EA3B8' },
+  { id: 'instagram', label: 'Instagram · feed', color: '#338ced' },
+  { id: 'historias', label: 'Historias', color: '#e76624' },
+  { id: 'tiktok', label: 'TikTok', color: '#00a888' },
+  { id: 'rrpp', label: 'RRPP', color: '#d28e05' },
+  { id: 'qr', label: 'Flyer QR', color: '#e24d8b' },
+  { id: 'directo', label: 'Directo', color: '#0aac23' },
 ]
 
 export interface Area { name: string; zone: 'CABA' | 'GBA' | 'Interior'; lat: number; lon: number; w: number }

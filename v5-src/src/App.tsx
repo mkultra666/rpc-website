@@ -11,6 +11,10 @@ import Checkout from './pages/pista/Checkout'
 import { Accesos, GiftCards, Merch, Reventa } from './pages/pista/Extras'
 import { Archivo, Historia, Sets } from './pages/pista/Media'
 import Sistema from './pages/Sistema'
+import BackstageLayout from './components/layout/Backstage'
+import Inicio, { Actividad } from './pages/backstage/Inicio'
+import Ventas from './pages/backstage/Ventas'
+import Puerta, { Pantalla } from './pages/backstage/Puerta'
 import PrimeraVez from './pages/pista/PrimeraVez'
 import { Beneficios, Billetera, Comunidad, Exclusivo, MisFotos, Pasaporte, Preferencias, TribuLayout } from './pages/tribu/Tribu'
 
@@ -46,6 +50,14 @@ export default function App() {
               <Route path="preferencias" element={<Preferencias />} />
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
+          </Route>
+          <Route path="backstage/pantalla" element={<Pantalla />} />
+          <Route path="backstage" element={<BackstageLayout />}>
+            <Route index element={<Inicio />} />
+            <Route path="ventas" element={<Ventas />} />
+            <Route path="puerta" element={<Puerta />} />
+            <Route path="actividad" element={<Actividad />} />
+            <Route path="*" element={<div className="text-muted">Módulo en construcción.</div>} />
           </Route>
         </Routes>
       </Suspense>
