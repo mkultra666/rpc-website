@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
-import { ArrowUpRight, Lock, Play, Sparkles } from 'lucide-react'
+import { ArrowUpRight, Heart, Lock, Play, Sparkles } from 'lucide-react'
 import { PARTY_BRANDS, brandBySlug, brandFullName } from '../../data/brands'
 import { eventById } from '../../data/events'
 import { GALLERY } from '../../data/gallery'
@@ -165,6 +165,19 @@ export default function Home() {
           ))}
         </div>
       </div>
+
+      {/* primera vez */}
+      <section className="mx-auto max-w-[1400px] px-[clamp(14px,4vw,56px)] pt-4">
+        <Link to="/primera-vez" className="group relative isolate grid items-center gap-6 overflow-hidden border border-[rgba(157,255,0,.45)] p-6 md:grid-cols-[1fr_auto] md:p-10">
+          <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_0%_100%,rgba(157,255,0,.16),transparent_55%)]" />
+          <div>
+            <span className="mono flex items-center gap-2 text-[11px] tracking-[.2em] text-lime uppercase"><Heart size={13} /> ¿Sos nuevo/a?</span>
+            <div className="display mt-3 text-[clamp(34px,5.4vw,68px)]">¿Nunca viniste?<br /><span className="text-lime">¿Qué es el psytrance?</span></div>
+            <p className="mt-4 max-w-[52ch] text-[#C2D2E2]">Todos tuvimos una primera noche. Te contamos qué es, cómo es una fiesta, qué traer y cuál es la tuya, en 3 preguntas.</p>
+          </div>
+          <span className="mono flex items-center gap-2 bg-lime px-6 py-4 text-xs font-semibold tracking-[.14em] text-ink uppercase transition group-hover:gap-4">Empezá por acá <ArrowUpRight size={16} /></span>
+        </Link>
+      </section>
 
       <section className="mx-auto max-w-[1400px] px-[clamp(14px,4vw,56px)] py-14">
         <SectionHead n="01" title="Lo que viene" eyebrow={`${events.length} fechas · ene — abr 2027`} />

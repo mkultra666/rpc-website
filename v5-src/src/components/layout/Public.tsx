@@ -10,6 +10,7 @@ import { SETS, scEmbed } from '../../data/sets'
 import { asset } from '../../lib/assets'
 
 const LINKS = [
+  { to: '/primera-vez', label: '¿Primera vez?' },
   { to: '/agenda', label: 'Agenda' },
   { to: '/fiestas', label: 'Las fiestas' },
   { to: '/sets', label: 'Sets' },
@@ -81,6 +82,7 @@ function Footer() {
           <span className="eyebrow mb-1">La pista</span>
           <Link to="/agenda" className="hover:text-acc">Agenda</Link>
           <Link to="/fiestas" className="hover:text-acc">Las fiestas</Link>
+          <Link to="/primera-vez" className="text-acc2 hover:text-acc">¿Primera vez?</Link>
           <Link to="/sets" className="hover:text-acc">Sets</Link>
           <Link to="/archivo" className="hover:text-acc">Archivo visual</Link>
           <Link to="/historia" className="hover:text-acc">Treinta años</Link>

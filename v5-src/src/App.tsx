@@ -11,6 +11,8 @@ import Checkout from './pages/pista/Checkout'
 import { Accesos, GiftCards, Merch, Reventa } from './pages/pista/Extras'
 import { Archivo, Historia, Sets } from './pages/pista/Media'
 import Sistema from './pages/Sistema'
+import PrimeraVez from './pages/pista/PrimeraVez'
+import { Beneficios, Billetera, Comunidad, Exclusivo, MisFotos, Pasaporte, Preferencias, TribuLayout } from './pages/tribu/Tribu'
 
 export default function App() {
   useLiveEngine()
@@ -33,6 +35,16 @@ export default function App() {
             <Route path="archivo" element={<Archivo />} />
             <Route path="historia" element={<Historia />} />
             <Route path="sistema" element={<Sistema />} />
+            <Route path="primera-vez" element={<PrimeraVez />} />
+            <Route path="tribu" element={<TribuLayout />}>
+              <Route index element={<Billetera />} />
+              <Route path="pasaporte" element={<Pasaporte />} />
+              <Route path="beneficios" element={<Beneficios />} />
+              <Route path="fotos" element={<MisFotos />} />
+              <Route path="exclusivo" element={<Exclusivo />} />
+              <Route path="comunidad" element={<Comunidad />} />
+              <Route path="preferencias" element={<Preferencias />} />
+            </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>
