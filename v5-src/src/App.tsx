@@ -1,4 +1,7 @@
 import { Suspense } from 'react'
+import { MotionConfig } from 'framer-motion'
+import { useLocation } from 'react-router'
+import { TourButton, TourOverlay } from './tour/Tour'
 import { Navigate, Route, Routes } from 'react-router'
 import PublicLayout from './components/layout/Public'
 import { Toaster } from './components/widgets'
@@ -23,8 +26,9 @@ import { Beneficios, Billetera, Comunidad, Exclusivo, MisFotos, Pasaporte, Prefe
 
 export default function App() {
   useLiveEngine()
+  const loc = useLocation()
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Suspense fallback={<div className="grid min-h-svh place-items-center mono text-xs text-muted">Cargando…</div>}>
         <Routes>
           <Route element={<PublicLayout />}>
@@ -68,7 +72,9 @@ export default function App() {
         </Routes>
       </Suspense>
       <Toaster />
-    </>
+      {!loc.pathname.startsWith('/backstage/pantalla') && <TourButton />}
+      <TourOverlay />
+    </MotionConfig>
   )
 }
 

@@ -31,7 +31,7 @@ export function KpiRow() {
       <Stat label="Ingresos por entradas" value={moneyShort(k.revenue)} sub="sin cargo por servicio" />
       <Stat label="% de aforo" value={pct(k.pctCap)} sub={<span className="block h-1 bg-white/10"><span className="block h-1 bg-acc" style={{ width: pct(Math.min(1, k.pctCap)) }} /></span>} />
       <Stat label="Ticket promedio" value={money(k.avg)} sub="por entrada" />
-      <Stat label="Ritmo · últimas 24 h" value={<span className="flex items-center gap-2">+{num(k.last24)}<span className="pulse-dot" /></span>} sub="entradas vendidas" />
+      <div className="col-span-2 lg:col-span-1"><Stat label="Ritmo · últimas 24 h" value={<span className="flex items-center gap-2">+{num(k.last24)}<span className="pulse-dot" /></span>} sub="entradas vendidas" /></div>
     </div>
   )
 }

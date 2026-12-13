@@ -167,3 +167,13 @@ html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+/* resaltado del tour */
+.tour-focus { outline: 2px solid var(--acc); outline-offset: 6px; animation: tourPulse 1.6s ease-in-out infinite; position: relative; z-index: 5; }
+@keyframes tourPulse { 50% { outline-offset: 12px; outline-color: rgba(var(--acc-rgb), .35); } }
+
+/* link para saltar al contenido */
+.skip { position: absolute; left: 8px; top: -60px; z-index: 999; background: var(--acc); color: var(--color-ink); padding: 10px 14px; font-family: var(--font-mono); font-size: 12px; }
+.skip:focus { top: 8px; }
+
+select option { background: #07101D; color: #F7FBFF; }

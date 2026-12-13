@@ -157,10 +157,11 @@ export default function PublicLayout() {
   const loc = useLocation()
   return (
     <div className="grain min-h-svh">
+      <a href="#contenido" className="skip" onClick={(e) => { e.preventDefault(); document.getElementById('contenido')?.focus() }}>Saltar al contenido</a>
       <ChromeGrid />
       <Cursor />
       <Nav />
-      <motion.main key={loc.pathname} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}>
+      <motion.main id="contenido" tabIndex={-1} className="outline-none" key={loc.pathname} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}>
         <Outlet />
       </motion.main>
       <Footer />

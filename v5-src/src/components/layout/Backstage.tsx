@@ -175,10 +175,10 @@ export default function BackstageLayout() {
         <div className="min-w-0 flex-1">
           {/* barra superior */}
           <header className="sticky top-0 z-40 flex flex-wrap items-center gap-2 border-b border-line bg-ink/85 px-3 py-2.5 backdrop-blur-xl sm:px-5">
-            <Link to="/backstage" className="lg:hidden"><RpcLogo small /></Link>
-            <label className="relative flex items-center" data-tour="event-select">
+            <Link to="/backstage" className="hidden sm:block lg:hidden"><RpcLogo small /></Link>
+            <label className="relative flex min-w-0 flex-1 items-center sm:flex-none" data-tour="event-select">
               <span className="pointer-events-none absolute left-3 size-2.5 rounded-full" style={{ background: b.c }} />
-              <select value={ev.id} onChange={(e) => setEvent(e.target.value)} aria-label="Evento" className="mono appearance-none border border-line bg-ink-2 py-2.5 pr-8 pl-7 text-[11px] tracking-[.08em] uppercase outline-none hover:border-acc">
+              <select value={ev.id} onChange={(e) => setEvent(e.target.value)} aria-label="Evento" className="mono w-full min-w-0 appearance-none truncate border border-line bg-ink-2 py-2.5 pr-8 pl-7 text-[11px] tracking-[.08em] uppercase outline-none hover:border-acc">
                 {EVENTS.map((e) => <option key={e.id} value={e.id}>{e.name} · {shortDate(new Date(e.date))}</option>)}
                 {drafts.map((d) => <option key={d.id} disabled value={d.id}>{d.name} (borrador)</option>)}
               </select>
@@ -191,7 +191,7 @@ export default function BackstageLayout() {
               <ChevronDown size={13} className="pointer-events-none absolute right-2.5 text-muted" />
             </label>
             <button onClick={() => setK(true)} className="mono ml-auto hidden items-center gap-2 border border-line px-3 py-2.5 text-[11px] text-muted hover:border-acc md:flex"><Search size={14} /> Buscar <kbd className="ml-4 border border-line px-1.5 text-[9.5px]">⌘K</kbd></button>
-            <button onClick={() => setK(true)} className="ml-auto grid size-10 place-items-center border border-line md:hidden" aria-label="Buscar"><Search size={16} /></button>
+            <button onClick={() => setK(true)} className="grid size-10 shrink-0 place-items-center border border-line md:hidden" aria-label="Buscar"><Search size={16} /></button>
             <Bellx />
             <div className="relative">
               <button onClick={() => setMenu((m) => !m)} className="flex items-center gap-2 border border-line py-1 pr-2 pl-1 hover:border-acc" aria-expanded={menu} aria-label="Menú de usuario">

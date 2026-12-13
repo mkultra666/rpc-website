@@ -26,8 +26,9 @@ interface BtnProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 export function Btn({ variant = 'primary', size = 'md', to, href, icon, className = '', children, ...rest }: BtnProps) {
   const cls = `inline-flex items-center justify-center gap-2 mono font-semibold uppercase tracking-[.14em] transition disabled:opacity-40 ${VARIANTS[variant]} ${SIZES[size]} ${className}`
   const inner = <>{icon}{children}</>
-  if (to) return <Link to={to} className={cls}>{inner}</Link>
-  if (href) return <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>{inner}</a>
+  const tour = (rest as Record<string, unknown>)['data-tour'] as string | undefined
+  if (to) return <Link to={to} className={cls} data-tour={tour}>{inner}</Link>
+  if (href) return <a href={href} target="_blank" rel="noopener noreferrer" className={cls} data-tour={tour}>{inner}</a>
   return <button className={cls} {...rest}>{inner}</button>
 }
 
