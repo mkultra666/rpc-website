@@ -1,4 +1,4 @@
-import { Suspense } from 'react'
+import { lazy, Suspense } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { useLocation } from 'react-router'
 import { TourButton, TourOverlay } from './tour/Tour'
@@ -13,14 +13,16 @@ import Evento from './pages/pista/Evento'
 import Checkout from './pages/pista/Checkout'
 import { Accesos, GiftCards, Merch, Reventa } from './pages/pista/Extras'
 import { Archivo, Historia, Sets } from './pages/pista/Media'
-import Sistema from './pages/Sistema'
-import BackstageLayout from './components/layout/Backstage'
-import Inicio, { Actividad } from './pages/backstage/Inicio'
-import Ventas from './pages/backstage/Ventas'
-import Produccion from './pages/backstage/Produccion'
-import Finanzas from './pages/backstage/Finanzas'
-import Ezpost from './pages/backstage/Ezpost'
-import Puerta, { Pantalla } from './pages/backstage/Puerta'
+const Sistema = lazy(() => import('./pages/Sistema'))
+const BackstageLayout = lazy(() => import('./components/layout/Backstage'))
+const Inicio = lazy(() => import('./pages/backstage/Inicio'))
+const Actividad = lazy(() => import('./pages/backstage/Inicio').then((m) => ({ default: m.Actividad })))
+const Ventas = lazy(() => import('./pages/backstage/Ventas'))
+const Produccion = lazy(() => import('./pages/backstage/Produccion'))
+const Finanzas = lazy(() => import('./pages/backstage/Finanzas'))
+const Ezpost = lazy(() => import('./pages/backstage/Ezpost'))
+const Puerta = lazy(() => import('./pages/backstage/Puerta'))
+const Pantalla = lazy(() => import('./pages/backstage/Puerta').then((m) => ({ default: m.Pantalla })))
 import PrimeraVez from './pages/pista/PrimeraVez'
 import { Beneficios, Billetera, Comunidad, Exclusivo, MisFotos, Pasaporte, Preferencias, TribuLayout } from './pages/tribu/Tribu'
 

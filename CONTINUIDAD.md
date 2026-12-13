@@ -35,6 +35,20 @@ se eliminaron del árbol de trabajo por decisión del usuario (2026-09-17),
 pero quedan recuperables desde el historial de git si hicieran falta —
 están en el commit `6a163c5`.
 
+### V5 · RPC OS (demo para socios, 2026-12-13)
+
+Versión nueva e **independiente**: la V4 no se tocó y sigue siendo la que
+abre `index.html`. La V5 es una demo navegable con datos de ejemplo, en tres
+capas: La Pista (público), La Tribu (cuenta del raver) y El Backstage
+(panel de los 4 socios, con ezpost integrado). Suma la sección
+**¿Primera vez?** para quien nunca vino o no conoce el psytrance.
+
+- Código: `v5-src/` (Vite + React + TypeScript). Ver `v5-src/README.md`.
+- Publicado: carpeta `v5/` → https://mkultra666.github.io/rpc-website/v5/
+- Usa las imágenes y videos de `assets/` (compartidos con la V4).
+- Cambia los colores de tres marcas respecto de la V4 (Temple violeta,
+  Get Out verde ácido, Open to Close blanco y rojo), según el brief v5.
+
 ---
 
 ## Estructura del V4
