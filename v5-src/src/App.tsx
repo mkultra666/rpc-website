@@ -16,6 +16,7 @@ import Inicio, { Actividad } from './pages/backstage/Inicio'
 import Ventas from './pages/backstage/Ventas'
 import Produccion from './pages/backstage/Produccion'
 import Finanzas from './pages/backstage/Finanzas'
+import Ezpost from './pages/backstage/Ezpost'
 import Puerta, { Pantalla } from './pages/backstage/Puerta'
 import PrimeraVez from './pages/pista/PrimeraVez'
 import { Beneficios, Billetera, Comunidad, Exclusivo, MisFotos, Pasaporte, Preferencias, TribuLayout } from './pages/tribu/Tribu'
@@ -60,6 +61,7 @@ export default function App() {
             <Route path="puerta" element={<Puerta />} />
             <Route path="produccion" element={<Produccion />} />
             <Route path="finanzas" element={<Finanzas />} />
+            <Route path="ezpost" element={<Ezpost />} />
             <Route path="actividad" element={<Actividad />} />
             <Route path="*" element={<div className="text-muted">Módulo en construcción.</div>} />
           </Route>
