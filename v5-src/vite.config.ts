@@ -44,6 +44,14 @@ function repoAssets(): Plugin {
   }
 }
 
+/**
+ * Cada build lleva un sello propio en los nombres de archivo. Así, aunque la
+ * caché de GitHub Pages se quede con una copia vieja (o vacía) de un deploy
+ * anterior, la versión nueva siempre pide archivos con nombres que nunca
+ * existieron antes.
+ */
+const BUILD = Date.now().toString(36)
+
 export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss(), repoAssets()],
@@ -51,6 +59,13 @@ export default defineConfig({
     outDir: '../v5',
     emptyOutDir: true,
     assetsDir: 'app',
+    rollupOptions: {
+      output: {
+        entryFileNames: `app/[name]-[hash]-${BUILD}.js`,
+        chunkFileNames: `app/[name]-[hash]-${BUILD}.js`,
+        assetFileNames: `app/[name]-[hash]-${BUILD}[extname]`,
+      },
+    },
     chunkSizeWarningLimit: 1500,
   },
   server: { port: 5175 },
