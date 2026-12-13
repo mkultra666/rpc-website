@@ -440,7 +440,7 @@ export const useDemo = create<State>()(
       resetDemo: () => set({ ...initial() }),
     }),
     {
-      name: 'rpc-os-v5',
+      name: 'rpc-os-v5.1',
       version: 1,
       partialize: (s) => {
         const { tour: _t, ...rest } = s

@@ -43,8 +43,8 @@ misma estructura (el sitio pide las imágenes en `../assets/`).
 
 ## Cómo mostrarla
 
-Tocá el botón **Tour** (abajo a la derecha). Son 11 pasos que navegan solos,
-preparan cada pantalla y resaltan lo importante. Se maneja con las flechas
+Tocá **Tour guiado** (abajo a la derecha; la primera vez aparece una invitación). Son 13 pasos que navegan solos,
+preparan cada pantalla y resaltan lo importante. Arranca sin sesión: en "Entrá a la tribu" y "Entrá al backstage" se toca el botón de login resaltado y el tour sigue solo. Se maneja con las flechas
 del teclado; `Esc` lo cierra.
 
 Atajos útiles:

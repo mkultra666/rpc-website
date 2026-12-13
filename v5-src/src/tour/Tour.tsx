@@ -1,40 +1,78 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronLeft, ChevronRight, Play, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, LogIn, Play, X } from 'lucide-react'
 import { useDemo } from '../store/demo'
 
 /**
  * MODO PRESENTACIÓN — recorrido guiado para mostrarle la demo a los socios.
  * Cada paso navega, prepara el estado (login, evento, rol) y resalta un bloque.
  */
-interface Step { to: string; title: string; text: string; focus?: string; prep?: () => void }
+interface Step {
+  to: string
+  title: string
+  text: string
+  focus?: string
+  prep?: () => void
+  /** paso de login: el tour espera que la persona toque el botón y avanza solo */
+  waitFor?: () => boolean
+}
 
 const S = () => useDemo.getState()
 
 export const STEPS: Step[] = [
-  { to: '/', title: 'La pista', text: 'Treinta años de pista. Así llega el público desde Instagram: el flyer, la cuenta regresiva y un botón para comprar.', focus: 'hero-cta', prep: () => S().logoutRaver() },
+  { to: '/', title: 'La pista', text: 'Treinta años de pista. Así llega el público desde Instagram: el flyer, la cuenta regresiva y un botón para comprar.', focus: 'hero-cta' },
   { to: '/primera-vez', title: '¿Primera vez?', text: 'Para el que nunca vino: qué es el psytrance, cómo es una noche y qué fiesta es para vos, en tres preguntas.' },
   { to: '/evento/tr-ene27', title: 'La ficha', text: 'Tandas en vivo: quedan pocas, el número baja solo y cada compra aparece acá. Lineup con preview del set.', focus: 'tiers' },
   { to: '/checkout/tr-ene27?tier=gral-1&qty=2', title: 'La compra', text: 'Dos pasos. Entradas nominales, cero cargo por servicio y el QR de cada amigo por WhatsApp.' },
-  { to: '/tribu', title: 'La billetera', text: 'El QR vive en el celu y funciona sin señal. Nada de capturas ni reventas truchas.', focus: 'wallet', prep: () => S().loginRaver() },
-  { to: '/tribu/pasaporte', title: 'El pasaporte', text: 'Un sello por noche, logros y niveles. Tocá "Escanear sello demo" en Get Out of the City.', focus: 'unlock-stamp', prep: () => S().loginRaver() },
-  { to: '/backstage', title: 'El backstage', text: 'Cuatro roles, los mismos datos. Dirección ve todo; cada socio ve lo suyo.', focus: 'alerts', prep: () => { S().loginAdmin('direccion'); S().setEvent('magic-feb27') } },
+  { to: '/tribu', title: 'Entrá a la tribu', text: 'Así entra el raver: sin contraseña, con link al mail, Google o código por WhatsApp. Tocá "Entrar como raver demo".', focus: 'raver-demo', prep: () => S().logoutRaver(), waitFor: () => S().raverIn },
+  { to: '/tribu', title: 'La billetera', text: 'El QR vive en el celu y funciona sin señal. Nada de capturas ni reventas truchas.', focus: 'wallet', prep: () => { if (!S().raverIn) S().loginRaver() } },
+  { to: '/tribu/pasaporte', title: 'El pasaporte', text: 'Un sello por noche, logros y niveles. Tocá "Escanear sello demo" en Get Out of the City.', focus: 'unlock-stamp', prep: () => { if (!S().raverIn) S().loginRaver() } },
+  { to: '/backstage', title: 'Entrá al backstage', text: 'El panel interno de los cuatro socios. Cada rol ve lo suyo. Tocá "Dirección", que ve todo.', focus: 'login-direccion', prep: () => S().logoutAdmin(), waitFor: () => S().role !== null },
+  { to: '/backstage', title: 'El backstage', text: 'Cuatro roles, los mismos datos. Alertas, las seis fechas y la actividad del equipo en vivo.', focus: 'alerts', prep: () => { if (!S().role) S().loginAdmin('direccion'); S().setEvent('magic-feb27') } },
   { to: '/backstage/ventas', title: 'Ventas', text: 'Magic contra la edición anterior, pronóstico de sold out y cuándo abrir la 2ª tanda. Todo se mueve en vivo.', focus: 'curve', prep: () => { S().loginAdmin('direccion'); S().setEvent('magic-feb27') } },
   { to: '/backstage/ezpost', title: 'ezpost', text: 'Tocá "Generar campaña": flyer, historia, copy, reel y WhatsApp con el manual de marca, en segundos.', focus: 'ezpost-generate', prep: () => { S().loginAdmin('direccion'); S().setEvent('temple-mar27') } },
   { to: '/backstage/produccion', title: 'Producción', text: 'Cada fecha es un proyecto de −60 a −1. Lo atrasado se marca en rojo y se avisa por WhatsApp.', focus: 'kanban', prep: () => { S().loginAdmin('direccion'); S().setEvent('magic-feb27') } },
   { to: '/backstage/puerta', title: 'La puerta', text: 'La noche: escaneá y la pantalla se pone verde, amarilla o roja. Funciona sin conexión.', focus: 'door', prep: () => { S().loginAdmin('direccion'); S().setEvent('tr-ene27') } },
 ]
 
+/** Arranca el tour desde cero: sin sesión de raver ni de backstage. */
+export function startTour() {
+  S().logoutRaver()
+  S().logoutAdmin()
+  S().setTour(0)
+}
+
+const INVITE_KEY = 'rpc-os-tour-invite'
+
 export function TourButton() {
-  const { tour, setTour } = useDemo()
+  const { tour } = useDemo()
+  const [invite, setInvite] = useState(() => !localStorage.getItem(INVITE_KEY))
+  const close = () => { localStorage.setItem(INVITE_KEY, '1'); setInvite(false) }
   if (tour !== null) return null
   return (
-    <motion.button initial={{ scale: 0 }} animate={{ scale: 1 }} whileHover={{ scale: 1.05 }} onClick={() => setTour(0)}
-      className="mono fixed right-4 bottom-[74px] z-[90] flex items-center gap-2 rounded-full border border-line-2 bg-ink-2/90 px-4 py-2.5 text-[10.5px] font-semibold tracking-[.16em] uppercase shadow-xl backdrop-blur-xl hover:border-acc"
-      aria-label="Empezar el tour de la demo">
-      <Play size={12} fill="currentColor" className="text-acc" /> Tour
-    </motion.button>
+    <>
+      <AnimatePresence>
+        {invite && (
+          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 30 }} transition={{ delay: 1.2 }}
+            className="fixed right-4 bottom-[126px] z-[91] w-[min(340px,calc(100vw-32px))] border border-acc bg-ink-2/95 p-5 shadow-[0_20px_80px_-10px_rgba(0,0,0,.9)] backdrop-blur-xl" role="dialog" aria-label="Invitación al recorrido">
+            <button onClick={close} aria-label="Cerrar" className="absolute top-3 right-3 text-muted hover:text-paper"><X size={16} /></button>
+            <span className="mono text-[10px] tracking-[.18em] text-acc uppercase">RPC OS · demo</span>
+            <div className="mt-1 text-xl leading-tight font-black uppercase">¿Primera vez acá?</div>
+            <p className="mt-2 text-sm text-[#C2D2E2]">Hacé el recorrido guiado: el sitio público, la cuenta del raver y el backstage de los socios, en 13 pasos.</p>
+            <div className="mt-4 flex items-center gap-3">
+              <button onClick={() => { close(); startTour() }} className="mono flex items-center gap-2 bg-acc px-4 py-2.5 text-[10.5px] font-semibold tracking-[.14em] text-ink uppercase"><Play size={12} fill="currentColor" /> Empezar el tour</button>
+              <button onClick={close} className="mono text-[10.5px] tracking-[.14em] text-muted uppercase hover:text-paper">Ahora no</button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <motion.button initial={{ scale: 0 }} animate={{ scale: 1 }} whileHover={{ scale: 1.05 }} onClick={() => { close(); startTour() }}
+        className="mono fixed right-4 bottom-[74px] z-[90] flex items-center gap-2 rounded-full border border-line-2 bg-ink-2/90 px-4 py-2.5 text-[10.5px] font-semibold tracking-[.16em] uppercase shadow-xl backdrop-blur-xl hover:border-acc"
+        aria-label="Empezar el tour de la demo">
+        <Play size={12} fill="currentColor" className="text-acc" /> Tour guiado
+      </motion.button>
+    </>
   )
 }
 
@@ -55,6 +93,15 @@ export function TourOverlay() {
     }, 700)
     return () => { clearTimeout(t); el?.classList.remove('tour-focus') }
   }, [tour])
+
+  // pasos de login: cuando la persona toca el botón, el tour sigue solo
+  const raverIn = useDemo((s) => s.raverIn)
+  const role = useDemo((s) => s.role)
+  useEffect(() => {
+    if (tour === null || !step?.waitFor || !step.waitFor()) return
+    const t = setTimeout(() => setTour(Math.min(STEPS.length - 1, tour + 1)), 900)
+    return () => clearTimeout(t)
+  }, [raverIn, role, tour])
 
   useEffect(() => {
     if (tour === null) return
@@ -83,6 +130,7 @@ export function TourOverlay() {
               <motion.div key={tour} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }}>
                 <div className="text-2xl font-black tracking-tight uppercase">{step.title}</div>
                 <p className="mt-1 text-sm text-[#C2D2E2]">{step.text}</p>
+                {step.waitFor && <p className="mono mt-2 flex items-center gap-1.5 text-[10.5px] tracking-[.12em] text-acc uppercase"><LogIn size={12} /> Tocá el botón resaltado y seguimos solos</p>}
               </motion.div>
             </AnimatePresence>
             <div className="mt-4 flex items-center justify-between gap-2">
