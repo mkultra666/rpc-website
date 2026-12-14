@@ -12,7 +12,34 @@ Aires con 30 años de historia (1996–2026). No es solo un sitio para vender
 entradas: tiene que mostrar bien las fiestas, los sets de los artistas, el
 archivo fotográfico y la historia de la productora.
 
-## Archivo activo
+## Versión definitiva: V6 (decidido 2026-12-14)
+
+**La V6 es la versión definitiva** y la que más le gusta al cliente. Todo lo
+nuevo se hace sobre la V6. La V4 y la V5 quedan como estaban, de referencia.
+
+- Sitio público + cuenta del raver: https://mkultra666.github.io/rpc-website/v6/
+- App del equipo (Javi, Caro, Isa y Jimmy, sin roles): https://mkultra666.github.io/rpc-website/v6/staff/
+- Código: `v6-src/` (Vite + React). `npm run build` publica en `/v6`. Ver `v6-src/README.md`.
+- Placas de Instagram y para presentar: `placas/` (Satori). Ver `placas/README.md`.
+
+Lo que define a la V6:
+- Prioridades del sitio: **1) vender entradas, 2) la app de RPC.** Los dos
+  botones están siempre arriba, también en el celular.
+- Estética RPC: Gotham (Montserrat si no está), fondo animado de la V4,
+  botones con corte en diagonal. Nada de minimalismo.
+- Portada: hero de Rave Parties Corp ("No venimos del pasado. Nos adelantamos
+  al futuro.") con la próxima fecha y su flyer al lado. Temporada 2027.
+- "+30 años en la escena", nunca "30 años" solo. Sin números tipo "5 fiestas".
+- Las fiestas se llaman **propuestas** (hay más de cinco).
+- **RPC HQ**: radio, sets, videos y fotos. La radio sigue sonando al navegar.
+- App de RPC: preventas exclusivas, happy hours, sin service charge, sorteos
+  en plena fiesta por notificación (se retiran en el puesto de merch, sin QR).
+- Set Times (no "timetable"): se anuncian el mismo día de la fecha.
+- Historia RPC (manifiesto) existe pero queda en segundo plano, solo al pie.
+- Los flyers originales no se tocan.
+- Todo es referencial: datos, nombres y montos de ejemplo.
+
+## Archivo activo (V4, la que abre index.html)
 
 **`rpc-web-v4.html`** — un solo archivo HTML con todo adentro (CSS y JS
 incluidos). No hay build, no hay dependencias que instalar, no hay backend.
@@ -159,7 +186,7 @@ locales por embeds y sacar los `.mp4` del repositorio.
 
 ## Publicación
 
-- **GitHub** (repo privado): respaldo y control de versiones, no hosting.
+- **GitHub** (repo público) + **GitHub Pages**: sirve `main` desde la raíz. La V4 está en la raíz, la V5 en `/v5` y la V6 en `/v6`.
 - **Hostinger**: el hosting elegido. Sirve HTML estático directo; se sube
   por el administrador de archivos o FTP. Sin límite de 100 MB por archivo.
 - **Dominio**: se compra más adelante y se apunta a Hostinger.
