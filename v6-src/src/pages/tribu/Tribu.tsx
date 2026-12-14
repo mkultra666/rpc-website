@@ -38,8 +38,8 @@ function Login() {
       <div className="mx-auto grid min-h-[80svh] max-w-[1200px] items-center gap-12 px-[clamp(14px,4vw,56px)] py-14 md:grid-cols-2">
         <div>
           <span className="mono flex items-center gap-2 text-[11px] text-acc2"><Sparkles size={14} /> La tribu</span>
-          <h1 className="display mt-4 text-[clamp(52px,9vw,120px)]">Tu casa<br />en <span className="chrome-text">RPC</span></h1>
-          <p className="mt-6 max-w-[44ch] text-[#C2D2E2]">Tus entradas con QR que funcionan sin señal, tu pasaporte con un sello por noche, preventa secreta, sets inéditos y fotos donde salís. Sin contraseñas.</p>
+          <h1 className="display mt-4 text-[clamp(52px,9vw,120px)]">Tu acceso<br />a <span className="chrome-text">RPC</span></h1>
+          <p className="mt-6 max-w-[44ch] text-[#C2D2E2]">Tus entradas, preventas exclusivas, happy hours y los premios de la fiesta, en un solo lugar. Sin contraseñas.</p>
         </div>
         <div className="border border-line-2 bg-ink-2/85 p-6 backdrop-blur-xl md:p-8">
           <Btn size="lg" className="w-full" onClick={enter} data-tour="raver-demo">Entrar como raver demo</Btn>
