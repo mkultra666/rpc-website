@@ -15,14 +15,14 @@ const Wrap = ({ children, wide = false }: { children: React.ReactNode; wide?: bo
 
 // ---------- SETS ----------
 
-export function Sets() {
+export function Sets({ embedded = false }: { embedded?: boolean }) {
   const pub = SETS.filter((s) => !s.exclusiveFor)
   const [cur, setCur] = useState<DjSet>(pub[0])
   const [playing, setPlaying] = useState(false)
   const b = brandBySlug(cur.brand)
   return (
     <Wrap>
-      <SectionHead n="01" title="Sets" eyebrow="SoundCloud · YouTube · archivo" />
+      {!embedded && <SectionHead n="01" title="Sets" eyebrow="SoundCloud · YouTube · archivo" />}
       <p className="mb-8 max-w-[56ch] text-[#C2D2E2]">Lo que suena en nuestras pistas, de principio a fin. Los sets se reproducen acá mismo: tocá play y seguí navegando.</p>
       <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
         <BrandScope brand={cur.brand} className="relative isolate min-h-[420px] overflow-hidden border border-line-2">
@@ -53,23 +53,23 @@ export function Sets() {
           <div className="flex items-center justify-between border border-dashed border-line p-3 text-sm text-muted"><span className="flex items-center gap-2"><Lock size={14} /> 2 sets inéditos para los que estuvieron</span><a href="#/tribu" className="text-acc">La tribu →</a></div>
         </div>
       </div>
-      <div className="mt-16">
+      {!embedded && <div className="mt-16">
         <SectionHead n="02" title="Canales" eyebrow="Todo el material en video" />
         <div className="grid gap-2 md:grid-cols-3">{YT_CHANNELS.map((c) => <a key={c.url} href={c.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between border border-line px-5 py-5 font-bold glow-hover">{c.label}<ArrowUpRight size={16} className="text-acc" /></a>)}</div>
-      </div>
+      </div>}
     </Wrap>
   )
 }
 
 // ---------- ARCHIVO VISUAL ----------
 
-export function Archivo() {
+export function Archivo({ embedded = false }: { embedded?: boolean }) {
   const [f, setF] = useState<'all' | 'pista' | 'flyer'>('all')
   const items = GALLERY.filter((g) => f === 'all' || g.kind === f)
   const lb = useLightbox(items.map((g) => ({ src: g.src, cap: `${g.cap} · ${g.yr}` })))
   return (
     <Wrap wide>
-      <SectionHead n="01" title="Archivo visual" eyebrow={`${items.length} imágenes`} />
+      {!embedded && <SectionHead n="01" title="Archivo visual" eyebrow={`${items.length} imágenes`} />}
       <p className="mb-6 max-w-[60ch] text-[#C2D2E2]">Pistas, backstages y gráfica de nuestras fiestas. Tocá cualquier imagen para verla en grande; se navega con las flechas del teclado o deslizando.</p>
       <div className="mb-6 flex flex-wrap gap-2">
         {([['all', 'Todo'], ['pista', 'Pista y backstage'], ['flyer', 'Gráfica y flyers']] as const).map(([k, l]) => (
@@ -97,7 +97,7 @@ export function Archivo() {
 
 // ---------- MANIFIESTO ----------
 
-function Video({ src, poster, title, kicker, meta, portrait }: { src: string; poster: string; title: string; kicker: string; meta: string; portrait?: boolean }) {
+export function Video({ src, poster, title, kicker, meta, portrait }: { src: string; poster: string; title: string; kicker: string; meta: string; portrait?: boolean }) {
   const [on, setOn] = useState(false)
   return (
     <div className={`relative overflow-hidden border border-line bg-black ${portrait ? 'aspect-[9/16]' : 'aspect-video'}`}>

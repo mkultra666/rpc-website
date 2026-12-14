@@ -88,10 +88,10 @@ function Hero({ event }: { event: RpcEvent }) {
             </motion.h1>
           </div>
           <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.7, ease: easeOut }} className="mt-7 text-[clamp(20px,2.1vw,28px)] font-black uppercase tracking-tight">
-            No seguimos la escena. <span className="text-acc">La hacemos.</span>
+            No venimos del pasado. <span className="text-acc">Nos adelantamos al futuro.</span>
           </motion.p>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55 }} className="mt-4 max-w-[52ch] text-[#C2D2E2]">
-            Más de treinta años haciendo fiestas de música electrónica en Buenos Aires. Propuestas distintas para cada pista, del psytrance internacional al hard trance, del open air a las noches de ocho horas.
+            Treinta años de cultura electrónica en Buenos Aires. Diferentes sonidos, escenarios y experiencias. Del open air a las noches de club, siempre explorando nuevas formas de vivir la música.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.62, duration: 0.7, ease: easeOut }}
             className="mt-6 max-w-[58ch] border-l-2 border-lime bg-lime/[.06] py-3 pr-4 pl-4">

@@ -14,9 +14,11 @@ import Fiesta, { FiestasIndex } from './pages/pista/Fiestas'
 import Evento from './pages/pista/Evento'
 import Checkout from './pages/pista/Checkout'
 import { Accesos, GiftCards, Merch, Reventa } from './pages/pista/Extras'
-import { Archivo, Historia, Sets } from './pages/pista/Media'
+import { Historia } from './pages/pista/Media'
 import PrimeraVez from './pages/pista/PrimeraVez'
 import LaApp from './pages/pista/LaApp'
+import HQ from './pages/pista/HQ'
+import { RadioBar } from './components/Radio'
 import { Beneficios, Billetera, Comunidad, Exclusivo, MisFotos, Pasaporte, Preferencias, TribuLayout } from './pages/tribu/Tribu'
 const Sistema = lazy(() => import('./pages/Sistema'))
 
@@ -44,8 +46,10 @@ export default function App() {
             <Route path="gift" element={<GiftCards />} />
             <Route path="merch" element={<Merch />} />
             <Route path="accesos" element={<Accesos />} />
-            <Route path="sets" element={<Sets />} />
-            <Route path="archivo" element={<Archivo />} />
+            <Route path="hq" element={<HQ />} />
+            <Route path="hq/:tab" element={<HQ />} />
+            <Route path="sets" element={<Navigate to="/hq/sets" replace />} />
+            <Route path="archivo" element={<Navigate to="/hq/fotos" replace />} />
             <Route path="historia" element={<Navigate to="/manifiesto" replace />} />
             <Route path="manifiesto" element={<Historia />} />
             <Route path="sistema" element={<Sistema />} />
@@ -67,6 +71,7 @@ export default function App() {
       </Suspense>
       <Toaster />
       <LiveBanner />
+      <RadioBar />
       <TourButton steps={PUBLIC_STEPS} storageKey="rpc-v6-tour-invite" />
       <TourOverlay steps={PUBLIC_STEPS} />
     </MotionConfig>

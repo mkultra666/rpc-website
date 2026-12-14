@@ -12,6 +12,7 @@ import { money } from '../../lib/format'
 import { activeTier, useDemo, useEventTiers } from '../../store/demo'
 import { toast } from '../../store/toast'
 import { StoreBadges } from '../../components/StoreBadges'
+import { useRadio } from '../../store/radio'
 
 function Falta({ date }: { date: Date }) {
   const c = useCountdown(date)
@@ -19,6 +20,7 @@ function Falta({ date }: { date: Date }) {
 }
 
 export default function Evento() {
+  const radioOn = useRadio((r) => r.started)
   const { id = '' } = useParams()
   const ev = eventById(id)
   useBrandTheme(ev?.brand)
@@ -210,7 +212,7 @@ export default function Evento() {
       </div>
 
       {/* barra de compra fija en el celu */}
-      <BrandScope brand={ev.brand} className="fixed right-0 bottom-0 left-0 z-[60] flex items-center justify-between gap-3 border-t border-line bg-ink/95 px-4 py-3 backdrop-blur-xl lg:hidden">
+      <BrandScope brand={ev.brand} className={`fixed right-0 left-0 z-[60] ${radioOn ? 'bottom-14' : 'bottom-0'} flex items-center justify-between gap-3 border-t border-line bg-ink/95 px-4 py-3 backdrop-blur-xl lg:hidden`}>
         <div><div className="eyebrow">{tier?.name ?? 'Elegí tanda'}</div><div className="text-xl font-semibold">{tier ? money(tier.price) : '—'}</div></div>
         <Btn onClick={() => document.getElementById('comprar')?.scrollIntoView({ behavior: 'smooth' })}>Comprar</Btn>
       </BrandScope>

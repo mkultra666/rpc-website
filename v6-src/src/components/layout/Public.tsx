@@ -10,7 +10,7 @@ import { ChromeGrid, Cursor } from '../ChromeGrid'
 const LINKS = [
   { to: '/agenda', label: 'Agenda' },
   { to: '/fiestas', label: 'Propuestas' },
-  { to: '/sets', label: 'Sets' },
+  { to: '/hq', label: 'RPC HQ' },
   { to: '/manifiesto', label: 'Manifiesto' },
 ]
 
@@ -76,8 +76,9 @@ function Footer() {
           <span className="eyebrow mb-1">Explorar</span>
           <Link to="/agenda" className="text-muted hover:text-paper">Agenda</Link>
           <Link to="/fiestas" className="text-muted hover:text-paper">Propuestas</Link>
-          <Link to="/sets" className="text-muted hover:text-paper">Sets</Link>
-          <Link to="/archivo" className="text-muted hover:text-paper">Archivo</Link>
+          <Link to="/hq" className="text-muted hover:text-paper">RPC HQ · Radio</Link>
+          <Link to="/hq/sets" className="text-muted hover:text-paper">Sets y videos</Link>
+          <Link to="/hq/fotos" className="text-muted hover:text-paper">Fotos</Link>
           <Link to="/manifiesto" className="text-muted hover:text-paper">Manifiesto</Link>
           <Link to="/primera-vez" className="text-muted hover:text-paper">¿Primera vez?</Link>
         </div>
