@@ -15,6 +15,8 @@ import { asset, bg } from '../../lib/assets'
 import { DAY, money, num, shortDate, waLink } from '../../lib/format'
 import { useDemo, type Ticket } from '../../store/demo'
 import { toast } from '../../store/toast'
+import { InstallCard, NightInbox } from '../../components/AppBits'
+import { askPush } from '../../lib/app'
 
 // ---------- login sin contraseña (simulado) ----------
 
@@ -142,7 +144,10 @@ export function Billetera() {
   const [big, setBig] = useState<Ticket | null>(null)
   const tickets = [...wallet].sort((a, b) => +new Date(eventById(a.eventId)!.date) - +new Date(eventById(b.eventId)!.date))
   return (
-    <div data-tour="wallet">
+    <div>
+      <InstallCard />
+      <NightInbox />
+      <div data-tour="wallet">
       <SectionHead title="Mi billetera" eyebrow={`${tickets.filter((t) => !t.resale).length} entradas`} />
       <div className="mb-6 flex flex-wrap items-center gap-4 border border-line bg-ink-2/60 p-4 text-sm">
         <ShieldCheck className="text-ok" size={18} /><span>Tus QR quedan guardados en el celu: <b>funcionan sin conexión</b>, aunque en Groove no haya señal.</span>
@@ -192,6 +197,7 @@ export function Billetera() {
           </div>
         )}
       </Modal>
+      </div>
     </div>
   )
 }
@@ -560,7 +566,7 @@ export function Preferencias() {
         <SectionHead title="Por dónde" eyebrow="Canales de aviso" />
         <div className="max-w-md divide-y divide-line border border-line">
           {([['whatsapp', 'WhatsApp', 'Preventas y lista de espera'], ['mail', 'Mail', 'Entradas y novedades'], ['push', 'Notificaciones del celu', 'Timetable y alertas de tu recorrido']] as const).map(([k, l, d]) => (
-            <label key={k} className="flex items-center justify-between gap-4 p-4"><span><b className="block">{l}</b><span className="text-sm text-muted">{d}</span></span><Switch on={notifyBy[k]} onChange={(v) => setNotify(k, v)} label={l} /></label>
+            <label key={k} className="flex items-center justify-between gap-4 p-4"><span><b className="block">{l}</b><span className="text-sm text-muted">{d}</span></span><Switch on={notifyBy[k]} onChange={async (v) => { if (k === 'push' && v) { const p = await askPush(); if (p === 'denied') { toast('El navegador bloqueó los avisos', 'warn'); return } } setNotify(k, v) }} label={l} /></label>
           ))}
         </div>
       </section>

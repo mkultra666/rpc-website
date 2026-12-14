@@ -55,6 +55,11 @@ export type PieceStatus = 'borrador' | 'aprobado' | 'programado' | 'publicado'
 export interface DoorLog { ts: number; verdict: 'ok' | 'dup' | 'bad'; code: string; name: string; tier: string }
 export interface DoorState { entered: number; dup: number; bad: number; log: DoorLog[]; guestsIn: Record<string, number>; usedCodes: Record<string, number> }
 
+/** Aviso que le llega al celular de Martina (la raver demo) */
+export interface Push { id: string; ts: number; title: string; body: string; kind: 'premio' | 'aviso'; eventId: string; prize?: { item: string; emoji: string; where: string; code: string; redeemed?: number } }
+/** Lo que mandó el backstage durante la noche */
+export interface LiveSend { id: string; ts: number; eventId: string; kind: 'sorteo' | 'aviso'; title: string; audience: string; reach: number; winners?: string[] }
+
 export interface DraftEvent { id: string; brand: BrandSlug; name: string; date: string; from: string; createdBy: Role }
 
 interface State {
@@ -91,6 +96,11 @@ interface State {
   door: Record<string, DoorState>
   logbook: LogNote[]
   remindersSent: string[]
+  // la noche en vivo
+  inbox: Push[]
+  liveSends: LiveSend[]
+  /** último aviso que llegó (no se guarda): dispara el banner */
+  incoming: Push | null
   // presentación
   tour: number | null
   cursor: boolean
@@ -129,6 +139,9 @@ interface State {
   checkGuest: (eventId: string, guest: string, delta: number) => void
   addLog: (n: LogNote) => void
   sendReminder: (id: string) => void
+  sendLive: (send: Omit<LiveSend, 'id' | 'ts'>, push?: Omit<Push, 'id' | 'ts'>) => void
+  redeemPrize: (id: string) => void
+  clearIncoming: () => void
   log: (who: Activity['who'], text: string) => void
   notify: (text: string, to?: string) => void
   readNotices: () => void
@@ -227,6 +240,9 @@ const initial = () => ({
   door: initialDoor(),
   logbook: [...LOGBOOK],
   remindersSent: [],
+  inbox: [] as Push[],
+  liveSends: [] as LiveSend[],
+  incoming: null as Push | null,
   tour: null,
   cursor: true,
 })
@@ -431,6 +447,22 @@ export const useDemo = create<State>()(
       addLog: (n) => set((s) => ({ logbook: [n, ...s.logbook] })),
       sendReminder: (id) => set((s) => ({ remindersSent: [...s.remindersSent, id] })),
 
+      sendLive: (send, push) => {
+        const now = Date.now()
+        const p: Push | null = push ? { ...push, id: uid(), ts: now } : null
+        set((s) => ({
+          liveSends: [{ ...send, id: uid(), ts: now }, ...s.liveSends].slice(0, 30),
+          inbox: p ? [p, ...s.inbox].slice(0, 30) : s.inbox,
+          incoming: p ?? s.incoming,
+        }))
+        const r = get().role ?? 'direccion'
+        get().log(r, send.kind === 'sorteo'
+          ? `${ROLE_NAME(r)} sorteó "${send.title}" entre ${send.audience.toLowerCase()} · ganaron ${send.winners?.length ?? 1}`
+          : `${ROLE_NAME(r)} mandó "${send.title}" a ${send.reach.toLocaleString('es-AR')} celulares`)
+      },
+      redeemPrize: (id) => set((s) => ({ inbox: s.inbox.map((x) => (x.id === id && x.prize ? { ...x, prize: { ...x.prize, redeemed: Date.now() } } : x)) })),
+      clearIncoming: () => set({ incoming: null }),
+
       log: (who, text) => set((s) => ({ activity: [{ id: uid(), ts: Date.now(), who, text }, ...s.activity].slice(0, 80) })),
       notify: (text, to) => set((s) => ({ notices: [{ id: uid(), ts: Date.now(), text, read: false, to }, ...s.notices].slice(0, 30) })),
       readNotices: () => set((s) => ({ notices: s.notices.map((n) => ({ ...n, read: true })) })),
@@ -443,7 +475,7 @@ export const useDemo = create<State>()(
       name: 'rpc-os-v5.1',
       version: 1,
       partialize: (s) => {
-        const { tour: _t, ...rest } = s
+        const { tour: _t, incoming: _i, ...rest } = s
         return rest
       },
     },

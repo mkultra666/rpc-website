@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Activity, Bell, CalendarRange, DoorOpen, Home, LogOut, Megaphone, RotateCcw, Search, TrendingUp, Wallet, Monitor, ChevronDown, Globe } from 'lucide-react'
+import { Activity, Bell, CalendarRange, DoorOpen, Home, LogOut, Megaphone, RotateCcw, Search, TrendingUp, Wallet, Monitor, PartyPopper, ChevronDown, Globe } from 'lucide-react'
 import { ADMINS, MODULES_BY_ROLE, adminByRole, type Module, type Role } from '../../data/admins'
 import { EVENTS, ARTISTS } from '../../data/events'
 import { brandBySlug } from '../../data/brands'
@@ -19,6 +19,7 @@ export const MODULE_META: Record<Module, { label: string; to: string; icon: type
   finanzas: { label: 'Finanzas', to: '/backstage/finanzas', icon: Wallet },
   ezpost: { label: 'Comunicación · ezpost', to: '/backstage/ezpost', icon: Megaphone },
   puerta: { label: 'Puerta', to: '/backstage/puerta', icon: DoorOpen },
+  envivo: { label: 'La noche en vivo', to: '/backstage/envivo', icon: PartyPopper },
   actividad: { label: 'Actividad', to: '/backstage/actividad', icon: Activity },
 }
 

@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, LogIn, Play, X } from 'lucide-react'
 import { useDemo } from '../store/demo'
+import { POOLS, PRIZES, prizeCode } from '../data/live'
+import { RAVER } from '../data/raver'
 
 /**
  * MODO PRESENTACIÓN — recorrido guiado para mostrarle la demo a los socios.
@@ -34,7 +36,21 @@ export const STEPS: Step[] = [
   { to: '/backstage/ezpost', title: 'ezpost', text: 'Tocá "Generar campaña": flyer, historia, copy, reel y WhatsApp con el manual de marca, en segundos.', focus: 'ezpost-generate', prep: () => { S().loginAdmin('direccion'); S().setEvent('temple-mar27') } },
   { to: '/backstage/produccion', title: 'Producción', text: 'Cada fecha es un proyecto de −60 a −1. Lo atrasado se marca en rojo y se avisa por WhatsApp.', focus: 'kanban', prep: () => { S().loginAdmin('direccion'); S().setEvent('magic-feb27') } },
   { to: '/backstage/puerta', title: 'La puerta', text: 'La noche: escaneá y la pantalla se pone verde, amarilla o roja. Funciona sin conexión.', focus: 'door', prep: () => { S().loginAdmin('direccion'); S().setEvent('tr-ene27') } },
+  { to: '/backstage/envivo', title: 'Sorteo en vivo', text: 'En plena fiesta, un premio al celu de los que ya entraron. Tocá "Sortear y avisar": una cerveza entre los 25 más fieles. Mirá el celu de Martina.', focus: 'raffle-go', prep: () => { if (!S().role) S().loginAdmin('direccion'); S().setEvent('tr-ene27') } },
+  { to: '/tribu', title: 'Le llegó a Martina', text: 'Le vibra el celu, toca el aviso y el premio está en su billetera con un QR para la barra. Con RPC instalada como app, le llega aunque tenga el celu en el bolsillo.', focus: 'prizes', prep: ensurePrize },
 ]
+
+/** Si en el paso anterior no se sorteó nada, el tour deja un premio de ejemplo. */
+function ensurePrize() {
+  if (!S().raverIn) S().loginRaver()
+  if (S().inbox.some((p) => p.kind === 'premio')) return
+  const pr = PRIZES[0]
+  const body = pr.body.replace('{n}', '25')
+  S().sendLive(
+    { kind: 'sorteo', eventId: 'tr-ene27', title: `${pr.emoji} ${pr.item}`, audience: POOLS[0].label, reach: 1, winners: [RAVER.name] },
+    { kind: 'premio', eventId: 'tr-ene27', title: pr.title, body, prize: { item: pr.item, emoji: pr.emoji, where: pr.where, code: prizeCode() } },
+  )
+}
 
 /** Arranca el tour desde cero: sin sesión de raver ni de backstage. */
 export function startTour() {
@@ -59,7 +75,7 @@ export function TourButton() {
             <button onClick={close} aria-label="Cerrar" className="absolute top-3 right-3 text-muted hover:text-paper"><X size={16} /></button>
             <span className="mono text-[10px] tracking-[.18em] text-acc uppercase">RPC OS · demo</span>
             <div className="mt-1 text-xl leading-tight font-black uppercase">¿Primera vez acá?</div>
-            <p className="mt-2 text-sm text-[#C2D2E2]">Hacé el recorrido guiado: el sitio público, la cuenta del raver y el backstage de los socios, en 13 pasos.</p>
+            <p className="mt-2 text-sm text-[#C2D2E2]">Hacé el recorrido guiado: el sitio público, la cuenta del raver y el backstage de los socios, en {STEPS.length} pasos.</p>
             <div className="mt-4 flex items-center gap-3">
               <button onClick={() => { close(); startTour() }} className="mono flex items-center gap-2 bg-acc px-4 py-2.5 text-[10.5px] font-semibold tracking-[.14em] text-ink uppercase"><Play size={12} fill="currentColor" /> Empezar el tour</button>
               <button onClick={close} className="mono text-[10.5px] tracking-[.14em] text-muted uppercase hover:text-paper">Ahora no</button>

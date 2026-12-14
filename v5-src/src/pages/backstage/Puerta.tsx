@@ -6,6 +6,7 @@ import { Camera, CameraOff, Check, CloudOff, Maximize, Minus, Monitor, Plus, Ref
 import { ARTISTS, EVENTS } from '../../data/events'
 import { brandBySlug } from '../../data/brands'
 import { GUESTS } from '../../data/production'
+import { DOOR_BASE_IN } from '../../data/live'
 import { ModuleHead, Panel } from '../../components/layout/Backstage'
 import { BrandMark, BrandScope, BrandTexture } from '../../components/brand'
 import { Badge, Btn, Switch } from '../../components/ui'
@@ -17,7 +18,7 @@ import { hhmm, num, timeAgo } from '../../lib/format'
 import { soldOf, useDemo, useEventTiers } from '../../store/demo'
 
 /** Ingresos ya registrados antes de abrir la demo (la "noche" arranca con gente adentro). */
-const BASE_IN = 418
+const BASE_IN = DOOR_BASE_IN
 
 type Verdict = { kind: 'ok' | 'dup' | 'bad'; title: string; l1: string; l2: string }
 

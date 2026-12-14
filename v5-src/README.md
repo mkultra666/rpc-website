@@ -43,7 +43,7 @@ misma estructura (el sitio pide las imágenes en `../assets/`).
 
 ## Cómo mostrarla
 
-Tocá **Tour guiado** (abajo a la derecha; la primera vez aparece una invitación). Son 13 pasos que navegan solos,
+Tocá **Tour guiado** (abajo a la derecha; la primera vez aparece una invitación). Son 15 pasos que navegan solos,
 preparan cada pantalla y resaltan lo importante. Arranca sin sesión: en "Entrá a la tribu" y "Entrá al backstage" se toca el botón de login resaltado y el tour sigue solo. Se maneja con las flechas
 del teclado; `Esc` lo cierra.
 
@@ -57,6 +57,24 @@ Atajos útiles:
 | Menú del usuario (arriba a la derecha) | **Resetear demo**: vuelve todo a los datos iniciales |
 | `#/backstage/pantalla` | Modo pantalla del venue (Esc para salir) |
 | `#/sistema` | Manual de marca / sistema de diseño |
+| `#/backstage/envivo` | **La noche en vivo**: sorteos y avisos al celu de los que ya entraron |
+
+## Como app (instalable)
+
+La V5 se puede instalar en el celular como app (PWA): desde Safari, Compartir →
+**Agregar a inicio**; en Android, el menú del navegador → **Instalar app**. Queda
+con el ícono de RPC, abre a pantalla completa en La Tribu y el QR funciona sin
+señal. En la billetera hay una tarjeta "Tené RPC como app" con el botón de
+instalar y el de **Activar avisos**.
+
+Con los avisos activados, los sorteos de "La noche en vivo" llegan como
+notificación real del sistema. En la demo se mandan desde la misma página, así
+que solo llegan al dispositivo donde está abierta; en producción los manda el
+servidor (Web Push) y llegan con la app cerrada. En iPhone las notificaciones
+funcionan solo con la app instalada (iOS 16.4 o más nuevo).
+
+Archivos: `public/manifest.webmanifest`, `public/sw.js`, `public/icons/`,
+`src/lib/app.ts`, `src/components/AppBits.tsx`, `src/data/live.ts`.
 
 ## Dónde se cambian los datos
 
@@ -70,6 +88,7 @@ Todo el contenido de ejemplo está en `src/data/`, separado y comentado:
 | `audience.ts` | ~2.000 compradores simulados (barrio, edad, canal) |
 | `rrpp.ts` · `admins.ts` | RRPP y usuarios del backstage (nombres ficticios) |
 | `raver.ts` | La cuenta demo de La Tribu, niveles, logros, merch |
+| `live.ts` | Premios, públicos y avisos rápidos de "La noche en vivo" |
 | `production.ts` · `finance.ts` | Checklist, booking, staff, bóveda, presupuestos, sponsors |
 | `sets.ts` · `gallery.ts` · `timeline.ts` | Sets, archivo visual y línea de tiempo (de la V4) |
 

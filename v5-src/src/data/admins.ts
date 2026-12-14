@@ -5,7 +5,7 @@
  * TODO PRODUCCIÓN: Supabase Auth + tabla `admins` con rol y políticas RLS por módulo.
  */
 export type Role = 'direccion' | 'produccion' | 'comunicacion' | 'finanzas'
-export type Module = 'inicio' | 'ventas' | 'produccion' | 'finanzas' | 'ezpost' | 'puerta' | 'actividad'
+export type Module = 'inicio' | 'ventas' | 'produccion' | 'finanzas' | 'ezpost' | 'puerta' | 'envivo' | 'actividad'
 
 export interface Admin { role: Role; name: string; title: string; initials: string; color: string; phone: string }
 
@@ -17,9 +17,9 @@ export const ADMINS: Admin[] = [
 ]
 
 export const MODULES_BY_ROLE: Record<Role, Module[]> = {
-  direccion: ['inicio', 'ventas', 'produccion', 'finanzas', 'ezpost', 'puerta', 'actividad'],
-  produccion: ['inicio', 'produccion', 'puerta', 'actividad'],
-  comunicacion: ['inicio', 'ventas', 'ezpost', 'actividad'],
+  direccion: ['inicio', 'ventas', 'produccion', 'finanzas', 'ezpost', 'puerta', 'envivo', 'actividad'],
+  produccion: ['inicio', 'produccion', 'puerta', 'envivo', 'actividad'],
+  comunicacion: ['inicio', 'ventas', 'ezpost', 'envivo', 'actividad'],
   finanzas: ['inicio', 'ventas', 'finanzas', 'actividad'],
 }
 

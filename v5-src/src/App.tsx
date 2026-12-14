@@ -5,6 +5,7 @@ import { TourButton, TourOverlay } from './tour/Tour'
 import { Navigate, Route, Routes } from 'react-router'
 import PublicLayout from './components/layout/Public'
 import { Toaster } from './components/widgets'
+import { LiveBanner } from './components/AppBits'
 import { useLiveEngine } from './lib/live'
 import Home from './pages/pista/Home'
 import Agenda from './pages/pista/Agenda'
@@ -22,6 +23,7 @@ const Produccion = lazy(() => import('./pages/backstage/Produccion'))
 const Finanzas = lazy(() => import('./pages/backstage/Finanzas'))
 const Ezpost = lazy(() => import('./pages/backstage/Ezpost'))
 const Puerta = lazy(() => import('./pages/backstage/Puerta'))
+const EnVivo = lazy(() => import('./pages/backstage/EnVivo'))
 const Pantalla = lazy(() => import('./pages/backstage/Puerta').then((m) => ({ default: m.Pantalla })))
 import PrimeraVez from './pages/pista/PrimeraVez'
 import { Beneficios, Billetera, Comunidad, Exclusivo, MisFotos, Pasaporte, Preferencias, TribuLayout } from './pages/tribu/Tribu'
@@ -65,6 +67,7 @@ export default function App() {
             <Route index element={<Inicio />} />
             <Route path="ventas" element={<Ventas />} />
             <Route path="puerta" element={<Puerta />} />
+            <Route path="envivo" element={<EnVivo />} />
             <Route path="produccion" element={<Produccion />} />
             <Route path="finanzas" element={<Finanzas />} />
             <Route path="ezpost" element={<Ezpost />} />
@@ -74,6 +77,7 @@ export default function App() {
         </Routes>
       </Suspense>
       <Toaster />
+      <LiveBanner />
       {!loc.pathname.startsWith('/backstage/pantalla') && <TourButton />}
       <TourOverlay />
     </MotionConfig>
