@@ -184,7 +184,7 @@ export default function EnVivo() {
           </Panel>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border border-line bg-ink-2/60 p-4 text-sm text-muted">
-            <span className="flex items-center gap-2"><ShieldCheck size={16} className="text-ok" /> Solo a quienes activaron los avisos</span>
+            <span className="flex items-center gap-2"><ShieldCheck size={16} className="text-ok" /> Solo para quienes tienen la app de RPC</span>
             <span className="flex items-center gap-2"><Users size={16} className="text-ok" /> Solo a quienes ya entraron</span>
             <span className="flex items-center gap-2"><BellRing size={16} className="text-ok" /> Máximo 3 avisos por noche</span>
           </div>

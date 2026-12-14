@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, BellRing, MapPin, Ticket, WifiOff } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Ticket } from 'lucide-react'
 import { PARTY_BRANDS, brandBySlug, brandFullName } from '../../data/brands'
 import type { RpcEvent } from '../../data/events'
 import { BrandMark, BrandScope } from '../../components/brand'
 import { Btn } from '../../components/ui'
-import { Countdown, Phone } from '../../components/widgets'
-import { asset, rootFile } from '../../lib/assets'
+import { Countdown } from '../../components/widgets'
+import { StoreBadges } from '../../components/StoreBadges'
+import { AppSection } from './LaApp'
+import { asset } from '../../lib/assets'
 import { longDate, money, num } from '../../lib/format'
 import { activeTier, fromPrice, nextEvent, upcoming, useEventTiers } from '../../store/demo'
 
@@ -91,6 +93,10 @@ function Hero({ event }: { event: RpcEvent }) {
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }} className="mt-8 flex flex-wrap gap-3">
             <Btn to="/agenda" size="lg">Ver la agenda</Btn>
             <Btn to="/historia" size="lg" variant="ghost">30 años</Btn>
+          </motion.div>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.85 }} className="mt-8 border-t border-line pt-6">
+            <div className="label mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px]!"><span className="text-lime">Bajate la app de RPC</span><span className="text-muted">Preventas exclusivas · sin service charge · sorteos en la fiesta</span></div>
+            <StoreBadges size="sm" />
           </motion.div>
         </div>
 
@@ -218,62 +224,6 @@ function Fiestas() {
   )
 }
 
-// ---------- 6. la app ----------
-
-function AppTeaser() {
-  return (
-    <section className="mx-auto my-28 grid max-w-[1400px] items-center gap-12 px-[clamp(16px,4vw,56px)] lg:grid-cols-[1fr_auto]">
-      <div>
-        <span className="eyebrow text-acc2!">Estás bailando y te llega…</span>
-        <h2 className="display mt-4 max-w-[13ch] text-[clamp(40px,6vw,84px)]">¡Esa noti que <span className="chrome-text">te la sube!</span></h2>
-        <p className="mt-5 max-w-[48ch] text-lg text-[#C2D2E2]">Llega por notificación al celu, en plena fiesta. Con la app de RPC instalada, aunque lo tengas en el bolsillo.</p>
-        <ul className="mt-8 max-w-xl space-y-4">
-          {[
-            [BellRing, 'Sorteos en plena fiesta', 'Una cerveza, un helado, un upgrade al Boiler. Te llega por notificación y lo canjeás con un QR.'],
-            [Ticket, 'Tus entradas, siempre a mano', 'El QR vive en la app y funciona aunque en la pista no haya señal.'],
-            [MapPin, 'Quién toca ahora', 'Los set times el día de la fecha y una notificación 10 minutos antes de los que no te querés perder.'],
-          ].map(([I, t, d]) => {
-            const Icon = I as typeof BellRing
-            return (
-              <li key={t as string} className="flex gap-4 border-t border-line pt-4">
-                <Icon size={20} className="mt-0.5 shrink-0 text-acc" />
-                <div><b className="block text-lg uppercase tracking-tight">{t as string}</b><span className="text-sm text-muted">{d as string}</span></div>
-              </li>
-            )
-          })}
-        </ul>
-        <div className="mt-8 flex flex-wrap gap-3"><Btn to="/tribu">Abrí tu cuenta</Btn><span className="mono flex items-center gap-2 text-[11px] text-muted"><WifiOff size={13} /> Se instala desde el navegador</span></div>
-      </div>
-      <motion.div initial={{ opacity: 0, y: 40, rotate: 3 }} whileInView={{ opacity: 1, y: 0, rotate: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: easeOut }}>
-        <Phone className="shadow-[0_40px_120px_-20px_rgba(22,139,255,.45)]">
-          <div className="absolute inset-0 flex flex-col bg-[radial-gradient(circle_at_50%_0%,#0f4585_0%,#061426_45%,#02040A_80%)] px-2.5 pt-12">
-            <div className="text-center">
-              <div className="text-[11px] text-white/70">Sábado 22 de agosto</div>
-              <div className="text-[52px] leading-none font-semibold tracking-tight tabular-nums">03:12</div>
-            </div>
-            <div className="mt-6 space-y-2">
-              {[
-                ['¡Te ganaste una cerveza!', 'Saliste sorteado/a entre los 25 fieles de RPC que están en la pista. Mostrá el QR en la barra 🍺', 'ahora'],
-                ['⏰ En 10 minutos: NAX', 'Closing set en el main. Acercate.', 'hace 8 min'],
-              ].map(([t, d, w], i) => (
-                <motion.div key={t} initial={{ opacity: 0, y: -24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.6 + i * 0.5, type: 'spring', damping: 18 }}
-                  className="flex gap-2.5 rounded-[14px] bg-white/12 p-2.5 backdrop-blur-xl">
-                  <img src={rootFile('icons/icon-192.png')} alt="" className="size-8 shrink-0 rounded-[8px]" />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-baseline justify-between gap-2"><b className="text-[11px]">RPC</b><span className="text-[10px] text-white/50">{w}</span></div>
-                    <div className="text-[12.5px] leading-snug font-bold">{t}</div>
-                    <div className="text-[12px] leading-snug text-white/75">{d}</div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </Phone>
-      </motion.div>
-    </section>
-  )
-}
-
 // ---------- landing ----------
 
 export default function Home() {
@@ -297,7 +247,7 @@ export default function Home() {
 
       <Pista />
       <Fiestas />
-      <AppTeaser />
+      <AppSection />
 
       <section className="mx-auto mb-20 max-w-[1400px] px-[clamp(16px,4vw,56px)]">
         <Link to="/primera-vez" className="group flex items-center justify-between gap-4 border-t border-line pt-6 text-sm text-muted hover:text-paper">

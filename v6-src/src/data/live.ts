@@ -14,19 +14,22 @@ export const DOOR_BASE_IN = 418
 
 export interface Prize { id: string; item: string; emoji: string; where: string; title: string; body: string }
 
+/** Los premios se retiran en el puesto de merch mostrando la app (sin QR). Solo para quienes tienen la app de RPC. */
 export const PRIZES: Prize[] = [
-  { id: 'birra', item: 'Una cerveza', emoji: '🍺', where: 'Canjeala en cualquier barra antes de las 6', title: '¡Te ganaste una cerveza!', body: 'Saliste sorteado/a entre los {n} fieles de RPC que están en la pista. Mostrá el QR en la barra 🍺' },
-  { id: 'trago', item: 'Un trago', emoji: '🍹', where: 'Barra del Stage Boiler, antes de las 5', title: '¡Trago de regalo!', body: 'Ganaste un trago entre los {n} fieles de RPC que están adentro. El QR está en tu app 🍹' },
-  { id: 'agua', item: 'Agua + fruta', emoji: '💧', where: 'Cualquier barra, toda la noche', title: 'Hidratate por nosotros', body: 'Te ganaste agua y fruta. Saliste entre los {n} fieles de RPC de esta noche 💧' },
-  { id: 'remera', item: 'Remera 30 años', emoji: '👕', where: 'Stand de merch, al lado del guardarropa', title: '¡Ganaste la remera de los 30 años!', body: 'Saliste sorteado/a entre los {n} fieles de RPC. Pasá por el stand de merch con el QR 👕' },
-  { id: 'upgrade', item: 'Pase al Stage Boiler', emoji: '🔥', where: 'Mostralo en la entrada del Boiler', title: 'Upgrade: pasás al Boiler', body: 'Saliste sorteado/a entre los {n} fieles de RPC. Tu entrada ahora tiene acceso al Stage Boiler 🔥' },
+  { id: 'birra', item: 'Una cerveza', emoji: '🍺', where: 'Retirala en el puesto de merch antes de las 6', title: '¡Te ganaste una cerveza!', body: 'Saliste sorteado/a entre los {n} fieles de RPC que están en la pista. Pasá por el puesto de merch y mostrá la app 🍺' },
+  { id: 'helado', item: 'Un helado', emoji: '🍦', where: 'Retiralo en el puesto de merch', title: '¡Helado de regalo!', body: 'Te ganaste un helado entre los {n} fieles de RPC que están adentro. Pasá por el puesto de merch 🍦' },
+  { id: 'trago', item: 'Un trago', emoji: '🍹', where: 'Retiralo en el puesto de merch antes de las 5', title: '¡Trago de regalo!', body: 'Ganaste un trago entre los {n} fieles de RPC que están adentro. Pasá por el puesto de merch y mostrá la app 🍹' },
+  { id: 'agua', item: 'Agua + fruta', emoji: '💧', where: 'Retirala en el puesto de merch', title: 'Hidratate por nosotros', body: 'Te ganaste agua y fruta. Saliste entre los {n} fieles de RPC de esta noche. Pasá por el puesto de merch 💧' },
+  { id: 'remera', item: 'Remera 30 años', emoji: '👕', where: 'Retirala en el puesto de merch', title: '¡Ganaste la remera de los 30 años!', body: 'Saliste sorteado/a entre los {n} fieles de RPC. Pasá por el puesto de merch a buscarla 👕' },
+  { id: 'upgrade', item: 'Pase al Stage Boiler', emoji: '🔥', where: 'Retirá la pulsera en el puesto de merch', title: 'Upgrade: pasás al Boiler', body: 'Saliste sorteado/a entre los {n} fieles de RPC. Retirá tu pulsera del Boiler en el puesto de merch 🔥' },
 ]
+
 
 export interface Pool { id: string; label: string; hint: string }
 
 export const POOLS: Pool[] = [
-  { id: 'fieles', label: 'Los 25 más fieles adentro', hint: 'Los que más fiestas de RPC tienen en el pasaporte' },
-  { id: 'todos', label: 'Todos los que están adentro', hint: 'Cualquiera que ya pasó por la puerta' },
+  { id: 'fieles', label: 'Los 25 más fieles adentro', hint: 'Con la app de RPC, los que más fiestas tienen en el pasaporte' },
+  { id: 'todos', label: 'Todos los que están adentro', hint: 'Cualquiera con la app de RPC que ya pasó por la puerta' },
   { id: 'nuevos', label: 'Primera vez en RPC', hint: 'Para darles la bienvenida' },
   { id: 'cumple', label: 'Cumplen años esta semana', hint: 'Un mimo en su noche' },
 ]

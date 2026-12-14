@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { AnimatePresence, motion } from 'framer-motion'
-import { BellRing, Check, Download, Plus, Share, Smartphone, X } from 'lucide-react'
+import { BellRing, Check, Download, Plus, Share, Smartphone, Store, X } from 'lucide-react'
 import { askPush, pushPermission, systemNotify, useInstall } from '../lib/app'
 import { hhmm, timeAgo } from '../lib/format'
 import { eventById } from '../data/events'
 import { useDemo } from '../store/demo'
 import { toast } from '../store/toast'
 import { Btn, Modal, SectionHead } from './ui'
-import { QR } from './widgets'
+import { StoreBadges } from './StoreBadges'
 import { rootFile } from '../lib/assets'
 
 // ---------- banner: así cae el aviso en el celu ----------
@@ -49,30 +49,25 @@ export function LiveBanner() {
 
 export function NightInbox() {
   const { inbox, redeemPrize } = useDemo()
-  const [open, setOpen] = useState<string | null>(null)
   if (!inbox.length) return null
   const prizes = inbox.filter((p) => p.kind === 'premio')
   const notices = inbox.filter((p) => p.kind === 'aviso').slice(0, 4)
-  const cur = inbox.find((p) => p.id === open)
   return (
     <section className="mb-10" data-tour="prizes">
-      <SectionHead title="Premios de la noche" eyebrow={`${prizes.filter((p) => !p.prize?.redeemed).length} para canjear`} />
+      <SectionHead title="Premios de la noche" eyebrow={`${prizes.filter((p) => !p.prize?.redeemed).length} para retirar`} />
       <div className="grid gap-3 lg:grid-cols-2">
         {prizes.map((p) => {
           const done = !!p.prize?.redeemed
           return (
             <motion.div key={p.id} layout initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
-              className={`grid grid-cols-[1fr_auto] overflow-hidden border ${done ? 'border-line opacity-60' : 'border-lime shadow-[0_0_40px_-12px_rgba(157,255,0,.6)]'}`}>
-              <div className="flex flex-col gap-1.5 p-4">
-                <span className="mono text-[10px] text-lime">{done ? 'Canjeado' : 'Ganaste'} · {eventById(p.eventId)?.name}</span>
-                <b className="text-2xl leading-none font-semibold">{p.prize?.emoji} {p.prize?.item}</b>
-                <span className="text-sm text-muted">{p.prize?.where}</span>
-                <span className="mono text-[10.5px] text-muted">{done ? `Canjeado a las ${hhmm(new Date(p.prize!.redeemed!))}` : `Llegó ${timeAgo(p.ts)}`}</span>
+              className={`flex flex-col gap-3 border p-5 ${done ? 'border-line opacity-60' : 'border-lime shadow-[0_0_40px_-12px_rgba(157,255,0,.6)]'}`}>
+              <span className="label text-[9.5px]! text-lime">{done ? 'Retirado' : 'Ganaste'} · {eventById(p.eventId)?.name} · solo en la app</span>
+              <b className="text-3xl leading-none font-black uppercase tracking-tight">{p.prize?.emoji} {p.prize?.item}</b>
+              <span className="flex items-center gap-2 text-sm text-[#C2D2E2]"><Store size={15} className="shrink-0 text-lime" /> {p.prize?.where}. Mostrá esta pantalla.</span>
+              <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
+                <span className="mono text-[10.5px] text-muted">{done ? `Retirado a las ${hhmm(new Date(p.prize!.redeemed!))}` : `Llegó ${timeAgo(p.ts)}`}</span>
+                {!done && <Btn size="sm" variant="ghost" onClick={() => { redeemPrize(p.id); toast('Premio retirado en el puesto de merch. ¡Salud!', 'ok') }}>Ya lo retiré</Btn>}
               </div>
-              <button onClick={() => setOpen(p.id)} disabled={done} className="flex flex-col items-center justify-center gap-1 border-l border-dashed border-line-2 bg-ink/60 p-3" aria-label="Mostrar QR del premio">
-                {done ? <Check size={40} className="text-ok" /> : <QR value={p.prize!.code} size={84} />}
-                {!done && <span className="mono text-[9.5px] text-lime">Mostrar</span>}
-              </button>
             </motion.div>
           )
         })}
@@ -82,16 +77,6 @@ export function NightInbox() {
           {notices.map((n) => <li key={n.id} className="flex gap-3 px-4 py-3 text-sm"><BellRing size={15} className="mt-0.5 shrink-0 text-acc" /><span className="flex-1"><b>{n.title}</b> <span className="text-muted">{n.body}</span></span><span className="mono shrink-0 text-[10px] text-muted">{timeAgo(n.ts)}</span></li>)}
         </ul>
       )}
-      <Modal open={!!cur} onClose={() => setOpen(null)} title={cur?.prize ? `${cur.prize.emoji} ${cur.prize.item}` : ''}>
-        {cur?.prize && (
-          <div className="flex flex-col items-center gap-4 bg-white p-6 text-ink">
-            <QR value={cur.prize.code} size={240} />
-            <div className="mono text-lg">{cur.prize.code}</div>
-            <div className="text-center text-sm font-bold">{cur.prize.where}</div>
-            <Btn onClick={() => { redeemPrize(cur.id); setOpen(null); toast('Premio canjeado. ¡Salud!', 'ok') }}>Canjear (lo toca el de la barra)</Btn>
-          </div>
-        )}
-      </Modal>
     </section>
   )
 }
@@ -123,11 +108,12 @@ export function InstallCard() {
       <button onClick={() => { localStorage.setItem('rpc-v6-install-card', '0'); setHidden(true) }} className="absolute top-2.5 right-2.5 text-muted hover:text-paper" aria-label="Ocultar"><X size={15} /></button>
       <img src={rootFile('icons/icon-192.png')} alt="" className="size-14 rounded-[14px]" />
       <div>
-        <b className="block text-lg leading-tight font-semibold">{installed ? 'Activá los avisos de la noche' : 'Tené RPC como app'}</b>
-        <p className="text-sm text-muted">{installed ? 'Premios, sorteos y horarios te llegan al celu durante la fiesta.' : 'Tus entradas a un toque, sin señal, y los premios de la noche como notificación.'}</p>
+        <b className="block text-lg leading-tight font-black uppercase">{installed ? 'Activá los avisos de la noche' : 'Bajate la app de RPC'}</b>
+        <p className="text-sm text-muted">{installed ? 'Premios, sorteos y set times te llegan al celu durante la fiesta.' : 'Preventas exclusivas, sin service charge y sorteos en plena fiesta, solo con la app.'}</p>
       </div>
       <div className="flex flex-wrap gap-2">
-        {!installed && <Btn size="sm" icon={<Download size={13} />} onClick={install}>Instalar</Btn>}
+        {!installed && <StoreBadges size="sm" />}
+        {!installed && <button onClick={install} className="mono text-[10.5px] text-muted underline hover:text-paper">Probar la demo instalada</button>}
         {perm !== 'granted' && <Btn size="sm" variant="subtle" icon={<BellRing size={13} />} onClick={enable}>Activar avisos</Btn>}
         {perm === 'granted' && <span className="mono flex items-center gap-1 text-[10.5px] text-ok"><Check size={13} /> Avisos activados</span>}
       </div>

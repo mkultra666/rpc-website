@@ -11,6 +11,7 @@ import { useCountdown } from '../../components/widgets'
 import { money } from '../../lib/format'
 import { activeTier, useDemo, useEventTiers } from '../../store/demo'
 import { toast } from '../../store/toast'
+import { StoreBadges } from '../../components/StoreBadges'
 
 function Falta({ date }: { date: Date }) {
   const c = useCountdown(date)
@@ -181,6 +182,11 @@ export default function Evento() {
             </div>
             <Btn size="lg" className="mt-4 w-full" disabled={!tier || tier.status !== 'active'} onClick={go}>Comprá tu entrada</Btn>
             <p className="mono mt-3 text-[10.5px] text-muted">Entradas nominales con QR · cada una entra una sola vez · +18</p>
+            <div className="mt-5 border border-lime/50 bg-lime/5 p-4">
+              <div className="label text-[10px]! text-lime">Mejor en la app de RPC</div>
+              <p className="mt-1.5 text-sm text-[#C2D2E2]">Sin service charge, preventas exclusivas y sorteos en plena fiesta.</p>
+              <StoreBadges size="sm" className="mt-3" />
+            </div>
 
             {soldOut.length > 0 && (
               <div className="mt-5 border-t border-line pt-4">

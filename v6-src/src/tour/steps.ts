@@ -34,13 +34,14 @@ function ensurePrize() {
 }
 
 export const PUBLIC_STEPS: Step[] = [
-  { to: '/', title: 'La portada', text: 'Siempre la próxima fecha, con su flyer, cuánto falta y un botón para comprar. Abajo, el resto de las fechas.', focus: 'hero-cta' },
+  { to: '/', title: 'La portada', text: 'Rave Parties Corp y, al lado, la próxima fecha con su flyer y un botón para comprar. Abajo, las demás fechas.', focus: 'hero-cta' },
+  { to: '/app', title: 'La app de RPC', text: 'La estrella: comprar entradas, preventas exclusivas, cero service charge y sorteos en plena fiesta. En App Store y Google Play (referencial).', focus: 'app-badges' },
   { to: '/evento/infected-ago26', title: 'La fecha', text: 'Tandas en vivo: el stock baja solo con cada compra y la siguiente tanda abre cuando se agota la anterior.', focus: 'tiers' },
   { to: '/checkout/infected-ago26?tier=gral-1&qty=2', title: 'La compra', text: 'Dos pasos. Entradas a nombre de cada uno y el QR de cada amigo por WhatsApp.' },
   { to: '/tribu', title: 'Ingresá a tu cuenta', text: 'Sin contraseña: link al mail, Google o código por WhatsApp. Tocá "Entrar como raver demo".', focus: 'raver-demo', prep: () => S().logoutRaver(), waitFor: () => S().raverIn },
-  { to: '/tribu', title: 'Tus entradas', text: 'El QR vive en el celu y funciona sin señal. Desde acá se instala RPC como app.', focus: 'wallet', prep: () => { if (!S().raverIn) S().loginRaver() } },
+  { to: '/tribu', title: 'Tus entradas', text: 'Tu entrada vive en la app de RPC y funciona sin señal. Desde acá se baja la app: preventas exclusivas y sin service charge.', focus: 'wallet', prep: () => { if (!S().raverIn) S().loginRaver() } },
   { to: '/tribu/pasaporte', title: 'El pasaporte', text: 'Un sello por cada noche, niveles y beneficios para los que vienen siempre.', focus: 'unlock-stamp', prep: () => { if (!S().raverIn) S().loginRaver() } },
-  { to: '/tribu', title: 'Premios en plena fiesta', text: 'Estás bailando y te llega por notificación: "¡Te ganaste una cerveza!". Esa noti que te la sube. El premio queda con un QR para la barra; los sorteos los manda el equipo desde su app.', focus: 'prizes', prep: ensurePrize },
+  { to: '/tribu', title: 'Premios en plena fiesta', text: 'Estás bailando y te llega por notificación: "¡Te ganaste una cerveza!". Esa noti que te la sube. Es solo para quienes tienen la app y se retira en el puesto de merch. Los sorteos los manda el equipo desde su app.', focus: 'prizes', prep: ensurePrize },
   { to: '/', title: 'La app del equipo', text: 'Lo interno va en una app aparte: Javi, Caro, Isa y Jimmy, un solo panel con acceso a todo. Ventas, producción, finanzas, comunicación, puerta y sorteos.', link: { href: rootFile('staff/'), label: 'Abrir la app del equipo' } },
 ]
 

@@ -16,6 +16,7 @@ import Checkout from './pages/pista/Checkout'
 import { Accesos, GiftCards, Merch, Reventa } from './pages/pista/Extras'
 import { Archivo, Historia, Sets } from './pages/pista/Media'
 import PrimeraVez from './pages/pista/PrimeraVez'
+import LaApp from './pages/pista/LaApp'
 import { Beneficios, Billetera, Comunidad, Exclusivo, MisFotos, Pasaporte, Preferencias, TribuLayout } from './pages/tribu/Tribu'
 const Sistema = lazy(() => import('./pages/Sistema'))
 
@@ -48,6 +49,7 @@ export default function App() {
             <Route path="historia" element={<Historia />} />
             <Route path="sistema" element={<Sistema />} />
             <Route path="primera-vez" element={<PrimeraVez />} />
+            <Route path="app" element={<LaApp />} />
             <Route path="tribu" element={<TribuLayout />}>
               <Route index element={<Billetera />} />
               <Route path="pasaporte" element={<Pasaporte />} />

@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { RpcLogo, Btn } from '../ui'
 import { useDemo, nextEvent } from '../../store/demo'
+import { StoreBadges } from '../StoreBadges'
 import { ChromeGrid, Cursor } from '../ChromeGrid'
 
 const LINKS = [
@@ -11,6 +12,7 @@ const LINKS = [
   { to: '/fiestas', label: 'Fiestas' },
   { to: '/sets', label: 'Sets' },
   { to: '/historia', label: 'Historia' },
+  { to: '/app', label: 'La app' },
 ]
 
 function Nav() {
@@ -28,7 +30,7 @@ function Nav() {
           <Link to="/" className="mr-auto flex items-center gap-3" aria-label="Inicio · Rave Parties Corp"><RpcLogo small className="drop-shadow-[0_0_14px_var(--acc)]" /><span className="label hidden text-[9.5px]! text-muted lg:block">Est. 1996 · Buenos Aires</span></Link>
           <div className="hidden items-center md:flex">
             {LINKS.map((l) => (
-              <NavLink key={l.to} to={l.to} className={({ isActive }) => `label px-3 py-2 transition ${isActive ? 'text-paper [text-shadow:0_0_12px_var(--acc)]' : 'text-muted hover:text-paper'}`}>{l.label}</NavLink>
+              <NavLink key={l.to} to={l.to} className={({ isActive }) => `label px-3 py-2 transition ${isActive ? 'text-paper [text-shadow:0_0_12px_var(--acc)]' : l.to === '/app' ? 'text-lime hover:text-paper' : 'text-muted hover:text-paper'}`}>{l.label}</NavLink>
             ))}
             <NavLink to="/tribu" data-tour="tribu-link" className={({ isActive }) => `label px-3 py-2 transition ${isActive ? 'text-paper [text-shadow:0_0_12px_var(--acc)]' : 'text-muted hover:text-paper'}`}>{raverIn ? 'Mi cuenta' : 'Ingresar'}</NavLink>
           </div>
@@ -64,6 +66,7 @@ function Footer() {
         <div>
           <RpcLogo small />
           <p className="mt-4 max-w-[30ch] text-muted">No seguimos la escena. La hacemos. Treinta años de fiestas en Buenos Aires · 1996 — 2026.</p>
+          <StoreBadges size="sm" className="mt-5" />
         </div>
         <div className="flex flex-col gap-2">
           <span className="eyebrow mb-1">Fiestas</span>
@@ -84,6 +87,7 @@ function Footer() {
         </div>
         <div className="flex flex-col gap-2">
           <span className="eyebrow mb-1">RPC</span>
+          <Link to="/app" className="text-lime hover:text-paper">La app de RPC</Link>
           <a href="https://www.instagram.com/ravepartiescorp/" target="_blank" rel="noopener noreferrer" className="text-muted hover:text-paper">Instagram ↗</a>
           <a href="https://www.youtube.com/@RavePartiesCorp" target="_blank" rel="noopener noreferrer" className="text-muted hover:text-paper">YouTube ↗</a>
           <a href="./staff/" className="text-muted hover:text-paper">App del equipo ↗</a>
