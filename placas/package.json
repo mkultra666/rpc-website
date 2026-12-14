@@ -1,0 +1,1 @@
+{"name":"rpc-placas","private":true,"type":"module","scripts":{"build":"node build.mjs"},"dependencies":{"@resvg/resvg-js":"^2.6.2","satori":"^0.65.0"}}
