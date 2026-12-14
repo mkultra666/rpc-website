@@ -1,4 +1,4 @@
-# RPC · V6 (demo navegable, versión limpia)
+# RPC · V6 (demo navegable)
 
 Todo es **referencial**: datos, nombres y montos son de ejemplo. Lo que importa
 es la arquitectura. La V4 (`rpc-web-v4.html`) y la V5 (`/v5`) no se tocan.
@@ -8,7 +8,10 @@ es la arquitectura. La V4 (`rpc-web-v4.html`) y la V5 (`/v5`) no se tocan.
 
 ## Qué cambió respecto de la V5
 
-- Diseño minimalista: una sola tipografía (Inter), sin texturas, brillos ni cursor.
+- Estética de la V4: Gotham (o Montserrat si no está instalada), el fondo animado
+  de grilla cromada, el cursor y los botones con corte en diagonal.
+- Landing nueva: la próxima fecha a pantalla completa, cinta con las fechas,
+  flyers de lo que viene, video de la pista, las cinco fiestas y la app.
 - La portada es siempre la **próxima fecha con su flyer**.
 - Las fechas son las cuatro de la versión original (V4): Infected Mushroom,
   Trance Resistance, Javier Bússola Birthday y Ace Ventura. Como ya pasaron,
@@ -38,5 +41,7 @@ npm run build      # publica en /v6 (sitio en /v6, equipo en /v6/staff)
 | `src/tour/steps.ts` | Los pasos de los dos tours |
 | `src/data/live.ts` | Premios y avisos de la noche |
 | `src/index.css` | Colores y tipografía |
+| `src/pages/pista/Home.tsx` | La landing |
+| `public/fonts/gotham.css` | Gotham: si tienen los archivos, se activan ahí |
 
 Lo que falta para producción está marcado en el código como `TODO PRODUCCIÓN`.

@@ -24,17 +24,17 @@ export function Countdown({ target, className = '' }: { target: Date; className?
   const c = useCountdown(target)
   const cells: [number, string][] = [[c.d, 'días'], [c.h, 'hs'], [c.m, 'min'], [c.s, 'seg']]
   return (
-    <div className={`flex gap-5 ${className}`} aria-label={`Faltan ${c.d} días`}>
+    <div className={`grid grid-cols-4 gap-px bg-line ${className}`} aria-label={`Faltan ${c.d} días`}>
       {cells.map(([v, l]) => (
-        <div key={l} className="text-left">
-          <div className="relative h-[1em] overflow-hidden text-[22px] font-medium leading-none tabular-nums">
+        <div key={l} className="bg-ink/80 px-2 py-3 text-center sm:px-4">
+          <div className="relative h-[1em] overflow-hidden text-[clamp(26px,3.6vw,42px)] font-black leading-none tabular-nums">
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.span key={v} className="block" initial={{ y: '-100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={{ duration: 0.35 }}>
                 {String(v).padStart(2, '0')}
               </motion.span>
             </AnimatePresence>
           </div>
-          <div className="mt-1 text-[11px] text-muted">{l}</div>
+          <div className="eyebrow mt-1.5 text-[9px]!">{l}</div>
         </div>
       ))}
     </div>

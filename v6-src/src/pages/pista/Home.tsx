@@ -1,113 +1,282 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { ArrowRight, ArrowUpRight, BellRing, MapPin, Ticket, WifiOff } from 'lucide-react'
 import { PARTY_BRANDS, brandBySlug, brandFullName } from '../../data/brands'
 import { ARTISTS, type RpcEvent } from '../../data/events'
-import { BrandScope } from '../../components/brand'
+import { BrandMark, BrandScope, useBrandTheme } from '../../components/brand'
 import { Btn } from '../../components/ui'
-import { useCountdown } from '../../components/widgets'
-import { asset } from '../../lib/assets'
+import { Countdown, Phone } from '../../components/widgets'
+import { asset, rootFile } from '../../lib/assets'
 import { longDate, money, num } from '../../lib/format'
 import { activeTier, fromPrice, nextEvent, upcoming, useEventTiers } from '../../store/demo'
 
-const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
+const MES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC']
+const easeOut = [0.16, 1, 0.3, 1] as const
 
-function Falta({ date }: { date: Date }) {
-  const c = useCountdown(date)
-  return <span className="tabular-nums">Faltan {c.d} {c.d === 1 ? 'día' : 'días'}, {c.h} h {String(c.m).padStart(2, '0')} min</span>
-}
+// ---------- 1. la próxima fecha, a pantalla completa ----------
 
-/** La portada siempre es la próxima fecha, con su flyer. */
-function NextDate({ event }: { event: RpcEvent }) {
+function Hero({ event }: { event: RpcEvent }) {
   const tiers = useEventTiers(event.id)
   const b = brandBySlug(event.brand)
   const d = new Date(event.date)
   const t = activeTier(tiers)
   const left = t ? t.stock - t.sold : 0
   const from = fromPrice(tiers)
+  const ref = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
+  const y = useTransform(scrollYProgress, [0, 1], [0, 120])
+  const rot = useTransform(scrollYProgress, [0, 1], [-2, 4])
   return (
     <BrandScope brand={event.brand}>
-      <section className="mx-auto grid max-w-[1200px] items-center gap-8 px-[clamp(16px,4vw,40px)] pt-8 pb-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-14 md:pt-14">
-        <Link to={`/evento/${event.id}`} className="block overflow-hidden rounded-2xl border border-line bg-ink-2" aria-label={`Ver ${event.name}`}>
-          <img src={asset(event.art!)} alt={`Flyer de ${event.name}`} className="block aspect-[4/5] w-full object-cover" />
-        </Link>
-        <div data-tour="hero-cta">
-          <div className="flex items-center gap-2 text-[13px] text-muted">
-            <span className="size-1.5 rounded-full bg-acc" /> Próxima fecha · {brandFullName(b)}
+      <section ref={ref} className="relative isolate overflow-hidden">
+        {/* el color del flyer tiñe el fondo animado */}
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_75%_35%,rgba(var(--acc-rgb),.28),transparent_55%)]" />
+        <div className="mx-auto grid min-h-[calc(100svh-64px)] max-w-[1400px] items-center gap-10 px-[clamp(16px,4vw,56px)] py-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:gap-16">
+          <div className="order-2 lg:order-1" data-tour="hero-cta">
+            <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: easeOut }} className="flex flex-wrap items-center gap-3">
+              <span className="label flex items-center gap-2 border border-acc px-2.5 py-1 text-[10px]! text-acc"><span className="pulse-dot" /> Próxima fecha</span>
+              <span className="label text-[10px]! text-muted">{brandFullName(b)}</span>
+            </motion.div>
+            <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.08, ease: easeOut }}
+              className="display mt-6 text-[clamp(44px,6.8vw,116px)] [text-shadow:0_0_60px_rgba(var(--acc-rgb),.35)]">
+              {event.name}
+            </motion.h1>
+            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="mt-4 text-[clamp(17px,1.6vw,22px)] font-bold text-acc">{event.sub}</motion.p>
+
+            <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.7, ease: easeOut }}
+              className="mt-8 grid max-w-2xl gap-px bg-line sm:grid-cols-3">
+              <div className="bg-ink/80 p-4"><div className="eyebrow mb-1.5">Cuándo</div><div className="font-bold first-letter:uppercase">{longDate(d).replace(/ de \d{4}$/, '')}</div><div className="mono text-[11px] text-muted">{event.hours}</div></div>
+              <div className="bg-ink/80 p-4"><div className="eyebrow mb-1.5">Dónde</div><div className="font-bold">{event.venue}</div><div className="mono truncate text-[11px] text-muted">{event.addr}</div></div>
+              <div className="bg-ink/80 p-4"><div className="eyebrow mb-1.5">Lineup</div><div className="font-bold leading-snug">{event.lineup.map((a) => ARTISTS[a]?.name).join(' · ')}</div></div>
+            </motion.div>
+
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="mt-5 max-w-2xl"><Countdown target={d} /></motion.div>
+
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="mt-8 flex flex-wrap items-center gap-4">
+              <Btn to={`/evento/${event.id}`} size="lg" icon={<Ticket size={15} />}>Comprar entradas</Btn>
+              <Btn to={`/evento/${event.id}`} size="lg" variant="ghost">Ver la fecha</Btn>
+              <span className="mono text-[11px] text-muted">
+                {from !== Infinity && <>Desde <b className="text-paper">{money(from)}</b></>}
+                {t && left <= 60 && <> · <span className="text-warn">quedan {num(left)} {t.name}</span></>}
+              </span>
+            </motion.div>
           </div>
-          <h1 className="display mt-4 text-[clamp(40px,6.4vw,76px)]">{event.name}</h1>
-          <p className="mt-2 text-lg text-muted">{event.sub}</p>
 
-          <dl className="mt-8 divide-y divide-line border-y border-line text-[15px]">
-            <div className="flex justify-between gap-4 py-3"><dt className="text-muted">Cuándo</dt><dd className="text-right first-letter:uppercase">{longDate(d).replace(/ de \d{4}$/, '')} · {event.hours}</dd></div>
-            <div className="flex justify-between gap-4 py-3"><dt className="text-muted">Dónde</dt><dd className="text-right">{event.venue} · {event.addr}</dd></div>
-            <div className="flex justify-between gap-4 py-3"><dt className="text-muted">Lineup</dt><dd className="text-right">{event.lineup.map((a) => ARTISTS[a]?.name).join(' · ')}</dd></div>
-          </dl>
-
-          <p className="mt-5 text-sm text-muted"><Falta date={d} />{t && left <= 60 && <> · <span className="text-warn">quedan {num(left)} {t.name}</span></>}</p>
-
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Btn to={`/evento/${event.id}`} size="lg">Comprar entradas{from !== Infinity && <span className="font-normal opacity-60">desde {money(from)}</span>}</Btn>
-            <Btn to={`/evento/${event.id}`} size="lg" variant="ghost">Ver la fecha</Btn>
-          </div>
+          <motion.div className="order-1 mx-auto w-full max-w-[480px] lg:order-2" style={{ y, rotate: rot }}
+            initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: easeOut }}>
+            <Link to={`/evento/${event.id}`} className="group relative block" aria-label={`Ver ${event.name}`}>
+              <div className="absolute -inset-6 -z-10 bg-[rgba(var(--acc-rgb),.35)] blur-3xl transition group-hover:bg-[rgba(var(--acc-rgb),.5)]" />
+              <img src={asset(event.art!)} alt={`Flyer de ${event.name}`} className="block aspect-[4/5] w-full border border-line-2 object-cover shadow-[0_40px_120px_-30px_rgba(0,0,0,.9)]" />
+            </Link>
+          </motion.div>
         </div>
       </section>
     </BrandScope>
   )
 }
 
-function DateRow({ event }: { event: RpcEvent }) {
-  const tiers = useEventTiers(event.id)
-  const d = new Date(event.date)
-  const from = fromPrice(tiers)
+// ---------- 2. cinta con todas las fechas ----------
+
+function Ticker({ events }: { events: RpcEvent[] }) {
+  const items = events.map((e) => { const d = new Date(e.date); return `${e.name} · ${d.getDate()} ${MES[d.getMonth()]} · ${e.venue}` })
+  const row = [...items, ...items, ...items]
   return (
-    <Link to={`/evento/${event.id}`} className="group grid grid-cols-[56px_64px_1fr_auto] items-center gap-4 py-4 sm:grid-cols-[64px_80px_1fr_auto] sm:gap-6">
-      <div className="text-center leading-none"><div className="text-2xl font-semibold tabular-nums">{d.getDate()}</div><div className="mt-1 text-[12px] text-muted">{MES[d.getMonth()]}</div></div>
-      <img src={asset(event.art!)} alt="" className="aspect-square w-full rounded-lg object-cover" loading="lazy" />
-      <div className="min-w-0">
-        <div className="truncate text-[17px] font-medium">{event.name}</div>
-        <div className="truncate text-sm text-muted">{event.sub} · {event.venue}</div>
-      </div>
-      <div className="flex items-center gap-3 text-sm text-muted">
-        <span className="hidden sm:inline">{from === Infinity ? 'Agotado' : `desde ${money(from)}`}</span>
-        <ArrowUpRight size={18} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-paper" />
-      </div>
-    </Link>
+    <div className="marquee -rotate-1 border-y border-ink bg-lime py-3 text-ink" aria-label="Próximas fechas">
+      <div>{[0, 1].map((k) => <span key={k} className="flex">{row.map((t, i) => <span key={k + '-' + i} className="label px-6 text-[12px]! font-bold">{t} <span className="pl-6">✦</span></span>)}</span>)}</div>
+    </div>
   )
 }
 
+// ---------- 3. las próximas fechas con su flyer ----------
+
+function DateCard({ event, i }: { event: RpcEvent; i: number }) {
+  const tiers = useEventTiers(event.id)
+  const d = new Date(event.date)
+  const from = fromPrice(tiers)
+  const b = brandBySlug(event.brand)
+  return (
+    <BrandScope brand={event.brand}>
+      <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.8, delay: i * 0.08, ease: easeOut }}>
+        <Link to={`/evento/${event.id}`} className="group block border border-line bg-ink-2/70 glow-hover">
+          <div className="relative overflow-hidden">
+            <img src={asset(event.art!)} alt={`Flyer de ${event.name}`} loading="lazy" className="block aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
+            <div className="absolute top-3 left-3 bg-ink/85 px-3 py-2 text-center backdrop-blur">
+              <div className="text-2xl leading-none font-black">{d.getDate()}</div>
+              <div className="label mt-1 text-[9px]! text-acc">{MES[d.getMonth()]}</div>
+            </div>
+          </div>
+          <div className="flex items-end justify-between gap-3 p-4">
+            <div className="min-w-0">
+              <div className="label text-[9.5px]! text-acc">{b.short}</div>
+              <div className="mt-1 truncate text-xl leading-tight font-black uppercase tracking-tight">{event.name}</div>
+              <div className="mono mt-1 truncate text-[11px] text-muted">{event.sub} · {event.venue}</div>
+            </div>
+            <div className="shrink-0 text-right">
+              <div className="eyebrow text-[9px]!">Desde</div>
+              <div className="font-black">{from === Infinity ? '—' : money(from)}</div>
+            </div>
+          </div>
+        </Link>
+      </motion.div>
+    </BrandScope>
+  )
+}
+
+// ---------- 4. la pista en video ----------
+
+/** El video pesa: se carga recién cuando aparece en pantalla. */
+function PistaVideo() {
+  const ref = useRef<HTMLVideoElement>(null)
+  const [src, setSrc] = useState<string | undefined>()
+  useEffect(() => {
+    const v = ref.current
+    if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { setSrc(asset('web/javi-pista.mp4')); v.play().catch(() => {}) } else v.pause()
+    }, { threshold: 0.2 })
+    io.observe(v)
+    return () => io.disconnect()
+  }, [])
+  useEffect(() => { if (src) ref.current?.play().catch(() => {}) }, [src])
+  return <video ref={ref} src={src} poster={asset('javicumple26-800x380jpg.jpg')} muted loop playsInline preload="none" className="absolute inset-0 h-full w-full object-cover" />
+}
+
+function Pista() {
+  const stats: [string, string][] = [['1996', 'Desde'], ['30', 'Años'], ['5', 'Fiestas'], ['+28', 'Ediciones']]
+  return (
+    <section className="relative isolate my-24 overflow-hidden border-y border-line">
+      <PistaVideo />
+      <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/20" />
+      <div className="relative mx-auto flex min-h-[70svh] max-w-[1400px] flex-col justify-center px-[clamp(16px,4vw,56px)] py-20">
+        <span className="eyebrow text-acc2!">Rave Parties Corp · Buenos Aires</span>
+        <motion.h2 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: easeOut }}
+          className="display mt-5 max-w-[14ch] text-[clamp(44px,7.5vw,112px)]">No seguimos la escena. <span className="chrome-text">La hacemos.</span></motion.h2>
+        <p className="mt-6 max-w-[52ch] text-[#C2D2E2]">Treinta años armando pistas, rituales y recuerdos. De la primera Magic en Niceto Club en el 2000 a Infected Mushroom en Groove.</p>
+        <div className="mt-10 grid max-w-3xl grid-cols-2 gap-px bg-line sm:grid-cols-4">
+          {stats.map(([v, l]) => <div key={l} className="bg-ink/80 p-5 backdrop-blur"><div className="text-[clamp(32px,4vw,52px)] leading-none font-black">{v}</div><div className="eyebrow mt-2">{l}</div></div>)}
+        </div>
+        <div className="mt-8"><Btn to="/historia" variant="ghost">La historia</Btn></div>
+      </div>
+    </section>
+  )
+}
+
+// ---------- 5. las cinco fiestas ----------
+
+function Fiestas() {
+  return (
+    <section className="mx-auto max-w-[1400px] px-[clamp(16px,4vw,56px)]">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <h2 className="display text-[clamp(40px,6vw,84px)]">Cinco fiestas</h2>
+        <Link to="/fiestas" className="label flex items-center gap-1.5 text-muted hover:text-paper">Conocelas <ArrowRight size={13} /></Link>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        {PARTY_BRANDS.map((b, i) => (
+          <BrandScope key={b.slug} brand={b.slug}>
+            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06, duration: 0.7, ease: easeOut }}>
+              <Link to={`/fiesta/${b.slug}`} className="group relative flex min-h-[260px] flex-col justify-between overflow-hidden border border-line bg-ink-2/70 p-5 glow-hover">
+                <div className="absolute inset-0 -z-0 opacity-0 transition duration-500 group-hover:opacity-100" style={{ background: 'radial-gradient(circle at 50% 0%, rgba(var(--acc-rgb),.25), transparent 70%)' }} />
+                <div className="relative flex h-16 items-center"><BrandMark brand={b} size="md" /></div>
+                <div className="relative">
+                  <div className="text-lg leading-tight font-black uppercase tracking-tight">{brandFullName(b)}</div>
+                  <div className="mono mt-1 text-[11px] text-acc">{b.kicker}</div>
+                  <ArrowUpRight size={18} className="mt-4 text-muted transition group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-acc" />
+                </div>
+              </Link>
+            </motion.div>
+          </BrandScope>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+// ---------- 6. la app ----------
+
+function AppTeaser() {
+  return (
+    <section className="mx-auto my-28 grid max-w-[1400px] items-center gap-12 px-[clamp(16px,4vw,56px)] lg:grid-cols-[1fr_auto]">
+      <div>
+        <span className="eyebrow text-acc2!">RPC en tu celu</span>
+        <h2 className="display mt-4 max-w-[13ch] text-[clamp(40px,6vw,84px)]">Estás bailando y te llega</h2>
+        <ul className="mt-8 max-w-xl space-y-4">
+          {[
+            [BellRing, 'Sorteos en plena fiesta', 'Una cerveza, un helado, un upgrade al Boiler. Te llega al celu y lo canjeás con un QR.'],
+            [Ticket, 'Tus entradas, siempre a mano', 'El QR vive en la app y funciona aunque en la pista no haya señal.'],
+            [MapPin, 'Quién toca ahora', 'El timetable en vivo y un aviso 10 minutos antes de los que no te querés perder.'],
+          ].map(([I, t, d]) => {
+            const Icon = I as typeof BellRing
+            return (
+              <li key={t as string} className="flex gap-4 border-t border-line pt-4">
+                <Icon size={20} className="mt-0.5 shrink-0 text-acc" />
+                <div><b className="block text-lg uppercase tracking-tight">{t as string}</b><span className="text-sm text-muted">{d as string}</span></div>
+              </li>
+            )
+          })}
+        </ul>
+        <div className="mt-8 flex flex-wrap gap-3"><Btn to="/tribu">Abrí tu cuenta</Btn><span className="mono flex items-center gap-2 text-[11px] text-muted"><WifiOff size={13} /> Se instala desde el navegador</span></div>
+      </div>
+      <motion.div initial={{ opacity: 0, y: 40, rotate: 3 }} whileInView={{ opacity: 1, y: 0, rotate: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: easeOut }}>
+        <Phone className="shadow-[0_40px_120px_-20px_rgba(22,139,255,.45)]">
+          <div className="absolute inset-0 flex flex-col bg-[radial-gradient(circle_at_50%_0%,#0f4585_0%,#061426_45%,#02040A_80%)] px-2.5 pt-12">
+            <div className="text-center">
+              <div className="text-[11px] text-white/70">Sábado 22 de agosto</div>
+              <div className="text-[52px] leading-none font-semibold tracking-tight tabular-nums">03:12</div>
+            </div>
+            <div className="mt-6 space-y-2">
+              {[
+                ['¡Te ganaste una cerveza!', 'Saliste sorteado/a entre los 25 fieles de RPC que están en la pista. Mostrá el QR en la barra 🍺', 'ahora'],
+                ['⏰ En 10 minutos: NAX', 'Closing set en el main. Acercate.', 'hace 8 min'],
+              ].map(([t, d, w], i) => (
+                <motion.div key={t} initial={{ opacity: 0, y: -24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.6 + i * 0.5, type: 'spring', damping: 18 }}
+                  className="flex gap-2.5 rounded-[14px] bg-white/12 p-2.5 backdrop-blur-xl">
+                  <img src={rootFile('icons/icon-192.png')} alt="" className="size-8 shrink-0 rounded-[8px]" />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-2"><b className="text-[11px]">RPC</b><span className="text-[10px] text-white/50">{w}</span></div>
+                    <div className="text-[12.5px] leading-snug font-bold">{t}</div>
+                    <div className="text-[12px] leading-snug text-white/75">{d}</div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </Phone>
+      </motion.div>
+    </section>
+  )
+}
+
+// ---------- landing ----------
+
 export default function Home() {
   const next = nextEvent()
-  const rest = upcoming().filter((e) => e.id !== next.id)
+  useBrandTheme(next.brand)
+  const all = upcoming()
+  const rest = all.filter((e) => e.id !== next.id)
   return (
     <div>
-      <NextDate event={next} />
+      <Hero event={next} />
+      <Ticker events={all} />
 
-      <section className="mx-auto max-w-[1200px] px-[clamp(16px,4vw,40px)] py-10">
-        <div className="mb-4 flex items-end justify-between">
-          <h2 className="display text-[clamp(24px,3vw,32px)]">Más fechas</h2>
-          <Link to="/agenda" className="flex items-center gap-1 text-sm text-muted hover:text-paper">Agenda completa <ArrowRight size={14} /></Link>
+      <section className="mx-auto mt-24 max-w-[1400px] px-[clamp(16px,4vw,56px)]">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <h2 className="display text-[clamp(40px,6vw,84px)]">Lo que viene</h2>
+          <Link to="/agenda" className="label flex items-center gap-1.5 text-muted hover:text-paper">Agenda completa <ArrowRight size={13} /></Link>
         </div>
-        <div className="divide-y divide-line border-y border-line">
-          {rest.map((e) => <DateRow key={e.id} event={e} />)}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-[1200px] px-[clamp(16px,4vw,40px)] py-10">
-        <h2 className="display mb-6 text-[clamp(24px,3vw,32px)]">Las fiestas</h2>
-        <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
-          {PARTY_BRANDS.map((b) => (
-            <Link key={b.slug} to={`/fiesta/${b.slug}`} className="group flex min-h-[150px] flex-col justify-between bg-ink p-5 transition hover:bg-ink-2">
-              <span className="text-[17px] font-medium leading-tight">{brandFullName(b)}</span>
-              <span className="flex items-end justify-between gap-2 text-[13px] text-muted">{b.kicker}<ArrowUpRight size={16} className="shrink-0 opacity-0 transition group-hover:opacity-100" /></span>
-            </Link>
-          ))}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {rest.map((e, i) => <DateCard key={e.id} event={e} i={i} />)}
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1200px] px-[clamp(16px,4vw,40px)] pt-6">
-        <Link to="/primera-vez" className="flex items-center justify-between gap-4 border-t border-line pt-6 text-sm text-muted hover:text-paper">
+      <Pista />
+      <Fiestas />
+      <AppTeaser />
+
+      <section className="mx-auto mb-20 max-w-[1400px] px-[clamp(16px,4vw,56px)]">
+        <Link to="/primera-vez" className="group flex items-center justify-between gap-4 border-t border-line pt-6 text-sm text-muted hover:text-paper">
           <span>¿Nunca viniste a una fiesta de RPC? Te contamos cómo es una noche.</span>
-          <ArrowRight size={16} className="shrink-0" />
+          <ArrowRight size={16} className="shrink-0 transition group-hover:translate-x-1" />
         </Link>
       </section>
     </div>

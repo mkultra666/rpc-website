@@ -11,6 +11,7 @@ import { useDemo } from '../../store/demo'
 import { toast } from '../../store/toast'
 import { shortDate, timeAgo } from '../../lib/format'
 import { rootFile } from '../../lib/assets'
+import { ChromeGrid } from '../ChromeGrid'
 
 export const MODULE_META: Record<Module, { label: string; to: string; icon: typeof Home }> = {
   inicio: { label: 'Inicio', to: '/backstage', icon: Home },
@@ -30,6 +31,7 @@ function BackstageLogin() {
   const login = useDemo((s) => s.loginAdmin)
   return (
     <div className="grid min-h-svh place-items-center px-5 py-12">
+      <ChromeGrid opacity={0.35} />
       <div className="w-full max-w-md">
         <RpcLogo small className="mb-10" />
         <h1 className="display text-[clamp(32px,6vw,44px)]">App del equipo</h1>
@@ -38,9 +40,9 @@ function BackstageLogin() {
           {ADMINS.map((a) => (
             <button key={a.role} data-tour={`login-${a.role}`}
               onClick={() => { login(a.role); toast(`Hola, ${a.name}`, 'ok') }}
-              className="flex flex-col items-start gap-4 rounded-2xl border border-line bg-ink-2 p-5 text-left transition hover:border-line-2 hover:bg-surface">
+              className="flex flex-col items-start gap-4 border border-line bg-ink-2/80 p-5 text-left backdrop-blur glow-hover">
               <span className="grid size-11 place-items-center rounded-full text-[13px] font-semibold text-ink" style={{ background: a.color }}>{a.initials}</span>
-              <span className="text-lg font-medium">{a.name}</span>
+              <span className="text-xl font-black uppercase tracking-tight">{a.name}</span>
             </button>
           ))}
         </div>
@@ -150,12 +152,12 @@ export default function BackstageLayout() {
             {mods.map((m) => {
               const M = MODULE_META[m]
               return (
-                <NavLink key={m} to={M.to} end={m === 'inicio'} data-tour={`nav-${m}`} className={({ isActive }) => `flex items-center gap-3 rounded-lg px-3 py-2 text-[14px] transition ${isActive ? 'bg-white/8 text-paper' : 'text-muted hover:bg-white/5 hover:text-paper'}`}>
+                <NavLink key={m} to={M.to} end={m === 'inicio'} data-tour={`nav-${m}`} className={({ isActive }) => `flex items-center gap-3 px-3 py-2 text-[14px] transition ${isActive ? 'bg-white/8 text-paper' : 'text-muted hover:bg-white/5 hover:text-paper'}`}>
                   <M.icon size={16} />{M.label}
                 </NavLink>
               )
             })}
-            <Link to="/backstage/pantalla" className="mt-3 flex items-center gap-3 rounded-lg px-3 py-2 text-[14px] text-muted hover:bg-white/5 hover:text-paper"><Monitor size={16} /> Pantalla del venue</Link>
+            <Link to="/backstage/pantalla" className="mt-3 flex items-center gap-3 px-3 py-2 text-[14px] text-muted hover:bg-white/5 hover:text-paper"><Monitor size={16} /> Pantalla del venue</Link>
           </nav>
           <div className="border-t border-line p-4">
             <a href={rootFile('')} className="flex items-center gap-2 text-[13px] text-muted hover:text-paper"><Globe size={13} /> Sitio público</a>

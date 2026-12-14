@@ -8,12 +8,12 @@ import { asset } from '../lib/assets'
 
 type Variant = 'primary' | 'ghost' | 'subtle' | 'danger'
 const VARIANTS: Record<Variant, string> = {
-  primary: 'bg-paper text-ink hover:bg-white',
-  ghost: 'border border-line-2 text-paper hover:bg-white/5',
-  subtle: 'bg-white/6 text-paper hover:bg-white/10',
+  primary: 'bg-acc text-ink clip-cut shadow-[0_0_28px_rgba(var(--acc-rgb),.35)] hover:brightness-110',
+  ghost: 'border border-line-2 text-paper hover:border-acc hover:text-acc',
+  subtle: 'bg-white/5 text-paper hover:bg-white/10',
   danger: 'border border-bad/50 text-bad hover:bg-bad/10',
 }
-const SIZES = { sm: 'px-3.5 py-2 text-[12.5px]', md: 'px-5 py-2.5 text-[14px]', lg: 'px-6 py-3.5 text-[15px]' }
+const SIZES = { sm: 'px-3.5 py-2 text-[10px]', md: 'px-5 py-3 text-[11px]', lg: 'px-7 py-4 text-xs' }
 
 interface BtnProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant
@@ -24,7 +24,7 @@ interface BtnProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 export function Btn({ variant = 'primary', size = 'md', to, href, icon, className = '', children, ...rest }: BtnProps) {
-  const cls = `inline-flex items-center justify-center gap-2 rounded-full font-medium transition disabled:opacity-40 ${VARIANTS[variant]} ${SIZES[size]} ${className}`
+  const cls = `inline-flex items-center justify-center gap-2 label font-semibold transition disabled:opacity-40 ${VARIANTS[variant]} ${SIZES[size]} ${className}`
   const inner = <>{icon}{children}</>
   const tour = (rest as Record<string, unknown>)['data-tour'] as string | undefined
   if (to) return <Link to={to} className={cls} data-tour={tour}>{inner}</Link>
@@ -36,14 +36,14 @@ export function Btn({ variant = 'primary', size = 'md', to, href, icon, classNam
 
 export function Badge({ children, tone = 'acc', className = '' }: { children: ReactNode; tone?: 'acc' | 'ok' | 'warn' | 'bad' | 'muted' | 'demo'; className?: string }) {
   const tones = {
-    acc: 'text-paper border-line-2 bg-white/5',
+    acc: 'text-acc border-[rgba(var(--acc-rgb),.5)] bg-[rgba(var(--acc-rgb),.08)]',
     ok: 'text-ok border-ok/40 bg-ok/10',
     warn: 'text-warn border-warn/40 bg-warn/10',
     bad: 'text-bad border-bad/40 bg-bad/10',
     muted: 'text-muted border-line-2',
-    demo: 'text-muted border-line-2',
+    demo: 'text-ink bg-lime border-lime',
   }
-  return <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-[3px] text-[11.5px] font-medium ${tones[tone]} ${className}`}>{children}</span>
+  return <span className={`label inline-flex items-center gap-1.5 border px-2 py-[3px] text-[9.5px]! font-semibold ${tones[tone]} ${className}`}>{children}</span>
 }
 
 export const DemoBadge = ({ className = '' }: { className?: string }) => <Badge tone="demo" className={className}>Demo · datos de ejemplo</Badge>
@@ -54,9 +54,9 @@ export function SectionHead({ n, title, eyebrow, right }: { n?: string; title: R
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3 md:mb-8">
       {n && <span className="sr-only">{n}</span>}
-      <h2 className="display max-w-[22ch] text-[clamp(24px,3.2vw,34px)]">{title}</h2>
+      <h2 className="display max-w-[18ch] text-[clamp(30px,4.6vw,56px)]">{title}</h2>
       <div className="flex items-center gap-3 pb-0.5">
-        {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+        {eyebrow && <span className="eyebrow text-acc2!">{eyebrow}</span>}
         {right}
       </div>
     </div>
@@ -95,7 +95,7 @@ export function Modal({ open, onClose, children, title, wide = false }: { open: 
         <motion.div className="fixed inset-0 z-[200] flex items-end justify-center bg-ink/80 backdrop-blur-md sm:items-center sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
           <motion.div
             role="dialog" aria-modal="true"
-            className={`thin-scroll relative max-h-[92svh] w-full overflow-y-auto rounded-t-2xl border border-line-2 bg-ink-2 p-5 sm:rounded-2xl sm:p-7 ${wide ? 'sm:max-w-4xl' : 'sm:max-w-lg'}`}
+            className={`thin-scroll relative max-h-[92svh] w-full overflow-y-auto border border-line-2 bg-ink-2 p-5 sm:p-7 ${wide ? 'sm:max-w-4xl' : 'sm:max-w-lg'}`}
             initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 30, opacity: 0 }}
             transition={{ type: 'spring', damping: 26, stiffness: 260 }}
             onClick={(e) => e.stopPropagation()}
@@ -116,7 +116,7 @@ export function Modal({ open, onClose, children, title, wide = false }: { open: 
 
 export function Stat({ label, value, sub, accent = false }: { label: string; value: ReactNode; sub?: ReactNode; accent?: boolean }) {
   return (
-    <div className="rounded-xl border border-line bg-surface/60 p-4">
+    <div className="border border-line bg-surface/60 p-4">
       <div className="eyebrow mb-2">{label}</div>
       <div className={`text-[clamp(24px,3vw,36px)] font-semibold leading-none tracking-tight ${accent ? 'text-acc' : ''}`}>{value}</div>
       {sub && <div className="mono mt-2 text-[11px] text-muted">{sub}</div>}

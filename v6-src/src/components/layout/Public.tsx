@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { RpcLogo, Btn } from '../ui'
 import { useDemo, nextEvent } from '../../store/demo'
+import { ChromeGrid, Cursor } from '../ChromeGrid'
 
 const LINKS = [
   { to: '/agenda', label: 'Agenda' },
@@ -22,14 +23,14 @@ function Nav() {
 
   return (
     <>
-      <nav className="sticky top-0 z-[80] border-b border-line bg-ink/85 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-1 px-[clamp(16px,4vw,40px)]">
-          <Link to="/" className="mr-auto" aria-label="Inicio · Rave Parties Corp"><RpcLogo small /></Link>
+      <nav className="sticky top-0 z-[80] border-b border-line bg-ink/70 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-[1400px] items-center gap-1 px-[clamp(16px,4vw,56px)]">
+          <Link to="/" className="mr-auto flex items-center gap-3" aria-label="Inicio · Rave Parties Corp"><RpcLogo small className="drop-shadow-[0_0_14px_var(--acc)]" /><span className="label hidden text-[9.5px]! text-muted lg:block">Est. 1996 · Buenos Aires</span></Link>
           <div className="hidden items-center md:flex">
             {LINKS.map((l) => (
-              <NavLink key={l.to} to={l.to} className={({ isActive }) => `px-3 py-2 text-[14px] transition ${isActive ? 'text-paper' : 'text-muted hover:text-paper'}`}>{l.label}</NavLink>
+              <NavLink key={l.to} to={l.to} className={({ isActive }) => `label px-3 py-2 transition ${isActive ? 'text-paper [text-shadow:0_0_12px_var(--acc)]' : 'text-muted hover:text-paper'}`}>{l.label}</NavLink>
             ))}
-            <NavLink to="/tribu" data-tour="tribu-link" className={({ isActive }) => `px-3 py-2 text-[14px] transition ${isActive ? 'text-paper' : 'text-muted hover:text-paper'}`}>{raverIn ? 'Mi cuenta' : 'Ingresar'}</NavLink>
+            <NavLink to="/tribu" data-tour="tribu-link" className={({ isActive }) => `label px-3 py-2 transition ${isActive ? 'text-paper [text-shadow:0_0_12px_var(--acc)]' : 'text-muted hover:text-paper'}`}>{raverIn ? 'Mi cuenta' : 'Ingresar'}</NavLink>
           </div>
           <Btn to={`/evento/${next.id}`} size="sm" className="ml-2">Entradas</Btn>
           <button onClick={() => setOpen(true)} className="ml-1 p-2 text-paper md:hidden" aria-label="Abrir menú" aria-expanded={open}><Menu size={22} /></button>
@@ -45,7 +46,7 @@ function Nav() {
             </div>
             <div className="mt-10 flex flex-col">
               {[{ to: '/', label: 'Inicio' }, ...LINKS, { to: '/tribu', label: raverIn ? 'Mi cuenta' : 'Ingresar' }].map((l) => (
-                <Link key={l.to} to={l.to} className="border-b border-line py-4 text-2xl font-medium tracking-tight">{l.label}</Link>
+                <Link key={l.to} to={l.to} className="display border-b border-line py-3 text-[clamp(34px,10vw,52px)] hover:text-acc">{l.label}</Link>
               ))}
             </div>
             <div className="mt-auto"><Btn to={`/evento/${next.id}`} className="w-full" size="lg">Comprar entradas</Btn></div>
@@ -58,11 +59,11 @@ function Nav() {
 
 function Footer() {
   return (
-    <footer className="mt-24 border-t border-line px-[clamp(16px,4vw,40px)] pt-12 pb-16 text-sm">
-      <div className="mx-auto grid max-w-[1200px] gap-10 sm:grid-cols-2 md:grid-cols-4">
+    <footer className="relative border-t border-line bg-ink/80 px-[clamp(16px,4vw,56px)] pt-12 pb-16 text-sm backdrop-blur">
+      <div className="mx-auto grid max-w-[1400px] gap-10 sm:grid-cols-2 md:grid-cols-4">
         <div>
           <RpcLogo small />
-          <p className="mt-4 max-w-[30ch] text-muted">Rave Parties Corp. Fiestas de música electrónica en Buenos Aires desde 1996.</p>
+          <p className="mt-4 max-w-[30ch] text-muted">No seguimos la escena. La hacemos. Treinta años de fiestas en Buenos Aires · 1996 — 2026.</p>
         </div>
         <div className="flex flex-col gap-2">
           <span className="eyebrow mb-1">Fiestas</span>
@@ -88,9 +89,9 @@ function Footer() {
           <a href="./staff/" className="text-muted hover:text-paper">App del equipo ↗</a>
         </div>
       </div>
-      <div className="mx-auto mt-12 flex max-w-[1200px] flex-wrap justify-between gap-3 border-t border-line pt-6 text-[12px] text-muted">
+      <div className="label mx-auto mt-12 flex max-w-[1400px] flex-wrap justify-between gap-3 border-t border-line pt-6 text-[9.5px]! text-muted">
         <span>© 1996 — 2026 Rave Parties Corp · +18</span>
-        <span>Demo con datos de ejemplo · V6</span>
+        <span>Demo · datos de ejemplo · V6</span>
       </div>
     </footer>
   )
@@ -101,9 +102,11 @@ export default function PublicLayout() {
   useEffect(() => { window.scrollTo(0, 0) }, [loc.pathname])
   return (
     <div className="min-h-svh">
+      <ChromeGrid />
+      <Cursor />
       <a href="#contenido" className="skip" onClick={(e) => { e.preventDefault(); document.getElementById('contenido')?.focus() }}>Saltar al contenido</a>
       <Nav />
-      <motion.main id="contenido" tabIndex={-1} className="outline-none" key={loc.pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+      <motion.main id="contenido" tabIndex={-1} className="relative outline-none" key={loc.pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
         <Outlet />
       </motion.main>
       <Footer />

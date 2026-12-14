@@ -39,9 +39,9 @@ export default function Evento() {
       {/* cabecera */}
       <section className="border-b border-line">
         <div className="mx-auto grid max-w-[1200px] items-center gap-8 px-[clamp(16px,4vw,40px)] py-8 md:grid-cols-[minmax(0,380px)_1fr] md:gap-12 md:py-14">
-          <EventArt event={ev} className="overflow-hidden rounded-2xl border border-line" />
+          <EventArt event={ev} className="overflow-hidden border border-line" />
           <div className="flex flex-col">
-            <div className="flex items-center gap-2 text-[13px] text-muted"><span className="size-1.5 rounded-full bg-acc" />{brandFullName(b)}</div>
+            <div className="label flex items-center gap-2 text-[10px]! text-acc"><span className="pulse-dot" />{brandFullName(b)}</div>
             <h1 className="display mt-4 text-[clamp(40px,6vw,72px)]">{ev.name}</h1>
             <div className="mt-2 text-lg text-muted">{ev.sub}</div>
             <div className="mt-6"><VenueLine event={ev} /></div>
@@ -64,7 +64,7 @@ export default function Evento() {
                 return (
                   <li key={aid} className="flex items-center justify-between gap-4 py-4">
                     <div>
-                      <div className="text-xl font-medium tracking-tight">{a.name}</div>
+                      <div className="text-2xl font-black uppercase tracking-tight">{a.name}</div>
                       <div className="text-[13px] text-muted">{a.role} · {a.origin}{a.ig ? ` · @${a.ig}` : ''}</div>
                     </div>
                     <button onClick={() => { toggleArtist(aid); toast(f ? `Dejaste de seguir a ${a.name}` : `Te avisamos cuando ${a.name} vuelva a tocar`, 'ok') }} aria-pressed={f} aria-label={`Seguir a ${a.name}`} className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] ${f ? 'border-line-2 text-paper' : 'border-line text-muted hover:text-paper'}`}>
@@ -120,7 +120,7 @@ export default function Evento() {
           {/* Stage Boiler */}
           {boiler && (
             <section>
-              <div className="rounded-2xl border border-line p-6 md:p-8">
+              <div className="border border-line p-6 md:p-8">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
                     <span className="mono flex items-center gap-2 text-[11px] text-acc"><Crown size={14} /> Experiencia premium</span>
@@ -142,7 +142,7 @@ export default function Evento() {
           {/* mapa */}
           <section>
             <SectionHead title="Cómo llegar" eyebrow={ev.venue} />
-            <div className="space-y-4 rounded-2xl border border-line p-5">
+            <div className="space-y-4 border border-line p-5">
               <VenueLine event={ev} />
               <ul className="space-y-1.5 text-sm text-muted">
                 {ev.venue === 'Groove' ? <>
@@ -161,7 +161,7 @@ export default function Evento() {
 
         {/* columna de compra */}
         <aside className="order-first lg:order-none lg:sticky lg:top-24 lg:self-start" id="comprar" data-tour="tiers">
-          <div className="rounded-2xl border border-line-2 bg-ink-2 p-5">
+          <div className="border border-line-2 bg-ink-2 p-5">
             <div className="mb-4 flex items-center justify-between">
               <span className="flex items-center gap-2 text-[13px] text-muted"><span className="pulse-dot" /> Entradas</span>
               <Badge tone="muted">Sin cargo por servicio</Badge>

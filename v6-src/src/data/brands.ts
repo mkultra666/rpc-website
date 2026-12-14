@@ -104,7 +104,7 @@ export const BRANDS: Brand[] = [
   {
     slug: 'rpc',
     name: 'RPC', name2: '30 años', short: 'RPC 30',
-    c: '#F4F4F5', c2: '#F4F4F5', texture: 'chrome',
+    c: '#168BFF', c2: '#9DFF00', texture: 'chrome',
     logo: 'RPC LOGO BLANCO.png',
     kicker: 'Rave Parties Corp · est. 1996',
     manifesto: 'No seguimos la escena. La hacemos.',
