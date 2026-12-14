@@ -1,6 +1,6 @@
 /**
  * RAVER DEMO — la cuenta con la que se entra a La Tribu en la presentación.
- * Persona ficticia. Viene desde 2008 (logro Founder) y fue a 4 de las 5 marcas:
+ * Persona ficticia. Viene desde 2008 (logro Founder) y fue a 4 de las propuestas de la demo:
  * le falta Get Out of the City para desbloquear "Full Spectrum" en vivo.
  * TODO PRODUCCIÓN: Supabase Auth (link mágico por mail, Google, código por WhatsApp).
  */
@@ -45,7 +45,7 @@ export const LEVELS = [
 export const pointsFor = (stamps: number, referrals: number) => stamps * 120 + referrals * 50
 
 export const ACHIEVEMENTS = [
-  { id: 'full-spectrum', name: 'Full Spectrum', desc: 'Fuiste a las 5 marcas' },
+  { id: 'full-spectrum', name: 'Full Spectrum', desc: 'Fuiste a todas las propuestas de RPC' },
   { id: 'founder', name: 'Founder', desc: 'Venís desde antes de 2010' },
   { id: 'resistance', name: 'Resistance', desc: '5 Trance Resistance' },
 ] as const

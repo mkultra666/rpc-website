@@ -1,12 +1,11 @@
-import { useRef, useState } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { useState } from 'react'
+import { motion } from 'framer-motion'
 import { ArrowUpRight, Lock, Play } from 'lucide-react'
 import { SETS, YT_CHANNELS, scEmbed, type DjSet } from '../../data/sets'
 import { GALLERY } from '../../data/gallery'
-import { TIMELINE } from '../../data/timeline'
 import { brandBySlug } from '../../data/brands'
 import { BrandScope } from '../../components/brand'
-import { Badge, Reveal, SectionHead } from '../../components/ui'
+import { Btn, SectionHead } from '../../components/ui'
 import { Wave } from '../../components/widgets'
 import { Lightbox, useLightbox } from '../../components/Lightbox'
 import { asset, bg } from '../../lib/assets'
@@ -96,7 +95,7 @@ export function Archivo() {
   )
 }
 
-// ---------- +30 AÑOS EN LA ESCENA ----------
+// ---------- MANIFIESTO ----------
 
 function Video({ src, poster, title, kicker, meta, portrait }: { src: string; poster: string; title: string; kicker: string; meta: string; portrait?: boolean }) {
   const [on, setOn] = useState(false)
@@ -118,53 +117,69 @@ function Video({ src, poster, title, kicker, meta, portrait }: { src: string; po
   )
 }
 
+/**
+ * MANIFIESTO — reemplaza a la vieja "historia" con fechas.
+ * Frases cortas, en presente y mirando para adelante: +30 años en la escena
+ * son respaldo, no nostalgia. Los textos se editan en MANIFESTO.
+ */
+const MANIFESTO: { t: string; hi: string; d: string }[] = [
+  { t: 'La pista', hi: 'no tiene edad.', d: 'Cambiaron los equipos, los celulares y los nombres. La pista sigue siendo el mismo lugar: donde nadie te pregunta quién sos ni de dónde venís.' },
+  { t: 'No seguimos la escena.', hi: 'La hacemos.', d: 'No esperamos a que algo esté de moda para traerlo. Lo traemos para que pase. Esa es la única regla.' },
+  { t: 'Cada noche', hi: 'es la primera.', d: 'Para alguien siempre es su primera rave. Y la armamos como si también fuera la nuestra.' },
+  { t: 'El sonido', hi: 'manda.', d: 'Sistema, line up, horarios: todo se decide pensando en la pista, no en la foto.' },
+  { t: 'Cuidarnos', hi: 'es parte de la fiesta.', d: 'Agua, respeto y el de al lado. Sin eso no hay rave que valga.' },
+  { t: 'Lo que viene', hi: 'es lo que más nos importa.', d: '+30 años en la escena no son un recuerdo: son la razón para ir por más. 2027 recién empieza.' },
+]
+
+function Statement({ m, i }: { m: (typeof MANIFESTO)[number]; i: number }) {
+  return (
+    <motion.div initial={{ opacity: 0, y: 60 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-15% 0px' }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+      className="grid gap-4 border-t border-line py-14 md:grid-cols-[110px_1fr_minmax(0,380px)] md:items-end md:gap-10 md:py-20">
+      <span className="label text-[11px]! text-acc">{String(i + 1).padStart(2, '0')}</span>
+      <h3 className="display text-[clamp(40px,6.6vw,104px)]">{m.t} <span className="chrome-text">{m.hi}</span></h3>
+      <p className="text-[#C2D2E2] md:pb-3">{m.d}</p>
+    </motion.div>
+  )
+}
+
 export function Historia() {
-  const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const x = useTransform(scrollYProgress, [0.1, 0.9], ['0%', '-55%'])
   return (
     <div>
-      <PistaBlock />
-      <Wrap>
-        <SectionHead n="01" title="La línea de tiempo" />
-        <p className="max-w-[60ch] text-[#C2D2E2]">De las primeras fiestas a las cinco marcas que hoy sostienen la programación. Bajá para recorrerla (en el celu, deslizá).</p>
-      </Wrap>
-      {/* línea de tiempo horizontal ligada al scroll en desktop */}
-      <div ref={ref} className="relative hidden h-[260vh] md:block">
-        <div className="sticky top-16 flex h-[calc(100svh-64px)] items-center overflow-hidden">
-          <motion.div style={{ x }} className="flex gap-4 pl-[clamp(14px,4vw,56px)]">
-            {TIMELINE.map((m, i) => <Milestone key={i} m={m} i={i} />)}
-          </motion.div>
-          <div className="absolute right-0 bottom-10 left-0 mx-[clamp(14px,4vw,56px)] h-px bg-line"><motion.div style={{ scaleX: scrollYProgress }} className="h-px origin-left bg-acc" /></div>
+      <section className="relative isolate overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_20%_30%,rgba(22,139,255,.22),transparent_55%),radial-gradient(ellipse_at_90%_90%,rgba(157,255,0,.08),transparent_50%)]" />
+        <div className="mx-auto max-w-[1400px] px-[clamp(16px,4vw,56px)] pt-20 pb-10 md:pt-28">
+          <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="label flex w-fit items-center gap-2 border border-lime px-2.5 py-1 text-[10px]! text-lime">Manifiesto · temporada 2027</motion.span>
+          <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            className="display mt-6 max-w-[13ch] text-[clamp(52px,9vw,148px)]">No venimos del pasado. <span className="chrome-text">Venimos de la pista.</span></motion.h1>
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="mt-8 max-w-[56ch] text-lg text-[#C2D2E2]">
+            Rave Parties Corp. +30 años en la escena y la misma pregunta de siempre: ¿qué va a sonar esta noche? Esto es lo que creemos.
+          </motion.p>
         </div>
-      </div>
-      <div className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto px-[clamp(14px,4vw,56px)] pb-6 md:hidden">
-        {TIMELINE.map((m, i) => <Milestone key={i} m={m} i={i} />)}
-      </div>
+      </section>
+
+      <section className="mx-auto max-w-[1400px] px-[clamp(16px,4vw,56px)]">
+        {MANIFESTO.map((m, i) => <Statement key={i} m={m} i={i} />)}
+      </section>
+
+      <PistaBlock />
 
       <Wrap>
-        <SectionHead n="02" title="Open to Close" eyebrow="Javier Bússola · ocho horas · un viaje" />
+        <SectionHead n="02" title="Así se ve una noche" eyebrow="Open to Close · ocho horas · un viaje" />
         <p className="mb-8 max-w-[58ch] text-[#C2D2E2]">Un artista solo en cabina de principio a fin, sin soporte. El formato más exigente que producimos, y el que mejor cuenta lo que somos.</p>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-[1fr_1fr_2fr] md:items-start">
           <Video portrait src="web/javi-pano.mp4" poster="javi.jpg" kicker="Retrato en movimiento" title="Javier Bússola" meta="Vertical · tocá para reproducir" />
           <Video portrait src="web/javi-otc.mp4" poster="javicumple26-posteo.jpg" kicker="Registro completo" title="Open to Close" meta="Vertical · con sonido" />
           <div className="col-span-2 md:col-span-1"><Video src="web/javi-pista.mp4" poster="javicumple26-800x380jpg.jpg" kicker="Registro de pista" title="La noche" meta="Horizontal · tocá para reproducir" /></div>
         </div>
-        <p className="mono mt-3 text-[11px] text-muted">Los videos se cargan sólo cuando los pedís, para que el sitio abra rápido.</p>
       </Wrap>
-    </div>
-  )
-}
 
-function Milestone({ m, i }: { m: (typeof TIMELINE)[number]; i: number }) {
-  return (
-    <Reveal delay={0.02 * i} className="relative isolate flex h-[62svh] max-h-[560px] min-h-[380px] w-[78vw] shrink-0 snap-start flex-col justify-end overflow-hidden border border-line p-6 md:w-[420px]">
-      {m.img && <div className="absolute inset-0 -z-10 bg-cover bg-center opacity-35 grayscale" style={{ backgroundImage: bg(m.img) }} />}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/70 to-transparent" />
-      <span className="stroke-text absolute top-4 left-5 text-[110px] leading-none font-semibold tracking-[-.06em]">{m.y}</span>
-      <Badge className="mb-3 w-fit">{String(i + 1).padStart(2, '0')}</Badge>
-      <h3 className="display text-4xl">{m.t}</h3>
-      <p className="mt-3 text-sm text-[#C2D2E2]">{m.d}</p>
-    </Reveal>
+      <section className="mx-auto max-w-[1400px] px-[clamp(16px,4vw,56px)] pb-24">
+        <div className="border border-acc bg-ink-2/80 p-8 backdrop-blur md:p-12">
+          <div className="display text-[clamp(34px,5vw,72px)]">Para los que <span className="text-lime">llegan hoy.</span></div>
+          <p className="mt-4 max-w-[52ch] text-[#C2D2E2]">Si es tu primera vez, mejor. Te esperamos en la pista.</p>
+          <div className="mt-8 flex flex-wrap gap-3"><Btn to="/agenda" size="lg">Ver la agenda</Btn><Btn to="/app" size="lg" variant="ghost">Bajate la app</Btn></div>
+        </div>
+      </section>
+    </div>
   )
 }

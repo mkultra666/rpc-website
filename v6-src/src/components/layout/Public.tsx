@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
+import { Menu, Smartphone, Ticket, X } from 'lucide-react'
 import { RpcLogo, Btn } from '../ui'
 import { useDemo, nextEvent } from '../../store/demo'
 import { StoreBadges } from '../StoreBadges'
@@ -9,10 +9,9 @@ import { ChromeGrid, Cursor } from '../ChromeGrid'
 
 const LINKS = [
   { to: '/agenda', label: 'Agenda' },
-  { to: '/fiestas', label: 'Fiestas' },
+  { to: '/fiestas', label: 'Propuestas' },
   { to: '/sets', label: 'Sets' },
-  { to: '/historia', label: 'Historia' },
-  { to: '/app', label: 'La app' },
+  { to: '/manifiesto', label: 'Manifiesto' },
 ]
 
 function Nav() {
@@ -30,11 +29,13 @@ function Nav() {
           <Link to="/" className="mr-auto flex items-center gap-3" aria-label="Inicio · Rave Parties Corp"><RpcLogo small className="drop-shadow-[0_0_14px_var(--acc)]" /><span className="label hidden text-[9.5px]! text-muted lg:block">Est. 1996 · Buenos Aires</span></Link>
           <div className="hidden items-center md:flex">
             {LINKS.map((l) => (
-              <NavLink key={l.to} to={l.to} className={({ isActive }) => `label px-3 py-2 transition ${isActive ? 'text-paper [text-shadow:0_0_12px_var(--acc)]' : l.to === '/app' ? 'text-lime hover:text-paper' : 'text-muted hover:text-paper'}`}>{l.label}</NavLink>
+              <NavLink key={l.to} to={l.to} className={({ isActive }) => `label px-3 py-2 transition ${isActive ? 'text-paper [text-shadow:0_0_12px_var(--acc)]' : 'text-muted hover:text-paper'}`}>{l.label}</NavLink>
             ))}
             <NavLink to="/tribu" data-tour="tribu-link" className={({ isActive }) => `label px-3 py-2 transition ${isActive ? 'text-paper [text-shadow:0_0_12px_var(--acc)]' : 'text-muted hover:text-paper'}`}>{raverIn ? 'Mi cuenta' : 'Ingresar'}</NavLink>
           </div>
-          <Btn to={`/evento/${next.id}`} size="sm" className="ml-2">Entradas</Btn>
+          {/* las dos prioridades, siempre a la vista: 1) entradas 2) la app */}
+          <Btn to={`/evento/${next.id}`} size="sm" className="ml-2" icon={<Ticket size={13} />}>Entradas</Btn>
+          <Link to="/app" data-tour="nav-app" className="label clip-cut ml-1.5 flex items-center gap-1.5 bg-lime px-3 py-2 text-[10px]! font-bold text-ink shadow-[0_0_24px_rgba(157,255,0,.35)] hover:brightness-110"><Smartphone size={13} /> La app</Link>
           <button onClick={() => setOpen(true)} className="ml-1 p-2 text-paper md:hidden" aria-label="Abrir menú" aria-expanded={open}><Menu size={22} /></button>
         </div>
       </nav>
@@ -46,12 +47,15 @@ function Nav() {
               <RpcLogo small />
               <button onClick={() => setOpen(false)} aria-label="Cerrar menú" className="p-2"><X size={24} /></button>
             </div>
-            <div className="mt-10 flex flex-col">
+            <div className="mt-8 grid grid-cols-2 gap-2">
+              <Btn to={`/evento/${next.id}`} size="lg" icon={<Ticket size={14} />}>Entradas</Btn>
+              <Link to="/app" className="label clip-cut flex items-center justify-center gap-2 bg-lime px-4 py-4 font-bold text-ink"><Smartphone size={14} /> La app</Link>
+            </div>
+            <div className="mt-6 flex flex-col">
               {[{ to: '/', label: 'Inicio' }, ...LINKS, { to: '/tribu', label: raverIn ? 'Mi cuenta' : 'Ingresar' }].map((l) => (
                 <Link key={l.to} to={l.to} className="display border-b border-line py-3 text-[clamp(34px,10vw,52px)] hover:text-acc">{l.label}</Link>
               ))}
             </div>
-            <div className="mt-auto"><Btn to={`/evento/${next.id}`} className="w-full" size="lg">Comprar entradas</Btn></div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -69,12 +73,12 @@ function Footer() {
           <StoreBadges size="sm" className="mt-5" />
         </div>
         <div className="flex flex-col gap-2">
-          <span className="eyebrow mb-1">Fiestas</span>
+          <span className="eyebrow mb-1">Explorar</span>
           <Link to="/agenda" className="text-muted hover:text-paper">Agenda</Link>
-          <Link to="/fiestas" className="text-muted hover:text-paper">Las marcas</Link>
+          <Link to="/fiestas" className="text-muted hover:text-paper">Propuestas</Link>
           <Link to="/sets" className="text-muted hover:text-paper">Sets</Link>
           <Link to="/archivo" className="text-muted hover:text-paper">Archivo</Link>
-          <Link to="/historia" className="text-muted hover:text-paper">Historia</Link>
+          <Link to="/manifiesto" className="text-muted hover:text-paper">Manifiesto</Link>
           <Link to="/primera-vez" className="text-muted hover:text-paper">¿Primera vez?</Link>
         </div>
         <div className="flex flex-col gap-2">

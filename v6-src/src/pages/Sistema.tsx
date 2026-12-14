@@ -42,7 +42,7 @@ export function BrandManual({ compact = false }: { compact?: boolean }) {
       </section>
 
       <section>
-        {!compact && <SectionHead n="02" title="Cinco mundos" eyebrow="Acento + textura por fiesta" />}
+        {!compact && <SectionHead n="02" title="Las propuestas" eyebrow="Acento por propuesta" />}
         {compact && <h3 className="eyebrow mb-4">Acento y textura por fiesta</h3>}
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {PARTY_BRANDS.map((b) => (

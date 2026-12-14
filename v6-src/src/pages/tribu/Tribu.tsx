@@ -100,11 +100,11 @@ export function useRaverStats() {
     const nextLevel = LEVELS[lvlIdx + 1]
     const trance = stamps.filter((s) => s.brand === 'trance').length
     const unlocked: Record<string, boolean> = {
-      'full-spectrum': brands.size >= 5,
+      'full-spectrum': brands.size >= PARTY_BRANDS.length,
       founder: stamps.some((s) => +s.year < 2010),
       resistance: trance >= 5,
     }
-    const progress: Record<string, string> = { 'full-spectrum': `${brands.size}/5 marcas`, founder: `Desde ${RAVER.since}`, resistance: `${trance}/5 Resistance` }
+    const progress: Record<string, string> = { 'full-spectrum': `${brands.size}/${PARTY_BRANDS.length} propuestas`, founder: `Desde ${RAVER.since}`, resistance: `${trance}/5 Resistance` }
     return { stamps, brands, points, level, nextLevel, unlocked, progress }
   }, [extraStamps, referrals])
 }
@@ -211,7 +211,7 @@ export function Pasaporte() {
   const hasExtra = extraStamps.some((s) => s.id === DEMO_UNLOCK_STAMP.id)
   return (
     <div data-tour="passport">
-      <SectionHead title="Pasaporte raver" eyebrow={`${stamps.length} sellos · ${brands.size}/5 marcas`} />
+      <SectionHead title="Pasaporte raver" eyebrow={`${stamps.length} sellos · ${brands.size}/${PARTY_BRANDS.length} propuestas`} />
       <div className="mb-10 grid gap-3 sm:grid-cols-3">
         {ACHIEVEMENTS.map((a) => {
           const on = unlocked[a.id]

@@ -358,7 +358,7 @@ export default function Produccion() {
           <p className="mono mt-3 text-[10.5px] text-muted">Arrastrá las tarjetas entre columnas (o usá las flechas en el celu).</p>
         </Panel>
       )}
-      {tab === 'calendario' && <Panel title="Calendario maestro · 5 marcas"><Calendar /></Panel>}
+      {tab === 'calendario' && <Panel title="Calendario maestro · todas las propuestas"><Calendar /></Panel>}
       {tab === 'booking' && <Panel title="Booking de artistas"><Booking /></Panel>}
       {tab === 'staff' && <Panel title="Staff de la noche"><Staff /></Panel>}
       {tab === 'bitacora' && <Panel title="Bitácora · qué salió bien y qué mal"><Logbook /></Panel>}

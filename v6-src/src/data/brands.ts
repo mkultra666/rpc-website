@@ -1,5 +1,5 @@
 /**
- * LAS 5 FIESTAS (+ la marca madre RPC para eventos especiales)
+ * PROPUESTAS DE RPC (las de la demo; hay más) + la marca madre RPC
  * ------------------------------------------------------------
  * Cada marca tiene su color de acento (`c`), un segundo tono (`c2`) y una
  * textura (`texture`) que se dibuja en <BrandTexture/>. Todo lo demás de la
@@ -109,7 +109,7 @@ export const BRANDS: Brand[] = [
     kicker: 'Rave Parties Corp · est. 1996',
     manifesto: 'No seguimos la escena. La hacemos.',
     history: 'Más de treinta años construyendo pistas, rituales y recuerdos en Buenos Aires.',
-    facts: [['Desde', '1996'], ['Marcas', '5'], ['Ediciones', '28+'], ['Base', 'Buenos Aires']],
+    facts: [['Desde', '1996'], ['Base', 'Buenos Aires']],
     sound: ['Todo el arco'],
     hero: 'recap-magic.jpg',
     photos: ['recap-magic.jpg'],
@@ -117,7 +117,7 @@ export const BRANDS: Brand[] = [
   },
 ]
 
-/** Las 5 fiestas (sin la marca madre) */
+/** Las propuestas de la demo (sin la marca madre). Hay más: se agregan acá. */
 export const PARTY_BRANDS = BRANDS.filter((b) => b.slug !== 'rpc')
 
 export const brandBySlug = (slug: string) => BRANDS.find((b) => b.slug === slug) ?? BRANDS[5]

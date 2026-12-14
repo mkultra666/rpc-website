@@ -15,22 +15,22 @@ import { num } from '../../lib/format'
 import { useDemo } from '../../store/demo'
 import { toast } from '../../store/toast'
 
-/** Índice: las 5 marcas como portales grandes. */
+/** Índice: las propuestas de RPC como portales grandes. */
 export function FiestasIndex() {
   return (
     <div className="mx-auto max-w-[1600px] px-[clamp(14px,4vw,56px)] py-14">
-      <SectionHead n="01" title="Las fiestas" eyebrow="Cinco marcas · cinco mundos" />
-      <div className="grid gap-3 lg:grid-cols-5">
+      <SectionHead n="01" title="Nuestras propuestas" eyebrow="Cada una con su pista y su gente" />
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {PARTY_BRANDS.map((b, i) => (
           <BrandScope key={b.slug} brand={b.slug}>
             <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
-              <Link to={`/fiesta/${b.slug}`} className="group relative isolate flex min-h-[300px] flex-col justify-between overflow-hidden border border-line p-5 glow-hover lg:min-h-[70svh]">
+              <Link to={`/fiesta/${b.slug}`} className="group relative isolate flex min-h-[340px] flex-col justify-between overflow-hidden border border-line p-6 glow-hover lg:min-h-[440px]">
                 <div className="absolute inset-0 -z-10 bg-cover bg-center opacity-25 grayscale transition duration-700 group-hover:scale-105 group-hover:opacity-50 group-hover:grayscale-0" style={{ backgroundImage: bg(b.hero) }} />
                 <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/60 to-transparent" />
                 <BrandTexture texture={b.texture} className="-z-10" />
                 <BrandMark brand={b} />
                 <div>
-                  <div className="display text-[clamp(30px,3.2vw,44px)]">{b.name}<br /><span className="text-acc">{b.name2}</span></div>
+                  <div className="display text-[clamp(28px,2.8vw,42px)] [overflow-wrap:anywhere]">{b.name}<br /><span className="text-acc">{b.name2}</span></div>
                   <div className="mono mt-3 text-[10.5px] text-muted">{b.kicker}</div>
                   <span className="mono mt-5 flex items-center gap-1 text-[11px] text-acc">Entrar al mundo <ArrowUpRight size={14} /></span>
                 </div>

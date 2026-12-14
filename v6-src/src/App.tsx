@@ -46,7 +46,8 @@ export default function App() {
             <Route path="accesos" element={<Accesos />} />
             <Route path="sets" element={<Sets />} />
             <Route path="archivo" element={<Archivo />} />
-            <Route path="historia" element={<Historia />} />
+            <Route path="historia" element={<Navigate to="/manifiesto" replace />} />
+            <Route path="manifiesto" element={<Historia />} />
             <Route path="sistema" element={<Sistema />} />
             <Route path="primera-vez" element={<PrimeraVez />} />
             <Route path="app" element={<LaApp />} />

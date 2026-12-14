@@ -18,11 +18,11 @@ const easeOut = [0.16, 1, 0.3, 1] as const
 
 // ---------- 1. hero: Rave Parties Corp + la próxima fecha ----------
 
-/** Cabeza del alien en alta (LOGO RPC.png tiene el alien a la izquierda y aire a la derecha). */
+/** Cabeza del alien en alta: el mismo alien cromado del menú, recortado de RPC.png (1000×800; cabeza en x 165–456, y 188–587). */
 function Alien({ className = '' }: { className?: string }) {
   return (
-    <div className={`relative aspect-[420/580] overflow-hidden ${className}`} aria-hidden>
-      <img src={asset("LOGO RPC.png")} alt="" className="absolute" style={{ top: "-13.8%", left: "-38.1%", width: "293.8%", maxWidth: "none" }} />
+    <div className={`relative aspect-[292/400] overflow-hidden ${className}`} aria-hidden>
+      <img src={asset('RPC.png')} alt="" className="absolute" style={{ top: '-47%', left: '-56.5%', width: '342.5%', maxWidth: 'none' }} />
     </div>
   )
 }
@@ -91,16 +91,16 @@ function Hero({ event }: { event: RpcEvent }) {
             No seguimos la escena. <span className="text-acc">La hacemos.</span>
           </motion.p>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55 }} className="mt-4 max-w-[52ch] text-[#C2D2E2]">
-            Más de treinta años haciendo fiestas de música electrónica en Buenos Aires. Cinco fiestas, la misma pista: Psychedelic Temple, Magic, Get Out of the City, Javier Bússola Open to Close y Trance Resistance.
+            Más de treinta años haciendo fiestas de música electrónica en Buenos Aires. Propuestas distintas para cada pista, del psytrance internacional al hard trance, del open air a las noches de ocho horas.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.62, duration: 0.7, ease: easeOut }}
             className="mt-6 max-w-[58ch] border-l-2 border-lime bg-lime/[.06] py-3 pr-4 pl-4">
             <div className="text-[clamp(18px,1.8vw,24px)] leading-tight font-black uppercase tracking-tight">2027 va a ser <span className="text-lime">un año enorme</span> para RPC.</div>
-            <p className="mt-1 text-sm text-[#C2D2E2]">Más fechas, más artistas internacionales, las cinco fiestas a pleno y la app de RPC en tu celu. Lo que viene, se vive acá primero.</p>
+            <p className="mt-1 text-sm text-[#C2D2E2]">Más fechas, más artistas internacionales, nuevas propuestas y la app de RPC en tu celu. Lo que viene, se vive acá primero.</p>
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }} className="mt-8 flex flex-wrap gap-3">
             <Btn to="/agenda" size="lg">Ver la agenda</Btn>
-            <Btn to="/historia" size="lg" variant="ghost">+30 años en la escena</Btn>
+            <Btn to="/manifiesto" size="lg" variant="ghost">Nuestro manifiesto</Btn>
           </motion.div>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.85 }} className="mt-8 border-t border-line pt-6">
             <div className="label mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px]!"><span className="text-lime">Bajate la app de RPC</span><span className="text-muted">Preventas exclusivas · happy hours · sin service charge · sorteos en la fiesta</span></div>

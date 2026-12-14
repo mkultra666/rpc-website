@@ -201,7 +201,7 @@ export function Accesos() {
       </div>
 
       <div className="mt-16 grid gap-3 md:grid-cols-2">
-        {[{ t: 'Booking', d: 'Artistas, agencias y propuestas para cualquiera de las cinco fiestas. Mandanos rider y EPK.', img: 'javi.jpg' }, { t: 'Prensa', d: 'Acreditaciones, entrevistas y material de prensa de la temporada 2027. Respondemos en 48 h.', img: 'recap-magic.jpg' }].map((c) => (
+        {[{ t: 'Booking', d: 'Artistas, agencias y propuestas para cualquiera de nuestras fiestas. Mandanos rider y EPK.', img: 'javi.jpg' }, { t: 'Prensa', d: 'Acreditaciones, entrevistas y material de prensa de la temporada 2027. Respondemos en 48 h.', img: 'recap-magic.jpg' }].map((c) => (
           <div key={c.t} className="relative isolate flex min-h-[260px] flex-col justify-end overflow-hidden border border-line p-6">
             <div className="absolute inset-0 -z-10 bg-cover bg-center opacity-40" style={{ backgroundImage: `url("${asset(c.img)}")` }} />
             <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink to-transparent" />
