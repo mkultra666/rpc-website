@@ -123,7 +123,7 @@ export function Video({ src, poster, title, kicker, meta, portrait }: { src: str
  * son respaldo, no nostalgia. Los textos se editan en MANIFESTO.
  */
 const MANIFESTO: { t: string; hi: string; d: string }[] = [
-  { t: 'La pista', hi: 'no tiene edad.', d: 'Cambiaron los equipos, los celulares y los nombres. La pista sigue siendo el mismo lugar: donde nadie te pregunta quién sos ni de dónde venís.' },
+  { t: 'Nadie te pregunta', hi: 'quién sos.', d: 'Entrás, pega el primer kick y listo: en la pista somos todos iguales. Esa es la única entrada que importa.' },
   { t: 'No seguimos la escena.', hi: 'La hacemos.', d: 'No esperamos a que algo esté de moda para traerlo. Lo traemos para que pase. Esa es la única regla.' },
   { t: 'Cada noche', hi: 'es la primera.', d: 'Para alguien siempre es su primera rave. Y la armamos como si también fuera la nuestra.' },
   { t: 'El sonido', hi: 'manda.', d: 'Sistema, line up, horarios: todo se decide pensando en la pista, no en la foto.' },
