@@ -1,0 +1,112 @@
+import { useEffect, useState } from 'react'
+import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import { AnimatePresence, motion } from 'framer-motion'
+import { Menu, X } from 'lucide-react'
+import { RpcLogo, Btn } from '../ui'
+import { useDemo, nextEvent } from '../../store/demo'
+
+const LINKS = [
+  { to: '/agenda', label: 'Agenda' },
+  { to: '/fiestas', label: 'Fiestas' },
+  { to: '/sets', label: 'Sets' },
+  { to: '/historia', label: 'Historia' },
+]
+
+function Nav() {
+  const [open, setOpen] = useState(false)
+  const raverIn = useDemo((s) => s.raverIn)
+  const loc = useLocation()
+  const next = nextEvent()
+  useEffect(() => setOpen(false), [loc.pathname])
+  useEffect(() => { document.body.style.overflow = open ? 'hidden' : '' }, [open])
+
+  return (
+    <>
+      <nav className="sticky top-0 z-[80] border-b border-line bg-ink/85 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-1 px-[clamp(16px,4vw,40px)]">
+          <Link to="/" className="mr-auto" aria-label="Inicio · Rave Parties Corp"><RpcLogo small /></Link>
+          <div className="hidden items-center md:flex">
+            {LINKS.map((l) => (
+              <NavLink key={l.to} to={l.to} className={({ isActive }) => `px-3 py-2 text-[14px] transition ${isActive ? 'text-paper' : 'text-muted hover:text-paper'}`}>{l.label}</NavLink>
+            ))}
+            <NavLink to="/tribu" data-tour="tribu-link" className={({ isActive }) => `px-3 py-2 text-[14px] transition ${isActive ? 'text-paper' : 'text-muted hover:text-paper'}`}>{raverIn ? 'Mi cuenta' : 'Ingresar'}</NavLink>
+          </div>
+          <Btn to={`/evento/${next.id}`} size="sm" className="ml-2">Entradas</Btn>
+          <button onClick={() => setOpen(true)} className="ml-1 p-2 text-paper md:hidden" aria-label="Abrir menú" aria-expanded={open}><Menu size={22} /></button>
+        </div>
+      </nav>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div className="fixed inset-0 z-[150] flex flex-col bg-ink px-6 pt-5 pb-10" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <div className="flex items-center justify-between">
+              <RpcLogo small />
+              <button onClick={() => setOpen(false)} aria-label="Cerrar menú" className="p-2"><X size={24} /></button>
+            </div>
+            <div className="mt-10 flex flex-col">
+              {[{ to: '/', label: 'Inicio' }, ...LINKS, { to: '/tribu', label: raverIn ? 'Mi cuenta' : 'Ingresar' }].map((l) => (
+                <Link key={l.to} to={l.to} className="border-b border-line py-4 text-2xl font-medium tracking-tight">{l.label}</Link>
+              ))}
+            </div>
+            <div className="mt-auto"><Btn to={`/evento/${next.id}`} className="w-full" size="lg">Comprar entradas</Btn></div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  )
+}
+
+function Footer() {
+  return (
+    <footer className="mt-24 border-t border-line px-[clamp(16px,4vw,40px)] pt-12 pb-16 text-sm">
+      <div className="mx-auto grid max-w-[1200px] gap-10 sm:grid-cols-2 md:grid-cols-4">
+        <div>
+          <RpcLogo small />
+          <p className="mt-4 max-w-[30ch] text-muted">Rave Parties Corp. Fiestas de música electrónica en Buenos Aires desde 1996.</p>
+        </div>
+        <div className="flex flex-col gap-2">
+          <span className="eyebrow mb-1">Fiestas</span>
+          <Link to="/agenda" className="text-muted hover:text-paper">Agenda</Link>
+          <Link to="/fiestas" className="text-muted hover:text-paper">Las marcas</Link>
+          <Link to="/sets" className="text-muted hover:text-paper">Sets</Link>
+          <Link to="/archivo" className="text-muted hover:text-paper">Archivo</Link>
+          <Link to="/historia" className="text-muted hover:text-paper">Historia</Link>
+          <Link to="/primera-vez" className="text-muted hover:text-paper">¿Primera vez?</Link>
+        </div>
+        <div className="flex flex-col gap-2">
+          <span className="eyebrow mb-1">Entradas</span>
+          <Link to="/tribu" className="text-muted hover:text-paper">Mi cuenta</Link>
+          <Link to="/reventa" className="text-muted hover:text-paper">Reventa oficial</Link>
+          <Link to="/gift" className="text-muted hover:text-paper">Gift cards</Link>
+          <Link to="/merch" className="text-muted hover:text-paper">Merch</Link>
+          <Link to="/accesos" className="text-muted hover:text-paper">Prensa, RRPP y booking</Link>
+        </div>
+        <div className="flex flex-col gap-2">
+          <span className="eyebrow mb-1">RPC</span>
+          <a href="https://www.instagram.com/ravepartiescorp/" target="_blank" rel="noopener noreferrer" className="text-muted hover:text-paper">Instagram ↗</a>
+          <a href="https://www.youtube.com/@RavePartiesCorp" target="_blank" rel="noopener noreferrer" className="text-muted hover:text-paper">YouTube ↗</a>
+          <a href="./staff/" className="text-muted hover:text-paper">App del equipo ↗</a>
+        </div>
+      </div>
+      <div className="mx-auto mt-12 flex max-w-[1200px] flex-wrap justify-between gap-3 border-t border-line pt-6 text-[12px] text-muted">
+        <span>© 1996 — 2026 Rave Parties Corp · +18</span>
+        <span>Demo con datos de ejemplo · V6</span>
+      </div>
+    </footer>
+  )
+}
+
+export default function PublicLayout() {
+  const loc = useLocation()
+  useEffect(() => { window.scrollTo(0, 0) }, [loc.pathname])
+  return (
+    <div className="min-h-svh">
+      <a href="#contenido" className="skip" onClick={(e) => { e.preventDefault(); document.getElementById('contenido')?.focus() }}>Saltar al contenido</a>
+      <Nav />
+      <motion.main id="contenido" tabIndex={-1} className="outline-none" key={loc.pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+        <Outlet />
+      </motion.main>
+      <Footer />
+    </div>
+  )
+}
