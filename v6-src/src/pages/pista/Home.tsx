@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 import { Link } from 'react-router'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, Ticket } from 'lucide-react'
-import { PARTY_BRANDS, brandBySlug, brandFullName } from '../../data/brands'
+import { ArrowRight, Ticket } from 'lucide-react'
+import { brandBySlug } from '../../data/brands'
 import type { RpcEvent } from '../../data/events'
-import { BrandMark, BrandScope } from '../../components/brand'
+import { BrandScope } from '../../components/brand'
 import { Btn } from '../../components/ui'
 import { Countdown } from '../../components/widgets'
 import { StoreBadges } from '../../components/StoreBadges'
@@ -163,75 +163,6 @@ function DateCard({ event, i }: { event: RpcEvent; i: number }) {
   )
 }
 
-// ---------- 4. la pista en video ----------
-
-/** El video pesa: se carga recién cuando aparece en pantalla. */
-function PistaVideo() {
-  const ref = useRef<HTMLVideoElement>(null)
-  const [src, setSrc] = useState<string | undefined>()
-  useEffect(() => {
-    const v = ref.current
-    if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { setSrc(asset('web/javi-pista.mp4')); v.play().catch(() => {}) } else v.pause()
-    }, { threshold: 0.2 })
-    io.observe(v)
-    return () => io.disconnect()
-  }, [])
-  useEffect(() => { if (src) ref.current?.play().catch(() => {}) }, [src])
-  return <video ref={ref} src={src} poster={asset('javicumple26-800x380jpg.jpg')} muted loop playsInline preload="none" className="absolute inset-0 h-full w-full object-cover" />
-}
-
-function Pista() {
-  const stats: [string, string][] = [['1996', 'Desde'], ['+30', 'Años en la escena'], ['5', 'Fiestas'], ['2027', 'Temporada']]
-  return (
-    <section className="relative isolate my-24 overflow-hidden border-y border-line">
-      <PistaVideo />
-      <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/20" />
-      <div className="relative mx-auto flex min-h-[70svh] max-w-[1400px] flex-col justify-center px-[clamp(16px,4vw,56px)] py-20">
-        <span className="eyebrow text-acc2!">La pista</span>
-        <motion.h2 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: easeOut }}
-          className="display mt-5 max-w-[14ch] text-[clamp(44px,7.5vw,112px)]">+30 años <span className="chrome-text">en la escena.</span></motion.h2>
-        <p className="mt-6 max-w-[52ch] text-[#C2D2E2]">Más de treinta años armando pistas, rituales y recuerdos. De la primera Magic en Niceto Club en el 2000 a Infected Mushroom en Groove. Y en 2027, vamos por más.</p>
-        <div className="mt-10 grid max-w-3xl grid-cols-2 gap-px bg-line sm:grid-cols-4">
-          {stats.map(([v, l]) => <div key={l} className="bg-ink/80 p-5 backdrop-blur"><div className="text-[clamp(32px,4vw,52px)] leading-none font-black">{v}</div><div className="eyebrow mt-2">{l}</div></div>)}
-        </div>
-        <div className="mt-8"><Btn to="/historia" variant="ghost">La historia</Btn></div>
-      </div>
-    </section>
-  )
-}
-
-// ---------- 5. las cinco fiestas ----------
-
-function Fiestas() {
-  return (
-    <section className="mx-auto max-w-[1400px] px-[clamp(16px,4vw,56px)]">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <h2 className="display text-[clamp(40px,6vw,84px)]">Cinco fiestas</h2>
-        <Link to="/fiestas" className="label flex items-center gap-1.5 text-muted hover:text-paper">Conocelas <ArrowRight size={13} /></Link>
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        {PARTY_BRANDS.map((b, i) => (
-          <BrandScope key={b.slug} brand={b.slug}>
-            <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06, duration: 0.7, ease: easeOut }}>
-              <Link to={`/fiesta/${b.slug}`} className="group relative flex min-h-[260px] flex-col justify-between overflow-hidden border border-line bg-ink-2/70 p-5 glow-hover">
-                <div className="absolute inset-0 -z-0 opacity-0 transition duration-500 group-hover:opacity-100" style={{ background: 'radial-gradient(circle at 50% 0%, rgba(var(--acc-rgb),.25), transparent 70%)' }} />
-                <div className="relative flex h-16 items-center"><BrandMark brand={b} size="md" /></div>
-                <div className="relative">
-                  <div className="text-lg leading-tight font-black uppercase tracking-tight">{brandFullName(b)}</div>
-                  <div className="mono mt-1 text-[11px] text-acc">{b.kicker}</div>
-                  <ArrowUpRight size={18} className="mt-4 text-muted transition group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-acc" />
-                </div>
-              </Link>
-            </motion.div>
-          </BrandScope>
-        ))}
-      </div>
-    </section>
-  )
-}
-
 // ---------- landing ----------
 
 export default function Home() {
@@ -253,8 +184,6 @@ export default function Home() {
         </div>
       </section>
 
-      <Pista />
-      <Fiestas />
       <AppSection />
 
       <section className="mx-auto mb-20 max-w-[1400px] px-[clamp(16px,4vw,56px)]">

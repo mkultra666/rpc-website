@@ -10,6 +10,7 @@ import { Badge, Reveal, SectionHead } from '../../components/ui'
 import { Wave } from '../../components/widgets'
 import { Lightbox, useLightbox } from '../../components/Lightbox'
 import { asset, bg } from '../../lib/assets'
+import { PistaBlock } from '../../components/PistaBlock'
 
 const Wrap = ({ children, wide = false }: { children: React.ReactNode; wide?: boolean }) => <div className={`mx-auto px-[clamp(14px,4vw,56px)] py-14 ${wide ? 'max-w-[1600px]' : 'max-w-[1400px]'}`}>{children}</div>
 
@@ -123,9 +124,10 @@ export function Historia() {
   const x = useTransform(scrollYProgress, [0.1, 0.9], ['0%', '-55%'])
   return (
     <div>
+      <PistaBlock />
       <Wrap>
-        <SectionHead n="01" title="+30 años en la escena" eyebrow="1996 — 2027" />
-        <p className="max-w-[60ch] text-[#C2D2E2]">De las primeras fiestas a las cinco marcas que hoy sostienen la programación. Bajá para recorrer la línea de tiempo (en el celu, deslizá).</p>
+        <SectionHead n="01" title="La línea de tiempo" />
+        <p className="max-w-[60ch] text-[#C2D2E2]">De las primeras fiestas a las cinco marcas que hoy sostienen la programación. Bajá para recorrerla (en el celu, deslizá).</p>
       </Wrap>
       {/* línea de tiempo horizontal ligada al scroll en desktop */}
       <div ref={ref} className="relative hidden h-[260vh] md:block">
