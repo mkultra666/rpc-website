@@ -3,8 +3,8 @@ import { Link } from 'react-router'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, BellRing, MapPin, Ticket, WifiOff } from 'lucide-react'
 import { PARTY_BRANDS, brandBySlug, brandFullName } from '../../data/brands'
-import { ARTISTS, type RpcEvent } from '../../data/events'
-import { BrandMark, BrandScope, useBrandTheme } from '../../components/brand'
+import type { RpcEvent } from '../../data/events'
+import { BrandMark, BrandScope } from '../../components/brand'
 import { Btn } from '../../components/ui'
 import { Countdown, Phone } from '../../components/widgets'
 import { asset, rootFile } from '../../lib/assets'
@@ -14,65 +14,91 @@ import { activeTier, fromPrice, nextEvent, upcoming, useEventTiers } from '../..
 const MES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC']
 const easeOut = [0.16, 1, 0.3, 1] as const
 
-// ---------- 1. la próxima fecha, a pantalla completa ----------
+// ---------- 1. hero: Rave Parties Corp + la próxima fecha ----------
 
-function Hero({ event }: { event: RpcEvent }) {
+/** Cabeza del alien en alta (LOGO RPC.png tiene el alien a la izquierda y aire a la derecha). */
+function Alien({ className = '' }: { className?: string }) {
+  return (
+    <div className={`relative aspect-[420/580] overflow-hidden ${className}`} aria-hidden>
+      <img src={asset("LOGO RPC.png")} alt="" className="absolute" style={{ top: "-13.8%", left: "-38.1%", width: "293.8%", maxWidth: "none" }} />
+    </div>
+  )
+}
+
+function NextCard({ event }: { event: RpcEvent }) {
   const tiers = useEventTiers(event.id)
   const b = brandBySlug(event.brand)
   const d = new Date(event.date)
   const t = activeTier(tiers)
   const left = t ? t.stock - t.sold : 0
   const from = fromPrice(tiers)
-  const ref = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], [0, 120])
-  const rot = useTransform(scrollYProgress, [0, 1], [-2, 4])
   return (
     <BrandScope brand={event.brand}>
-      <section ref={ref} className="relative isolate overflow-hidden">
-        {/* el color del flyer tiñe el fondo animado */}
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_75%_35%,rgba(var(--acc-rgb),.28),transparent_55%)]" />
-        <div className="mx-auto grid min-h-[calc(100svh-64px)] max-w-[1400px] items-center gap-10 px-[clamp(16px,4vw,56px)] py-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:gap-16">
-          <div className="order-2 lg:order-1" data-tour="hero-cta">
-            <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: easeOut }} className="flex flex-wrap items-center gap-3">
-              <span className="label flex items-center gap-2 border border-acc px-2.5 py-1 text-[10px]! text-acc"><span className="pulse-dot" /> Próxima fecha</span>
-              <span className="label text-[10px]! text-muted">{brandFullName(b)}</span>
-            </motion.div>
-            <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.08, ease: easeOut }}
-              className="display mt-6 text-[clamp(44px,6.8vw,116px)] [text-shadow:0_0_60px_rgba(var(--acc-rgb),.35)]">
-              {event.name}
-            </motion.h1>
-            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="mt-4 text-[clamp(17px,1.6vw,22px)] font-bold text-acc">{event.sub}</motion.p>
-
-            <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.7, ease: easeOut }}
-              className="mt-8 grid max-w-2xl gap-px bg-line sm:grid-cols-3">
-              <div className="bg-ink/80 p-4"><div className="eyebrow mb-1.5">Cuándo</div><div className="font-bold first-letter:uppercase">{longDate(d).replace(/ de \d{4}$/, '')}</div><div className="mono text-[11px] text-muted">{event.hours}</div></div>
-              <div className="bg-ink/80 p-4"><div className="eyebrow mb-1.5">Dónde</div><div className="font-bold">{event.venue}</div><div className="mono truncate text-[11px] text-muted">{event.addr}</div></div>
-              <div className="bg-ink/80 p-4"><div className="eyebrow mb-1.5">Lineup</div><div className="font-bold leading-snug">{event.lineup.map((a) => ARTISTS[a]?.name).join(' · ')}</div></div>
-            </motion.div>
-
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="mt-5 max-w-2xl"><Countdown target={d} /></motion.div>
-
-            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="mt-8 flex flex-wrap items-center gap-4">
-              <Btn to={`/evento/${event.id}`} size="lg" icon={<Ticket size={15} />}>Comprar entradas</Btn>
-              <Btn to={`/evento/${event.id}`} size="lg" variant="ghost">Ver la fecha</Btn>
-              <span className="mono text-[11px] text-muted">
-                {from !== Infinity && <>Desde <b className="text-paper">{money(from)}</b></>}
-                {t && left <= 60 && <> · <span className="text-warn">quedan {num(left)} {t.name}</span></>}
-              </span>
-            </motion.div>
+      <div className="relative" data-tour="hero-cta">
+        <div className="absolute -inset-6 -z-10 bg-[rgba(var(--acc-rgb),.28)] blur-3xl" />
+        <div className="border border-line-2 bg-ink-2/85 backdrop-blur-xl">
+          <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
+            <span className="label flex items-center gap-2 text-[10px]! text-acc"><span className="pulse-dot" /> Próxima fecha</span>
+            <span className="label text-[9.5px]! text-muted">{b.short}</span>
           </div>
+          <Link to={`/evento/${event.id}`} className="group block overflow-hidden" aria-label={`Ver ${event.name}`}>
+            <img src={asset(event.art!)} alt={`Flyer de ${event.name}`} className="block aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
+          </Link>
+          <div className="space-y-4 p-4">
+            <div>
+              <div className="text-2xl leading-none font-black uppercase tracking-tight">{event.name}</div>
+              <div className="mono mt-1.5 text-[11px] text-muted first-letter:uppercase">{longDate(d).replace(/ de \d{4}$/, '')} · {event.hours} · {event.venue}</div>
+            </div>
+            <Countdown target={d} small />
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <Btn to={`/evento/${event.id}`} icon={<Ticket size={14} />}>Comprar entradas</Btn>
+              <span className="mono text-[11px] text-muted">{from !== Infinity && <>desde <b className="text-paper">{money(from)}</b></>}{t && left <= 60 && <><br /><span className="text-warn">quedan {num(left)} {t.name}</span></>}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </BrandScope>
+  )
+}
 
-          <motion.div className="order-1 mx-auto w-full max-w-[480px] lg:order-2" style={{ y, rotate: rot }}
-            initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: easeOut }}>
-            <Link to={`/evento/${event.id}`} className="group relative block" aria-label={`Ver ${event.name}`}>
-              <div className="absolute -inset-6 -z-10 bg-[rgba(var(--acc-rgb),.35)] blur-3xl transition group-hover:bg-[rgba(var(--acc-rgb),.5)]" />
-              <img src={asset(event.art!)} alt={`Flyer de ${event.name}`} className="block aspect-[4/5] w-full border border-line-2 object-cover shadow-[0_40px_120px_-30px_rgba(0,0,0,.9)]" />
-            </Link>
+function Hero({ event }: { event: RpcEvent }) {
+  const ref = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
+  const y = useTransform(scrollYProgress, [0, 1], [0, 90])
+  return (
+    <section ref={ref} className="relative isolate overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_25%_40%,rgba(22,139,255,.22),transparent_55%)]" />
+      <div className="mx-auto grid min-h-[calc(100svh-64px)] max-w-[1400px] items-center gap-12 px-[clamp(16px,4vw,56px)] py-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,.65fr)] lg:gap-14">
+        <div>
+          <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="eyebrow block text-acc2!">Since 1996 · Buenos Aires</motion.span>
+          <div className="mt-5 flex items-center gap-[clamp(14px,2.4vw,36px)]">
+            <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, ease: easeOut }} style={{ y }} className="shrink-0">
+              <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}>
+                <Alien className="w-[clamp(76px,11vw,180px)] drop-shadow-[0_0_50px_rgba(22,139,255,.65)]" />
+              </motion.div>
+            </motion.div>
+            <motion.h1 initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.9, delay: 0.15, ease: easeOut }}
+              className="display text-[clamp(44px,7vw,116px)] [text-shadow:0_0_60px_rgba(22,139,255,.3)]">
+              Rave<br />Parties<br /><span className="chrome-text">Corp</span>
+            </motion.h1>
+          </div>
+          <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.7, ease: easeOut }} className="mt-7 text-[clamp(20px,2.1vw,28px)] font-black uppercase tracking-tight">
+            No seguimos la escena. <span className="text-acc">La hacemos.</span>
+          </motion.p>
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55 }} className="mt-4 max-w-[52ch] text-[#C2D2E2]">
+            Treinta años haciendo fiestas de música electrónica en Buenos Aires. Cinco fiestas, la misma pista: Psychedelic Temple, Magic, Get Out of the City, Javier Bússola Open to Close y Trance Resistance.
+          </motion.p>
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }} className="mt-8 flex flex-wrap gap-3">
+            <Btn to="/agenda" size="lg">Ver la agenda</Btn>
+            <Btn to="/historia" size="lg" variant="ghost">30 años</Btn>
           </motion.div>
         </div>
-      </section>
-    </BrandScope>
+
+        <motion.div className="mx-auto w-full max-w-[360px]" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.25, ease: easeOut }}>
+          <NextCard event={event} />
+        </motion.div>
+      </div>
+    </section>
   )
 }
 
@@ -149,9 +175,9 @@ function Pista() {
       <PistaVideo />
       <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/20" />
       <div className="relative mx-auto flex min-h-[70svh] max-w-[1400px] flex-col justify-center px-[clamp(16px,4vw,56px)] py-20">
-        <span className="eyebrow text-acc2!">Rave Parties Corp · Buenos Aires</span>
+        <span className="eyebrow text-acc2!">La pista</span>
         <motion.h2 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: easeOut }}
-          className="display mt-5 max-w-[14ch] text-[clamp(44px,7.5vw,112px)]">No seguimos la escena. <span className="chrome-text">La hacemos.</span></motion.h2>
+          className="display mt-5 max-w-[14ch] text-[clamp(44px,7.5vw,112px)]">Treinta años <span className="chrome-text">de pista.</span></motion.h2>
         <p className="mt-6 max-w-[52ch] text-[#C2D2E2]">Treinta años armando pistas, rituales y recuerdos. De la primera Magic en Niceto Club en el 2000 a Infected Mushroom en Groove.</p>
         <div className="mt-10 grid max-w-3xl grid-cols-2 gap-px bg-line sm:grid-cols-4">
           {stats.map(([v, l]) => <div key={l} className="bg-ink/80 p-5 backdrop-blur"><div className="text-[clamp(32px,4vw,52px)] leading-none font-black">{v}</div><div className="eyebrow mt-2">{l}</div></div>)}
@@ -251,7 +277,6 @@ function AppTeaser() {
 
 export default function Home() {
   const next = nextEvent()
-  useBrandTheme(next.brand)
   const all = upcoming()
   const rest = all.filter((e) => e.id !== next.id)
   return (

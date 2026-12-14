@@ -20,14 +20,14 @@ export function useCountdown(target: Date) {
   return { d: Math.floor(ms / DAY), h: Math.floor((ms / 3600000) % 24), m: Math.floor((ms / 60000) % 60), s: Math.floor((ms / 1000) % 60) }
 }
 
-export function Countdown({ target, className = '' }: { target: Date; className?: string }) {
+export function Countdown({ target, className = '', small = false }: { target: Date; className?: string; small?: boolean }) {
   const c = useCountdown(target)
   const cells: [number, string][] = [[c.d, 'días'], [c.h, 'hs'], [c.m, 'min'], [c.s, 'seg']]
   return (
     <div className={`grid grid-cols-4 gap-px bg-line ${className}`} aria-label={`Faltan ${c.d} días`}>
       {cells.map(([v, l]) => (
         <div key={l} className="bg-ink/80 px-2 py-3 text-center sm:px-4">
-          <div className="relative h-[1em] overflow-hidden text-[clamp(26px,3.6vw,42px)] font-black leading-none tabular-nums">
+          <div className={`relative h-[1em] overflow-hidden font-black leading-none tabular-nums ${small ? 'text-[24px]' : 'text-[clamp(26px,3.6vw,42px)]'}`}>
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.span key={v} className="block" initial={{ y: '-100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={{ duration: 0.35 }}>
                 {String(v).padStart(2, '0')}
