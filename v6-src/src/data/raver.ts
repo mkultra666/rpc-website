@@ -58,8 +58,16 @@ export const WARMUP_CANDIDATES = [
 ]
 
 export const MERCH = [
-  { id: 'remera-2027', name: 'Remera RPC 2027', price: 28000, img: 'RPC.png', tag: '+30 años en la escena' },
-  { id: 'buzo-tr', name: 'Buzo Trance Resistance', price: 52000, img: 'trance resistance emi korro FEED.png', tag: 'Fotocopia print' },
-  { id: 'bandana-temple', name: 'Bandana Temple', price: 14000, img: 'psychedelic temple.png', tag: 'Mandala' },
-  { id: 'poster-magic', name: 'Póster Magic 2000', price: 18000, img: 'notas_magic15-2000pista.jpg', tag: 'Archivo Niceto' },
+  { id: 'remera-30', name: 'Remera RPC 30 años', price: 28000, img: 'merch/remera-30.webp', tag: 'Edición limitada · 300 u.' },
+  { id: 'remera-temple', name: 'Remera Psychedelic Temple', price: 28000, img: 'merch/remera-temple.webp', tag: 'Mandala' },
+  { id: 'remera-resistance', name: 'Remera Trance Resistance', price: 28000, img: 'merch/remera-resistance.webp', tag: 'Fotocopia print' },
+  { id: 'buzo-rpc', name: 'Buzo RPC', price: 52000, img: 'merch/buzo-rpc.webp', tag: 'Alien / azul' },
+  { id: 'gorra-rpc', name: 'Gorra RPC', price: 22000, img: 'merch/gorra-rpc.webp', tag: 'Alien bordado' },
+  { id: 'llavero-alien', name: 'Llavero Alien', price: 9000, img: 'merch/llavero-alien.webp', tag: 'Cromado' },
+  { id: 'bandana-temple', name: 'Bandana Psychedelic Temple', price: 14000, img: 'merch/bandana-temple.webp', tag: 'Mandala' },
+  { id: 'tote-rpc', name: 'Tote RPC', price: 16000, img: 'merch/tote-rpc.webp', tag: 'La hacemos' },
+  { id: 'pulsera-boiler', name: 'Pulsera Stage Boiler', price: 6000, img: 'merch/pulsera-boiler.webp', tag: 'All night long' },
+  { id: 'stickers', name: 'Pack de stickers', price: 5000, img: 'merch/stickers.webp', tag: 'Las cinco fiestas' },
+  { id: 'vaso-rpc', name: 'Vaso RPC', price: 7000, img: 'merch/vaso-rpc.webp', tag: 'Reutilizable' },
+  { id: 'poster-magic', name: 'Póster Magic 2000', price: 18000, img: 'merch/poster-magic.webp', tag: 'Niceto Club' },
 ]

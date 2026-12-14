@@ -135,6 +135,7 @@ export function Merch() {
   return (
     <Wrap>
       <SectionHead n="01" title="Merch drop" eyebrow="Solo para los que tienen entrada" right={<DemoBadge />} />
+      <p className="mb-6 text-sm text-muted">Reservá tu drop y retiralo en el puesto de merch de la fiesta.</p>
       {!hasTicket && (
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border border-acc p-5 glow">
           <div className="flex items-center gap-3"><Lock className="text-acc" /><div><div className="font-semibold">Drop bloqueado</div><div className="text-sm text-muted">Se desbloquea con una entrada en tu billetera. Lo retirás la noche de la fiesta.</div></div></div>
@@ -146,13 +147,13 @@ export function Merch() {
           const ordered = merchOrders.includes(m.id)
           return (
             <div key={m.id} className={`group border border-line glow-hover ${hasTicket ? '' : 'opacity-60'}`}>
-              <div className="relative aspect-square overflow-hidden bg-ink-2 p-6">
-                <img src={asset(m.img)} alt={m.name} className={`h-full w-full object-contain transition duration-700 group-hover:scale-105 ${hasTicket ? '' : 'blur-sm'}`} />
-                <span className="absolute top-3 left-3"><Badge>{m.tag}</Badge></span>
+              <div className="relative aspect-square overflow-hidden bg-[#07101D]">
+                <img src={asset(m.img)} alt={m.name} width={1200} height={1200} loading="lazy" decoding="async" className={`h-full w-full object-contain transition duration-700 group-hover:scale-105 ${hasTicket ? '' : 'blur-sm'}`} />
+                <span className="absolute top-2 right-2 left-2"><Badge className="bg-ink/85! text-[8px]! sm:text-[9.5px]!">{m.tag}</Badge></span>
               </div>
               <div className="p-4">
-                <div className="font-semibold">{m.name}</div>
-                <div className="mt-1 flex items-center justify-between"><span className="text-lg font-semibold">{money(m.price)}</span>
+                <div className="min-h-[2.8em] text-sm font-semibold sm:text-base">{m.name}</div>
+                <div className="mt-2 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"><span className="text-lg font-semibold">{money(m.price)}</span>
                   <Btn size="sm" variant={ordered ? 'ghost' : 'primary'} disabled={!hasTicket || ordered} icon={ordered ? <Check size={12} /> : <ShoppingBag size={12} />} onClick={() => { orderMerch(m.id); toast(`${m.name} reservado. Lo retirás en la fiesta.`, 'ok') }}>{ordered ? 'Reservado' : 'Reservar'}</Btn>
                 </div>
               </div>
