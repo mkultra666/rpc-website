@@ -224,13 +224,14 @@ function AppTeaser() {
   return (
     <section className="mx-auto my-28 grid max-w-[1400px] items-center gap-12 px-[clamp(16px,4vw,56px)] lg:grid-cols-[1fr_auto]">
       <div>
-        <span className="eyebrow text-acc2!">RPC en tu celu</span>
-        <h2 className="display mt-4 max-w-[13ch] text-[clamp(40px,6vw,84px)]">Estás bailando y te llega</h2>
+        <span className="eyebrow text-acc2!">Estás bailando y te llega…</span>
+        <h2 className="display mt-4 max-w-[13ch] text-[clamp(40px,6vw,84px)]">¡Esa noti que <span className="chrome-text">te la sube!</span></h2>
+        <p className="mt-5 max-w-[48ch] text-lg text-[#C2D2E2]">Llega por notificación al celu, en plena fiesta. Con la app de RPC instalada, aunque lo tengas en el bolsillo.</p>
         <ul className="mt-8 max-w-xl space-y-4">
           {[
-            [BellRing, 'Sorteos en plena fiesta', 'Una cerveza, un helado, un upgrade al Boiler. Te llega al celu y lo canjeás con un QR.'],
+            [BellRing, 'Sorteos en plena fiesta', 'Una cerveza, un helado, un upgrade al Boiler. Te llega por notificación y lo canjeás con un QR.'],
             [Ticket, 'Tus entradas, siempre a mano', 'El QR vive en la app y funciona aunque en la pista no haya señal.'],
-            [MapPin, 'Quién toca ahora', 'Los set times el día de la fecha y un aviso 10 minutos antes de los que no te querés perder.'],
+            [MapPin, 'Quién toca ahora', 'Los set times el día de la fecha y una notificación 10 minutos antes de los que no te querés perder.'],
           ].map(([I, t, d]) => {
             const Icon = I as typeof BellRing
             return (

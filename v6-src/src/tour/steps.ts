@@ -40,7 +40,7 @@ export const PUBLIC_STEPS: Step[] = [
   { to: '/tribu', title: 'Ingresá a tu cuenta', text: 'Sin contraseña: link al mail, Google o código por WhatsApp. Tocá "Entrar como raver demo".', focus: 'raver-demo', prep: () => S().logoutRaver(), waitFor: () => S().raverIn },
   { to: '/tribu', title: 'Tus entradas', text: 'El QR vive en el celu y funciona sin señal. Desde acá se instala RPC como app.', focus: 'wallet', prep: () => { if (!S().raverIn) S().loginRaver() } },
   { to: '/tribu/pasaporte', title: 'El pasaporte', text: 'Un sello por cada noche, niveles y beneficios para los que vienen siempre.', focus: 'unlock-stamp', prep: () => { if (!S().raverIn) S().loginRaver() } },
-  { to: '/tribu', title: 'Premios en plena fiesta', text: 'Estás bailando y te llega: "¡Te ganaste una cerveza!". El premio queda con un QR para la barra. Los sorteos los manda el equipo desde su app.', focus: 'prizes', prep: ensurePrize },
+  { to: '/tribu', title: 'Premios en plena fiesta', text: 'Estás bailando y te llega por notificación: "¡Te ganaste una cerveza!". Esa noti que te la sube. El premio queda con un QR para la barra; los sorteos los manda el equipo desde su app.', focus: 'prizes', prep: ensurePrize },
   { to: '/', title: 'La app del equipo', text: 'Lo interno va en una app aparte: Javi, Caro, Isa y Jimmy, un solo panel con acceso a todo. Ventas, producción, finanzas, comunicación, puerta y sorteos.', link: { href: rootFile('staff/'), label: 'Abrir la app del equipo' } },
 ]
 
