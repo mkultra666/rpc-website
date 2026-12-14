@@ -566,7 +566,7 @@ export function Preferencias() {
       <section>
         <SectionHead title="Por dónde" eyebrow="Canales de aviso" />
         <div className="max-w-md divide-y divide-line border border-line">
-          {([['whatsapp', 'WhatsApp', 'Preventas y lista de espera'], ['mail', 'Mail', 'Entradas y novedades'], ['push', 'Notificaciones del celu', 'Timetable y alertas de tu recorrido']] as const).map(([k, l, d]) => (
+          {([['whatsapp', 'WhatsApp', 'Preventas y lista de espera'], ['mail', 'Mail', 'Entradas y novedades'], ['push', 'Notificaciones del celu', 'Set times y alertas de tu recorrido']] as const).map(([k, l, d]) => (
             <label key={k} className="flex items-center justify-between gap-4 p-4"><span><b className="block">{l}</b><span className="text-sm text-muted">{d}</span></span><Switch on={notifyBy[k]} onChange={async (v) => { if (k === 'push' && v) { const p = await askPush(); if (p === 'denied') { toast('El navegador bloqueó los avisos', 'warn'); return } } setNotify(k, v) }} label={l} /></label>
           ))}
         </div>

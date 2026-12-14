@@ -204,7 +204,7 @@ function AppTeaser() {
           {[
             [BellRing, 'Sorteos en plena fiesta', 'Una cerveza, un helado, un upgrade al Boiler. Te llega al celu y lo canjeás con un QR.'],
             [Ticket, 'Tus entradas, siempre a mano', 'El QR vive en la app y funciona aunque en la pista no haya señal.'],
-            [MapPin, 'Quién toca ahora', 'El timetable en vivo y un aviso 10 minutos antes de los que no te querés perder.'],
+            [MapPin, 'Quién toca ahora', 'Los set times el día de la fecha y un aviso 10 minutos antes de los que no te querés perder.'],
           ].map(([I, t, d]) => {
             const Icon = I as typeof BellRing
             return (

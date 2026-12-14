@@ -29,7 +29,7 @@ export const CHECKLIST: TaskTemplate[] = [
   { key: 'luces', title: 'Diseño de luces y visuales', area: 'Técnica', offset: 7, owner: 'isa' },
   { key: 'barra', title: 'Stock de barra y precios', area: 'Operación', offset: 5, owner: 'jimmy' },
   { key: 'staff', title: 'Grilla de staff confirmada', area: 'Operación', offset: 3, owner: 'isa' },
-  { key: 'timetable', title: 'Publicar timetable', area: 'Comunicación', offset: 2, owner: 'caro' },
+  { key: 'timetable', title: 'Publicar set times (el día de la fecha)', area: 'Comunicación', offset: 0, owner: 'caro' },
 ]
 
 export interface Task extends TaskTemplate { id: string; eventId: string; due: string; status: TaskStatus }

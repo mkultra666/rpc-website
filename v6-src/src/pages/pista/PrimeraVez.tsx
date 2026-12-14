@@ -46,7 +46,7 @@ const GLOSSARY: [string, string][] = [
   ['B2B', 'Back to back: dos DJs tocando juntos, alternando temas.'],
   ['All Access', 'Entrada que te deja moverte por todas las áreas.'],
   ['Stage Boiler', 'Experiencia premium al lado de la cabina, con barra propia.'],
-  ['Timetable', 'El horario de cada artista. Se publica 48 h antes.'],
+  ['Set times', 'El horario de cada artista. Los anunciamos el mismo día de la fecha.'],
   ['Tanda', 'Cada etapa de precios. Cuanto antes comprás, más barata.'],
 ]
 

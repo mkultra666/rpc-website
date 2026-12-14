@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
 import { Bell, BellRing, Clock, Crown, Lock, Minus, Navigation, Plus, Route as RouteIcon, UserPlus, Check } from 'lucide-react'
-import { ARTISTS, BOILER_PERKS, MAX_PER_PURCHASE, eventById } from '../../data/events'
+import { ARTISTS, BOILER_PERKS, MAX_PER_PURCHASE, eventById, setTimesOut } from '../../data/events'
 import { brandBySlug, brandFullName } from '../../data/brands'
 import { BrandScope, useBrandTheme } from '../../components/brand'
 import { EventArt } from '../../components/Flyer'
@@ -76,10 +76,10 @@ export default function Evento() {
             </ul>
           </section>
 
-          {/* timetable */}
+          {/* set times */}
           <section data-tour="timetable">
-            <SectionHead title="Timetable" eyebrow={ev.timetablePublished ? 'Publicado' : 'Se publica 48 h antes'} />
-            {ev.timetablePublished ? (
+            <SectionHead title="Set Times" eyebrow={setTimesOut(ev) ? 'Publicados hoy' : 'Se anuncian el día de la fecha'} />
+            {setTimesOut(ev) ? (
               <div>
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                   <span className="mono flex items-center gap-2 text-[11px] text-muted"><RouteIcon size={14} /> Armá tu recorrido: marcá a quién no te querés perder</span>
@@ -109,8 +109,8 @@ export default function Evento() {
                 <div className="absolute inset-0 grid place-items-center bg-ink/40 p-6 text-center">
                   <div>
                     <Lock className="mx-auto mb-3 text-acc" />
-                    <div className="text-xl font-semibold">Se publica 48 h antes</div>
-                    <p className="mt-2 text-sm text-muted">Seguí a los artistas y te avisamos apenas salga.</p>
+                    <div className="text-xl font-semibold">Se anuncian el día de la fecha</div>
+                    <p className="mt-2 text-sm text-muted">Seguí a los artistas y te avisamos apenas salgan.</p>
                   </div>
                 </div>
               </div>

@@ -1,4 +1,5 @@
 import type { BrandSlug } from './brands'
+import { now as clock } from '../lib/clock'
 
 /**
  * PRÓXIMAS FECHAS, ARTISTAS Y TANDAS — datos de ejemplo
@@ -108,8 +109,6 @@ export interface RpcEvent {
   lede: string
   lineup: string[]
   timetable: Slot[]
-  /** el timetable se publica 48 h antes; en la demo, uno ya está visible */
-  timetablePublished: boolean
   /** día en que se abrió la venta (para la curva) */
   onSale: string
   capacity: number
@@ -142,7 +141,6 @@ export const EVENTS: RpcEvent[] = [
       { start: '02:00', end: '04:30', artist: 'infected-mushroom' },
       { start: '04:30', end: '07:00', artist: 'nax' },
     ],
-    timetablePublished: true,
     onSale: '2026-05-20T12:00:00-03:00', capacity: 1500,
     tiers: tiers([
       { id: 'pre-gral', name: 'Preventa · General', kind: 'general', phase: 0, price: 45000, stock: 200, sold: 200, status: 'soldout' },
@@ -163,7 +161,6 @@ export const EVENTS: RpcEvent[] = [
       { start: '23:59', end: '03:00', artist: 'korrosiv' },
       { start: '03:00', end: '06:00', artist: 'emiliano-pavon' },
     ],
-    timetablePublished: true,
     onSale: '2026-07-15T12:00:00-03:00', capacity: 800,
     tiers: tiers([
       { id: 'gral-1', name: 'General', kind: 'general', phase: 1, price: 10000, stock: 550, sold: 236, status: 'active' },
@@ -179,7 +176,6 @@ export const EVENTS: RpcEvent[] = [
     lede: 'Javier Bússola de principio a fin, recorriendo todos los sonidos y épocas que construyeron su historia.',
     lineup: ['javier-bussola'],
     timetable: [{ start: '23:59', end: '07:00', artist: 'javier-bussola' }],
-    timetablePublished: true,
     onSale: '2026-07-01T12:00:00-03:00', capacity: 1500,
     tiers: tiers([
       { id: 'gral-1', name: 'General', kind: 'general', phase: 1, price: 20000, stock: 700, sold: 214, status: 'active' },
@@ -198,7 +194,6 @@ export const EVENTS: RpcEvent[] = [
     lede: 'Un viaje potente, profundo, hipnótico y completamente psicodélico, conducido de principio a fin por uno de los grandes referentes mundiales del psy.',
     lineup: ['ace-ventura'],
     timetable: [{ start: '23:59', end: '07:00', artist: 'ace-ventura' }],
-    timetablePublished: false,
     onSale: '2026-06-10T12:00:00-03:00', capacity: 1500,
     tiers: tiers([
       { id: 'pre-gral', name: 'Preventa · General', kind: 'general', phase: 0, price: 35000, stock: 150, sold: 150, status: 'soldout' },
@@ -214,6 +209,12 @@ export const EVENTS: RpcEvent[] = [
 ]
 
 export const eventById = (id: string) => EVENTS.find((e) => e.id === id)
+
+/**
+ * Los set times (horario de cada artista) se anuncian el mismo día de la
+ * fecha: desde las 00:00 del día del evento, hora de Buenos Aires.
+ */
+export const setTimesOut = (e: { date: string }) => clock() >= new Date(e.date.slice(0, 10) + 'T00:00:00-03:00').getTime()
 export const eventDate = (e: { date: string }) => new Date(e.date)
 
 /** Prefijo corto para los códigos de entrada */
