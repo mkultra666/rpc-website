@@ -35,7 +35,7 @@ function ensurePrize() {
 
 export const PUBLIC_STEPS: Step[] = [
   { to: '/', title: 'La portada', text: 'Rave Parties Corp y, al lado, la próxima fecha con su flyer y un botón para comprar. Abajo, las demás fechas.', focus: 'hero-cta' },
-  { to: '/app', title: 'La app de RPC', text: 'La estrella: comprar entradas, preventas exclusivas, cero service charge y sorteos en plena fiesta. En App Store y Google Play (referencial).', focus: 'app-badges' },
+  { to: '/app', title: 'La app de RPC', text: 'La estrella: comprar entradas, preventas exclusivas, cero service charge, sorteos en plena fiesta y happy hours, como este: 20% OFF en Infected Mushroom por 3 horas, solo en la app.', focus: 'happy-hour' },
   { to: '/evento/infected-ago26', title: 'La fecha', text: 'Tandas en vivo: el stock baja solo con cada compra y la siguiente tanda abre cuando se agota la anterior.', focus: 'tiers' },
   { to: '/checkout/infected-ago26?tier=gral-1&qty=2', title: 'La compra', text: 'Dos pasos. Entradas a nombre de cada uno y el QR de cada amigo por WhatsApp.' },
   { to: '/tribu', title: 'Ingresá a tu cuenta', text: 'Sin contraseña: link al mail, Google o código por WhatsApp. Tocá "Entrar como raver demo".', focus: 'raver-demo', prep: () => S().logoutRaver(), waitFor: () => S().raverIn },

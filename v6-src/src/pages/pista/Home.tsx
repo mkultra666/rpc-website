@@ -95,7 +95,7 @@ function Hero({ event }: { event: RpcEvent }) {
             <Btn to="/historia" size="lg" variant="ghost">30 años</Btn>
           </motion.div>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.85 }} className="mt-8 border-t border-line pt-6">
-            <div className="label mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px]!"><span className="text-lime">Bajate la app de RPC</span><span className="text-muted">Preventas exclusivas · sin service charge · sorteos en la fiesta</span></div>
+            <div className="label mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px]!"><span className="text-lime">Bajate la app de RPC</span><span className="text-muted">Preventas exclusivas · happy hours · sin service charge · sorteos en la fiesta</span></div>
             <StoreBadges size="sm" />
           </motion.div>
         </div>
