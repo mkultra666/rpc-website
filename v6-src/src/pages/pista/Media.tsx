@@ -150,7 +150,7 @@ export function Historia() {
         <div className="mx-auto max-w-[1400px] px-[clamp(16px,4vw,56px)] pt-20 pb-10 md:pt-28">
           <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="label flex w-fit items-center gap-2 border border-lime px-2.5 py-1 text-[10px]! text-lime">Manifiesto · temporada 2027</motion.span>
           <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="display mt-6 max-w-[13ch] text-[clamp(52px,9vw,148px)]">No venimos del pasado. <span className="chrome-text">Venimos de la pista.</span></motion.h1>
+            className="display mt-6 max-w-[14ch] text-[clamp(38px,8.6vw,140px)]">No venimos del pasado. <span className="chrome-text">Nos adelantamos al futuro.</span></motion.h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="mt-8 max-w-[56ch] text-lg text-[#C2D2E2]">
             Rave Parties Corp. +30 años en la escena y la misma pregunta de siempre: ¿qué va a sonar esta noche? Esto es lo que creemos.
           </motion.p>
