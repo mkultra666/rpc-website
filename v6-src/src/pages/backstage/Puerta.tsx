@@ -243,7 +243,7 @@ export function Pantalla() {
   const mins = next ? toMin(next.start) - clock : end - clock
   const hh = String(Math.floor(clock / 60) % 24).padStart(2, '0')
   const mm = String(clock % 60).padStart(2, '0')
-  const msgs = ['Tomá agua · hidratación gratis al lado del Boiler', 'Cuidá al de al lado', 'Subí tu foto con #RPC30', 'Tu sello del pasaporte se carga solo', 'Respeto siempre · acoso cero']
+  const msgs = ['Tomá agua · hidratación gratis al lado del Boiler', 'Cuidá al de al lado', 'Subí tu foto con #RPC2027', 'Tu sello del pasaporte se carga solo', 'Respeto siempre · acoso cero']
   return (
     <BrandScope brand={ev.brand} className="fixed inset-0 z-[500] overflow-hidden bg-ink text-paper">
       <BrandTexture texture={b.texture} />

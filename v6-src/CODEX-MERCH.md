@@ -20,7 +20,7 @@ Hacé una imagen por producto (8 a 12). Sugerencia:
 
 | id | Producto | Marca / color |
 |---|---|---|
-| `remera-30` | Remera negra "RPC 30 años" | RPC · azul `#168BFF` + lima `#9DFF00` |
+| `remera-2027` | Remera negra "RPC 2027 · +30 años en la escena" | RPC · azul `#168BFF` + lima `#9DFF00` |
 | `remera-temple` | Remera Psychedelic Temple | violeta `#B46CFF` / magenta `#F141D2`, mandala |
 | `remera-resistance` | Remera Trance Resistance | rojo `#FF3B1F`, estética fotocopia |
 | `buzo-rpc` | Buzo con capucha RPC (alien en el pecho) | negro + azul |
@@ -48,7 +48,8 @@ Hacé una imagen por producto (8 a 12). Sugerencia:
   - Get Out of the City: `assets/get out of the city logo.png`
   - Javier Bússola: `assets/JBwhite.png`
   - Trance Resistance **no tiene logo**: tipográfico, "TRANCE" en blanco y "RESISTANCE" en rojo `#FF3B1F`, fuente bold condensada.
-- Textos cortos y en mayúscula: "RPC 30 AÑOS · 1996–2026", "NO SEGUIMOS LA ESCENA. LA HACEMOS."
+- Textos cortos y en mayúscula: "RPC 2027", "+30 AÑOS EN LA ESCENA", "SINCE 1996", "NO SEGUIMOS LA ESCENA. LA HACEMOS."
+- **No uses "30 años" solo**: siempre "+30 años en la escena". La página es para la temporada 2027.
 - **Sin marcas de terceros** (nada de Nike, Adidas, etc.).
 - Guardá el script que compone las imágenes en `assets/merch/_build/` para poder rehacerlas.
 
@@ -56,7 +57,7 @@ Hacé una imagen por producto (8 a 12). Sugerencia:
 
 1. En `v6-src/src/data/raver.ts`, reemplazá `MERCH` por los productos nuevos, con esta forma:
    ```ts
-   { id: 'remera-30', name: 'Remera 30 años', price: 28000, img: 'merch/remera-30.png', tag: 'Edición limitada · 300 u.' }
+   { id: 'remera-2027', name: 'Remera RPC 2027', price: 28000, img: 'merch/remera-2027.png', tag: '+30 años en la escena' }
    ```
    Precios en pesos, de ejemplo (remera 28.000 · buzo 52.000 · gorra 22.000 · llavero 9.000 ·
    bandana 14.000 · tote 16.000 · pulsera 6.000 · stickers 5.000 · vaso 7.000 · póster 18.000).

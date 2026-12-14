@@ -39,7 +39,7 @@ export const LEVELS = [
   { id: 'newcomer', name: 'Newcomer', min: 0, perks: ['Preventa general', 'Pasaporte digital'] },
   { id: 'raver', name: 'Raver', min: 400, perks: ['Preventa 12 h antes', 'Descuento en merch 10%'] },
   { id: 'resistance', name: 'Resistance', min: 1000, perks: ['Preventa secreta 24 h antes', 'Fila rápida en puerta', 'Sets inéditos'] },
-  { id: 'founder', name: 'Founder', min: 2000, perks: ['Entrada +1 por año', 'Acceso a pruebas de sonido', 'Tu nombre en el muro de los 30 años'] },
+  { id: 'founder', name: 'Founder', min: 2000, perks: ['Entrada +1 por año', 'Acceso a pruebas de sonido', 'Tu nombre en el muro de RPC'] },
 ] as const
 
 export const pointsFor = (stamps: number, referrals: number) => stamps * 120 + referrals * 50
@@ -58,7 +58,7 @@ export const WARMUP_CANDIDATES = [
 ]
 
 export const MERCH = [
-  { id: 'remera-30', name: 'Remera 30 años', price: 28000, img: 'RPC.png', tag: 'Edición limitada · 300 u.' },
+  { id: 'remera-2027', name: 'Remera RPC 2027', price: 28000, img: 'RPC.png', tag: '+30 años en la escena' },
   { id: 'buzo-tr', name: 'Buzo Trance Resistance', price: 52000, img: 'trance resistance emi korro FEED.png', tag: 'Fotocopia print' },
   { id: 'bandana-temple', name: 'Bandana Temple', price: 14000, img: 'psychedelic temple.png', tag: 'Mandala' },
   { id: 'poster-magic', name: 'Póster Magic 2000', price: 18000, img: 'notas_magic15-2000pista.jpg', tag: 'Archivo Niceto' },

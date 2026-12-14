@@ -20,7 +20,7 @@ export const PRIZES: Prize[] = [
   { id: 'helado', item: 'Un helado', emoji: '🍦', where: 'Retiralo en el puesto de merch', title: '¡Helado de regalo!', body: 'Te ganaste un helado entre los {n} fieles de RPC que están adentro. Pasá por el puesto de merch 🍦' },
   { id: 'trago', item: 'Un trago', emoji: '🍹', where: 'Retiralo en el puesto de merch antes de las 5', title: '¡Trago de regalo!', body: 'Ganaste un trago entre los {n} fieles de RPC que están adentro. Pasá por el puesto de merch y mostrá la app 🍹' },
   { id: 'agua', item: 'Agua + fruta', emoji: '💧', where: 'Retirala en el puesto de merch', title: 'Hidratate por nosotros', body: 'Te ganaste agua y fruta. Saliste entre los {n} fieles de RPC de esta noche. Pasá por el puesto de merch 💧' },
-  { id: 'remera', item: 'Remera 30 años', emoji: '👕', where: 'Retirala en el puesto de merch', title: '¡Ganaste la remera de los 30 años!', body: 'Saliste sorteado/a entre los {n} fieles de RPC. Pasá por el puesto de merch a buscarla 👕' },
+  { id: 'remera', item: 'Remera RPC 2027', emoji: '👕', where: 'Retirala en el puesto de merch', title: '¡Ganaste la remera RPC 2027!', body: 'Saliste sorteado/a entre los {n} fieles de RPC. Pasá por el puesto de merch a buscarla 👕' },
   { id: 'upgrade', item: 'Pase al Stage Boiler', emoji: '🔥', where: 'Retirá la pulsera en el puesto de merch', title: 'Upgrade: pasás al Boiler', body: 'Saliste sorteado/a entre los {n} fieles de RPC. Retirá tu pulsera del Boiler en el puesto de merch 🔥' },
 ]
 

@@ -118,7 +118,7 @@ export const VAULT: Record<BrandSlug, VaultFile[]> = {
     { name: 'RPC.png', type: 'logo', size: '180 KB', asset: 'RPC.png' },
     { name: 'LOGO RPC.png', type: 'logo', size: '210 KB', asset: 'LOGO RPC.png' },
     { name: 'Manual de marca 2027.pdf', type: 'prensa', size: '4,2 MB' },
-    { name: 'Gacetilla 30 años.docx', type: 'prensa', size: '86 KB' },
+    { name: 'Gacetilla temporada 2027.docx', type: 'prensa', size: '86 KB' },
   ],
   temple: [
     { name: 'psychedelic temple.png', type: 'logo', size: '12 KB', asset: 'psychedelic temple.png' },

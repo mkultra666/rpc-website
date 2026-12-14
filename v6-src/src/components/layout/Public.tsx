@@ -65,7 +65,7 @@ function Footer() {
       <div className="mx-auto grid max-w-[1400px] gap-10 sm:grid-cols-2 md:grid-cols-4">
         <div>
           <RpcLogo small />
-          <p className="mt-4 max-w-[30ch] text-muted">No seguimos la escena. La hacemos. Treinta años de fiestas en Buenos Aires · 1996 — 2026.</p>
+          <p className="mt-4 max-w-[30ch] text-muted">No seguimos la escena. La hacemos. +30 años en la escena de Buenos Aires · desde 1996.</p>
           <StoreBadges size="sm" className="mt-5" />
         </div>
         <div className="flex flex-col gap-2">
@@ -94,7 +94,7 @@ function Footer() {
         </div>
       </div>
       <div className="label mx-auto mt-12 flex max-w-[1400px] flex-wrap justify-between gap-3 border-t border-line pt-6 text-[9.5px]! text-muted">
-        <span>© 1996 — 2026 Rave Parties Corp · +18</span>
+        <span>© 1996 — 2027 Rave Parties Corp · +18</span>
         <span>Demo · datos de ejemplo · V6</span>
       </div>
     </footer>

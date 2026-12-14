@@ -103,17 +103,17 @@ export const BRANDS: Brand[] = [
   },
   {
     slug: 'rpc',
-    name: 'RPC', name2: '30 años', short: 'RPC 30',
+    name: 'RPC', name2: '+30 años en la escena', short: 'RPC',
     c: '#168BFF', c2: '#9DFF00', texture: 'chrome',
     logo: 'RPC LOGO BLANCO.png',
     kicker: 'Rave Parties Corp · est. 1996',
     manifesto: 'No seguimos la escena. La hacemos.',
-    history: 'Treinta años construyendo pistas, rituales y recuerdos en Buenos Aires.',
+    history: 'Más de treinta años construyendo pistas, rituales y recuerdos en Buenos Aires.',
     facts: [['Desde', '1996'], ['Marcas', '5'], ['Ediciones', '28+'], ['Base', 'Buenos Aires']],
     sound: ['Todo el arco'],
     hero: 'recap-magic.jpg',
     photos: ['recap-magic.jpg'],
-    hashtags: ['#RPC30', '#RavePartiesCorp', '#desde1996'],
+    hashtags: ['#RPC2027', '#RavePartiesCorp', '#desde1996'],
   },
 ]
 

@@ -95,7 +95,7 @@ export function Archivo() {
   )
 }
 
-// ---------- TREINTA AÑOS ----------
+// ---------- +30 AÑOS EN LA ESCENA ----------
 
 function Video({ src, poster, title, kicker, meta, portrait }: { src: string; poster: string; title: string; kicker: string; meta: string; portrait?: boolean }) {
   const [on, setOn] = useState(false)
@@ -124,7 +124,7 @@ export function Historia() {
   return (
     <div>
       <Wrap>
-        <SectionHead n="01" title="Treinta años" eyebrow="1996 — 2027" />
+        <SectionHead n="01" title="+30 años en la escena" eyebrow="1996 — 2027" />
         <p className="max-w-[60ch] text-[#C2D2E2]">De las primeras fiestas a las cinco marcas que hoy sostienen la programación. Bajá para recorrer la línea de tiempo (en el celu, deslizá).</p>
       </Wrap>
       {/* línea de tiempo horizontal ligada al scroll en desktop */}

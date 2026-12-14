@@ -72,7 +72,10 @@ function Hero({ event }: { event: RpcEvent }) {
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_25%_40%,rgba(22,139,255,.22),transparent_55%)]" />
       <div className="mx-auto grid min-h-[calc(100svh-64px)] max-w-[1400px] items-center gap-12 px-[clamp(16px,4vw,56px)] py-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,.65fr)] lg:gap-14">
         <div>
-          <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="eyebrow block text-acc2!">Since 1996 · Buenos Aires</motion.span>
+          <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="flex flex-wrap items-center gap-3">
+            <span className="label border border-lime bg-lime px-2.5 py-1 text-[10px]! font-bold text-ink">Temporada 2027</span>
+            <span className="eyebrow text-acc2!">Since 1996 · +30 años en la escena</span>
+          </motion.div>
           <div className="mt-5 flex items-center gap-[clamp(14px,2.4vw,36px)]">
             <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, ease: easeOut }} style={{ y }} className="shrink-0">
               <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}>
@@ -88,11 +91,16 @@ function Hero({ event }: { event: RpcEvent }) {
             No seguimos la escena. <span className="text-acc">La hacemos.</span>
           </motion.p>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55 }} className="mt-4 max-w-[52ch] text-[#C2D2E2]">
-            Treinta años haciendo fiestas de música electrónica en Buenos Aires. Cinco fiestas, la misma pista: Psychedelic Temple, Magic, Get Out of the City, Javier Bússola Open to Close y Trance Resistance.
+            Más de treinta años haciendo fiestas de música electrónica en Buenos Aires. Cinco fiestas, la misma pista: Psychedelic Temple, Magic, Get Out of the City, Javier Bússola Open to Close y Trance Resistance.
           </motion.p>
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.62, duration: 0.7, ease: easeOut }}
+            className="mt-6 max-w-[58ch] border-l-2 border-lime bg-lime/[.06] py-3 pr-4 pl-4">
+            <div className="text-[clamp(18px,1.8vw,24px)] leading-tight font-black uppercase tracking-tight">2027 va a ser <span className="text-lime">un año enorme</span> para RPC.</div>
+            <p className="mt-1 text-sm text-[#C2D2E2]">Más fechas, más artistas internacionales, las cinco fiestas a pleno y la app de RPC en tu celu. Lo que viene, se vive acá primero.</p>
+          </motion.div>
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }} className="mt-8 flex flex-wrap gap-3">
             <Btn to="/agenda" size="lg">Ver la agenda</Btn>
-            <Btn to="/historia" size="lg" variant="ghost">30 años</Btn>
+            <Btn to="/historia" size="lg" variant="ghost">+30 años en la escena</Btn>
           </motion.div>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.85 }} className="mt-8 border-t border-line pt-6">
             <div className="label mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px]!"><span className="text-lime">Bajate la app de RPC</span><span className="text-muted">Preventas exclusivas · happy hours · sin service charge · sorteos en la fiesta</span></div>
@@ -175,7 +183,7 @@ function PistaVideo() {
 }
 
 function Pista() {
-  const stats: [string, string][] = [['1996', 'Desde'], ['30', 'Años'], ['5', 'Fiestas'], ['+28', 'Ediciones']]
+  const stats: [string, string][] = [['1996', 'Desde'], ['+30', 'Años en la escena'], ['5', 'Fiestas'], ['2027', 'Temporada']]
   return (
     <section className="relative isolate my-24 overflow-hidden border-y border-line">
       <PistaVideo />
@@ -183,8 +191,8 @@ function Pista() {
       <div className="relative mx-auto flex min-h-[70svh] max-w-[1400px] flex-col justify-center px-[clamp(16px,4vw,56px)] py-20">
         <span className="eyebrow text-acc2!">La pista</span>
         <motion.h2 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: easeOut }}
-          className="display mt-5 max-w-[14ch] text-[clamp(44px,7.5vw,112px)]">Treinta años <span className="chrome-text">de pista.</span></motion.h2>
-        <p className="mt-6 max-w-[52ch] text-[#C2D2E2]">Treinta años armando pistas, rituales y recuerdos. De la primera Magic en Niceto Club en el 2000 a Infected Mushroom en Groove.</p>
+          className="display mt-5 max-w-[14ch] text-[clamp(44px,7.5vw,112px)]">+30 años <span className="chrome-text">en la escena.</span></motion.h2>
+        <p className="mt-6 max-w-[52ch] text-[#C2D2E2]">Más de treinta años armando pistas, rituales y recuerdos. De la primera Magic en Niceto Club en el 2000 a Infected Mushroom en Groove. Y en 2027, vamos por más.</p>
         <div className="mt-10 grid max-w-3xl grid-cols-2 gap-px bg-line sm:grid-cols-4">
           {stats.map(([v, l]) => <div key={l} className="bg-ink/80 p-5 backdrop-blur"><div className="text-[clamp(32px,4vw,52px)] leading-none font-black">{v}</div><div className="eyebrow mt-2">{l}</div></div>)}
         </div>
