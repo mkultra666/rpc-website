@@ -1,6 +1,6 @@
 """Rebuild with Python 3, Pillow and numpy. Bases are generated, logos are originals."""
 from pathlib import Path
-import os, math
+import os, math, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
 
@@ -8,7 +8,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE.parent
 ASSETS = OUT.parent
 S = 1200
-FONT = os.environ.get('MERCH_FONT', '/System/Library/Fonts/Supplemental/Arial Narrow Bold.ttf')
+FONT = os.environ.get('MERCH_FONT')
 BLUE, LIME, PURPLE, PINK, GOLD = '#168BFF', '#9DFF00', '#B46CFF', '#F141D2', '#FFB627'
 
 def blank(): return Image.new('RGBA', (S,S))
@@ -68,6 +68,28 @@ def save(name,im):
         if (OUT/f'{name}.png').stat().st_size<400000: break
     print(name,(OUT/f'{name}.png').stat().st_size,(OUT/f'{name}.webp').stat().st_size)
 
+def build_tote():
+    l=blank()
+    put(l,alien(),(370,580,165,235))
+    wordmark=logo('RPC LOGO BLANCO.png','#111821').crop((90,0,220,118))
+    put(l,wordmark,(560,580,280,235))
+    save('tote-rpc',print_on(base('tote'),l,2))
+
+def contact_sheet():
+    files=sorted(OUT.glob('*.webp')); sheet=Image.new('RGB',(1200,900),'#07101D')
+    for i,p in enumerate(files): sheet.paste(Image.open(p).resize((300,300)),((i%4)*300,(i//4)*300))
+    sheet.save(HERE/'contact-sheet.webp',quality=86)
+
+if '--only-tote' in sys.argv:
+    build_tote()
+    contact_sheet()
+    sys.exit(0)
+
+if not FONT:
+    sys.exit('Set MERCH_FONT to the real Gotham Bold/Black .otf or .ttf. No fallback font is used.')
+if 'gotham' not in ' '.join(ImageFont.truetype(FONT,20).getname()).lower():
+    sys.exit('MERCH_FONT must be Gotham; refusing to substitute another typeface.')
+
 a=alien()
 l=blank(); put(l,a,(455,270,290,340)); text(l,'RPC',610,100,BLUE); text(l,'30 AÑOS',715,66,LIME); text(l,'1996 — 2026',795,26)
 save('remera-30',print_on(base('shirt'),l))
@@ -94,10 +116,7 @@ l=blank(); mandala(l,600,600,350); d=ImageDraw.Draw(l)
 for inset in (160,180): d.rectangle((inset,inset,1200-inset,1200-inset),outline=PURPLE,width=3)
 put(l,logo('psychedelic temple.png', 'white'),(345,535,510,140))
 save('bandana-temple',print_on(base('bandana'),l,3))
-l=blank()
-for value,y in [('NO SEGUIMOS',530),('LA ESCENA.',610),('LA HACEMOS.',710)]: text(l,value,y,69,'#111821',width=560)
-put(l,logo('RPC LOGO BLANCO.png','#111821'),(480,850,240,130))
-save('tote-rpc',print_on(base('tote'),l,2))
+build_tote()
 l=blank(); text(l,'STAGE BOILER',615,75,LIME,x=505,width=680); text(l,'RPC  /  ALL NIGHT LONG',710,25,'white',x=505,width=600)
 save('pulsera-boiler',print_on(base('lanyard'),l,1))
 l=blank(); d=ImageDraw.Draw(l)
@@ -110,6 +129,4 @@ l=blank(); d=ImageDraw.Draw(l); d.rectangle((270,145,930,1050),outline=GOLD,widt
 text(l,'ARCHIVO RPC / BUENOS AIRES',190,28,GOLD,width=590); put(l,logo('Magic logo.png'),(350,300,500,300)); text(l,'MAGIC',635,100,GOLD); text(l,'2000',740,150,GOLD); text(l,'NICETO CLUB',945,45,GOLD)
 save('poster-magic',print_on(base('poster'),l,0))
 
-files=list(OUT.glob('*.webp')); sheet=Image.new('RGB',(1200,900),'#07101D')
-for i,p in enumerate(files): sheet.paste(Image.open(p).resize((300,300)),((i%4)*300,(i//4)*300))
-sheet.save(HERE/'contact-sheet.webp',quality=86)
+contact_sheet()

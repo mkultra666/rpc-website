@@ -8,12 +8,13 @@ The three shirts share one base for consistent framing. No third-party marks.
 Install `pillow` and `numpy` in a Python virtual environment, then run:
 
 ```sh
-python assets/merch/_build/build.py
+MERCH_FONT=/path/to/Gotham-Bold.otf python assets/merch/_build/build.py
 ```
 
 The script reads the portable, saved bases in `bases/` and the real logos in
-`assets/`. On macOS it uses Arial Narrow Bold. Elsewhere set `MERCH_FONT` to a
-licensed bold condensed TTF. Original generation paths are recorded in
+`assets/`. Set `MERCH_FONT` to a real Gotham Bold/Black OTF or TTF. The script
+checks the font family and never substitutes another typeface. The licensed
+font is not bundled. Original generation paths are recorded in
 `sources.json` for provenance only; rebuilding does not require those paths.
 
 Generation prompt template: square premium studio product photograph; blank
@@ -30,3 +31,8 @@ in a quincunx; blue translucent tumbler; unframed matte black portrait poster.
 Lettering follows the explicit task brief, including RPC 30 AÑOS / 1996–2026.
 Mandala ornaments are drawn deterministically; Temple lettering is the real logo.
 The chrome alien is extracted from RPC.png without redrawing its silhouette.
+
+Typography correction: all added lettering now uses Gotham Bold, rendered from
+the local Gotham-Bold.otf font supplied with CapCut. The font is not redistributed.
+The tote now uses only the original RPC logo, without a slogan. Rebuild just
+that product with `python assets/merch/_build/build.py --only-tote` (no font needed).

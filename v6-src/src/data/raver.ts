@@ -65,7 +65,7 @@ export const MERCH = [
   { id: 'gorra-rpc', name: 'Gorra RPC', price: 22000, img: 'merch/gorra-rpc.webp', tag: 'Alien bordado' },
   { id: 'llavero-alien', name: 'Llavero Alien', price: 9000, img: 'merch/llavero-alien.webp', tag: 'Cromado' },
   { id: 'bandana-temple', name: 'Bandana Psychedelic Temple', price: 14000, img: 'merch/bandana-temple.webp', tag: 'Mandala' },
-  { id: 'tote-rpc', name: 'Tote RPC', price: 16000, img: 'merch/tote-rpc.webp', tag: 'La hacemos' },
+  { id: 'tote-rpc', name: 'Tote RPC', price: 16000, img: 'merch/tote-rpc.webp', tag: 'Logo original' },
   { id: 'pulsera-boiler', name: 'Pulsera Stage Boiler', price: 6000, img: 'merch/pulsera-boiler.webp', tag: 'All night long' },
   { id: 'stickers', name: 'Pack de stickers', price: 5000, img: 'merch/stickers.webp', tag: 'Las cinco fiestas' },
   { id: 'vaso-rpc', name: 'Vaso RPC', price: 7000, img: 'merch/vaso-rpc.webp', tag: 'Reutilizable' },
