@@ -12,6 +12,7 @@
 export type TicketKind = 'entrada' | 'traslado' | 'promo' | 'extra'
 export interface TicketOption { id: string; name: string; price: number; kind: TicketKind; desc?: string; tier?: 'general' | 'allaccess' | 'boiler' }
 
+/** Imagen de una fecha. `src` sin carpeta = dentro de assets/events/<folder>; con carpeta (p. ej. logos/…) = desde assets/. */
 export interface Img { src: string; w: number; h: number; alt: string }
 
 export interface RealEvent {
@@ -51,8 +52,12 @@ export interface RealEvent {
     bgPositionMobile?: string
     /** la columna de texto va a la izquierda (como Get Out) o a la derecha (cuando el fondo tiene al artista a la izquierda) */
     align: 'left' | 'right'
+    /** logos centrados en la columna (como en el flyer) */
+    center?: boolean
+    /** logo chico arriba del principal (p. ej. Happy New Year) */
+    preMark?: Img
     brandMark?: Img
-    edition: [string, string]
+    edition?: [string, string]
     mark: Img
     markSub?: { text?: string; img?: Img }
     tag: string
@@ -70,6 +75,8 @@ export interface RealEvent {
     intro: { eyebrow: string; h: [string, string]; body: string[] }
     facts: { label: string; value: string; icon: 'date' | 'time' | 'place' }[]
     artists: { eyebrow: string; h: [string, string]; note?: string; cards: ({ kind: 'cutout'; bg: string; photo: Img; logo: Img; eyebrow: string; flag?: [string, string] } | { kind: 'photo'; img: string; alt: string; title: [string, string]; eyebrow: string })[]; footnote?: string }
+    /** videos (rutas desde assets/) */
+    videos?: { eyebrow: string; h: [string, string]; text?: string; items: { src: string; poster: string; kicker: string; title: string; meta: string; portrait?: boolean }[] }
     place: { eyebrow: string; h: [string, string]; img: string; imgAlt: string; imgPosition?: string; note: [string, string]; credit?: string }
     tickets: { eyebrow: string; h: [string, string]; sub: string }
     faq: [string, string][]
@@ -179,12 +186,13 @@ export const JB_NY_2027: RealEvent = {
   theme: { accent: '#ff5a1a', soft: '#ffb08a', bg: '#0b0605', panel: '#150b08', panel2: '#1a0e0a', card: '#1d100b', deep: '#070302', hero: '#0b0504', shade: '#0b0504' },
   hero: {
     bg: 'fondo.webp', bgPosition: '30% 30%', bgPositionMobile: '37% 10%', align: 'right',
-    brandMark: { src: 'temple-logo.png', w: 212, h: 54, alt: 'Psychedelic Temple' },
-    edition: ['31 diciembre · Año nuevo', '2027'],
-    mark: { src: 'artist-name.png', w: 498, h: 158, alt: 'Javier Bússola' },
-    markSub: { img: { src: 'himnos.png', w: 474, h: 54, alt: 'Himnos del Psytrance' } },
+    center: true,
+    brandMark: { src: 'logos/fiestas/psychedelic-temple.png', w: 467, h: 129, alt: 'Psychedelic Temple' },
+    preMark: { src: 'logos/marcas/happy-new-year.png', w: 562, h: 193, alt: 'Happy New Year' },
+    mark: { src: 'logos/artistas/javier-bussola.png', w: 1134, h: 361, alt: 'Javier Bússola' },
+    markSub: { img: { src: 'logos/marcas/himnos-del-psytrance.png', w: 1080, h: 122, alt: 'Himnos del Psytrance' } },
+    extraMarks: [{ src: 'logos/marcas/boiler-psy.png', w: 505, h: 56, alt: 'Boiler Psy' }],
     tag: 'Una noche de clásicos del psy, después del brindis',
-    extraMarks: [{ src: 'boiler-psy.png', w: 222, h: 26, alt: 'Boiler Psy' }, { src: 'happy-new-year.png', w: 260, h: 96, alt: 'Happy New Year' }],
     dateCaption: 'Después del brindis · open 1:30 AM', dateBig: ['31 DIC', '2026'], venueLine: 'Av. Santa Fe 4389 · CABA',
   },
   landing: {
@@ -206,6 +214,15 @@ export const JB_NY_2027: RealEvent = {
       eyebrow: '02 / El mejor psytrance del mundo', h: ['Open', 'to close.'],
       cards: [
         { kind: 'photo', img: 'events/jb-ny-2027/fondo.webp', alt: 'Javier Bússola en cabina con la pista llena', title: ['Javier', 'Bússola'], eyebrow: 'Himnos del Psytrance · Boiler Psy' },
+      ],
+    },
+    videos: {
+      eyebrow: 'Así se vive', h: ['Una noche', 'open to close.'],
+      text: 'Javier Bússola solo en cabina de principio a fin, recorriendo los himnos que hicieron grande al psytrance.',
+      items: [
+        { src: 'web/javi-pano.mp4', poster: 'javi.jpg', kicker: 'Retrato en movimiento', title: 'Javier Bússola', meta: 'Vertical · tocá para reproducir', portrait: true },
+        { src: 'web/javi-otc.mp4', poster: 'events/jb-ny-2027/fondo.webp', kicker: 'Registro completo', title: 'Open to Close', meta: 'Vertical · con sonido', portrait: true },
+        { src: 'web/javi-pista.mp4', poster: 'events/jb-ny-2027/fondo.webp', kicker: 'Registro de pista', title: 'La noche', meta: 'Horizontal · tocá para reproducir' },
       ],
     },
     place: { eyebrow: '03 / El punto de encuentro', h: ['Groove', 'Palermo.'], img: 'events/jb-ny-2027/fondo.webp', imgAlt: 'La pista de Groove con luces rojas', imgPosition: '35% 20%', note: ['Brindá donde quieras.', 'Después, nos vemos en la pista.'] },

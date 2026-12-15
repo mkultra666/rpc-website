@@ -28,7 +28,14 @@ El botón **Entradas** del menú siempre lleva a la agenda, nunca a la ticketera
    - Los logos.
    - Los scripts y originales grandes van en `_build/`, que no se publica.
 
-   Si los logos vienen pegados al flyer, `_build/prepare.py` de Año Nuevo muestra cómo recortarlos y pasar el negro a transparente.
+   - **Logos que se repiten** (fiestas, artistas, marcas, venues) van a la biblioteca compartida `assets/logos/`:
+     - `fiestas/psychedelic-temple.png`
+     - `artistas/javier-bussola.png`
+     - `marcas/happy-new-year.png`, `marcas/boiler-psy.png`, `marcas/himnos-del-psytrance.png`, `marcas/rpc-30.png`
+     - `venues/groove.png`
+
+     Antes de pedir un logo, fijate si ya está. En los datos se usan con su ruta (`logos/artistas/…`); sin carpeta, se buscan en la carpeta de la fecha.
+   - **Videos:** la landing los muestra si la fecha tiene `landing.videos`. Los de Javi están en `assets/web/`.
 2. **Datos.** En `src/data/realEvents.ts`:
    - Copiá un objeto `RealEvent` (`GET_OUT_2027` o `JB_NY_2027`) y completalo: textos, precios, `theme`, que son los colores sacados del flyer, y `hero`, que es el armado.
    - Sumalo a `REAL_EVENTS`.

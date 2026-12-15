@@ -70,3 +70,9 @@
 .evl-lineup.is-single .evl-javi-card { min-height:560px; }
 .evl-lineup.is-single .evl-javi-photo { object-position:35% 25%; }
 @media(max-width:600px) { .evl-lineup.is-single .evl-javi-card { min-height:420px!important; } }
+
+.evl-videos { border-top:1px solid #ffffff1a; }
+.evl-video-grid { display:grid; grid-template-columns:1fr 1fr 2fr; gap:12px; align-items:start; }
+.evl-video-grid .bg-acc { background:var(--ev); }
+.evl-video-grid .text-acc { color:var(--ev-soft); }
+@media(max-width:700px) { .evl-video-grid { grid-template-columns:1fr 1fr; } .evl-video-grid .is-wide { grid-column:1/-1; } }

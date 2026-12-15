@@ -21,19 +21,21 @@ export function eventTheme(e: RealEvent): CSSProperties {
 
 /** El hero de una fecha real. Mismo armado y proporción para todas: en la portada lleva a su landing, en la landing compra. */
 export function EventHero({ event: e, landing = false, priority = true }: { event: RealEvent; landing?: boolean; priority?: boolean }) {
-  const f = (n: string) => asset(eventFile(e, n))
+  const f = (n: string) => asset(n.includes('/') ? n : eventFile(e, n))
   const h = e.hero
   return (
-    <section className={`ev-hero ${h.align === 'right' ? 'is-right' : ''} ${h.portrait ? 'has-portrait' : 'is-photo'}`} style={eventTheme(e)} aria-labelledby={`t-${e.id}`}>
+    <section className={`ev-hero ${h.align === 'right' ? 'is-right' : ''} ${h.center ? 'is-centered' : ''} ${h.portrait ? 'has-portrait' : 'is-photo'}`} style={eventTheme(e)} aria-labelledby={`t-${e.id}`}>
       <div className="ev-stage" style={{ '--bg-pos': h.bgPosition ?? 'center', '--bg-pos-m': h.bgPositionMobile ?? h.bgPosition ?? 'center' } as CSSProperties}>
         <img className="ev-landscape" src={f(h.bg)} alt="" fetchPriority={priority ? 'high' : 'auto'} />
         <div className="ev-shade" />
         <div className="ev-copy">
           {h.brandMark && <img className="ev-brandmark" src={f(h.brandMark.src)} alt={h.brandMark.alt} width={h.brandMark.w} height={h.brandMark.h} />}
-          <div className="ev-edition">{h.edition[0]} <span>{h.edition[1]}</span></div>
+          {h.edition && <div className="ev-edition">{h.edition[0]} <span>{h.edition[1]}</span></div>}
+          {h.preMark && <img className="ev-premark" src={f(h.preMark.src)} alt={h.preMark.alt} width={h.preMark.w} height={h.preMark.h} />}
           <h1 id={`t-${e.id}`}><img src={f(h.mark.src)} alt={h.mark.alt} width={h.mark.w} height={h.mark.h} /></h1>
           {h.markSub?.text && <p className="ev-international">{h.markSub.text}</p>}
           {h.markSub?.img && <img className="ev-marksub" src={f(h.markSub.img.src)} alt={h.markSub.img.alt} width={h.markSub.img.w} height={h.markSub.img.h} />}
+          {h.center && h.extraMarks && <div className="ev-extra-marks">{h.extraMarks.map((m) => <img key={m.src} src={f(m.src)} alt={m.alt} width={m.w} height={m.h} />)}</div>}
           <div className="ev-artist-name">
             <span className="ev-confirmed"><i /><span>{h.tag}</span></span>
             {h.artistLogo && (
@@ -42,7 +44,7 @@ export function EventHero({ event: e, landing = false, priority = true }: { even
                 {h.artistLogo.flag && <span className="ev-artist-flag" role="img" aria-label={h.artistLogo.flag[1]}>{h.artistLogo.flag[0]}</span>}
               </div>
             )}
-            {h.extraMarks && <div className="ev-extra-marks">{h.extraMarks.map((m) => <img key={m.src} src={f(m.src)} alt={m.alt} width={m.w} height={m.h} />)}</div>}
+            {!h.center && h.extraMarks && <div className="ev-extra-marks">{h.extraMarks.map((m) => <img key={m.src} src={f(m.src)} alt={m.alt} width={m.w} height={m.h} />)}</div>}
           </div>
         </div>
         {h.portrait && <img className="ev-portrait" src={f(h.portrait.src)} alt={h.portrait.alt} width={h.portrait.w} height={h.portrait.h} fetchPriority={priority ? 'high' : 'auto'} />}

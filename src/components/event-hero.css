@@ -35,6 +35,16 @@
 .ev-extra-marks { display:flex; align-items:center; gap:26px; margin-top:18px; }
 .ev-extra-marks img { height:auto; width:auto; max-height:56px; max-width:46%; }
 .ev-extra-marks img:first-child { max-height:24px; }
+/* logos centrados en su columna, como en el flyer */
+.ev-premark { display:block; width:56%; max-width:250px; height:auto; margin:0 0 6px; }
+.is-centered .ev-copy { display:flex; flex-direction:column; align-items:center; text-align:center; }
+.is-centered .ev-brandmark { width:150px; margin:0 0 20px; filter:none; }
+.is-centered .ev-copy h1 img { max-width:470px; margin:0 auto; filter:drop-shadow(0 4px 18px rgb(0 0 0 / .45)); }
+.is-centered .ev-marksub { width:90%; max-width:430px; margin:16px auto 0; }
+.is-centered .ev-extra-marks { justify-content:center; margin-top:16px; }
+.is-centered .ev-extra-marks img, .is-centered .ev-extra-marks img:first-child { max-height:26px; max-width:none; }
+.is-centered .ev-artist-name { margin-top:22px; }
+.is-centered .ev-confirmed { justify-content:center; }
 /* columna de texto a la derecha (el artista está a la izquierda del fondo) */
 .is-right .ev-copy { margin-left:auto; padding:clamp(30px,4vw,60px) clamp(24px,5vw,80px) 0 0; width:46%; }
 .is-right .ev-shade { background:linear-gradient(270deg,rgb(var(--ev-shade-rgb) / .92),rgb(var(--ev-shade-rgb) / .55) 40%,transparent 70%),linear-gradient(180deg,rgb(var(--ev-hero-rgb) / .25),transparent 50%); }
@@ -99,4 +109,11 @@
   .ev-slider-nav { top:12px; right:12px; padding:3px; }
   .ev-slider-nav > button { width:28px; height:28px; }
   .ev-slider-dots button { width:22px; }
+}
+@media(max-width:600px) {
+  .is-centered .ev-premark { width:58%; max-width:210px; margin:0 auto 4px; }
+  .is-centered .ev-copy h1 img { max-width:310px; }
+  .is-centered .ev-marksub { max-width:300px; margin-top:12px; }
+  .is-centered .ev-extra-marks img, .is-centered .ev-extra-marks img:first-child { max-height:18px; }
+  .is-centered .ev-artist-name { margin-top:14px; }
 }

@@ -5,10 +5,11 @@ import { EventHero, eventTheme } from '../../components/EventHero'
 import { Btn, Modal } from '../../components/ui'
 import { RRPP, eventFile, rrppWhatsApp, type RealEvent } from '../../data/realEvents'
 import { money } from '../../lib/format'
+import { Video } from './Media'
 import { asset } from '../../lib/assets'
 import './event-landing.css'
 
-const sections = [{ id: 'experiencia', label: 'La experiencia' }, { id: 'artistas', label: 'Artistas' }, { id: 'lugar', label: 'Cómo llegar' }, { id: 'entradas', label: 'Entradas' }, { id: 'rrpp', label: 'RRPP' }, { id: 'info', label: 'Info útil' }]
+const sections = [{ id: 'experiencia', label: 'La experiencia' }, { id: 'artistas', label: 'Artistas' }, { id: 'videos', label: 'Videos' }, { id: 'lugar', label: 'Cómo llegar' }, { id: 'entradas', label: 'Entradas' }, { id: 'rrpp', label: 'RRPP' }, { id: 'info', label: 'Info útil' }]
 const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
 const ICONS = { date: CalendarDays, time: Clock, place: MapPin }
 
@@ -68,7 +69,7 @@ export default function EventLanding({ event: e }: { event: RealEvent }) {
       <EventHero event={e} landing />
       <nav className="evl-section-nav" aria-label="Secciones del evento">
         <span>{L.navLabel}</span>
-        <div>{sections.map(({ id, label }) => <button key={id} onClick={() => scrollTo(id)}>{label}<ArrowDown size={12} /></button>)}</div>
+        <div>{sections.filter((x) => x.id !== 'videos' || L.videos).map(({ id, label }) => <button key={id} onClick={() => scrollTo(id)}>{label}<ArrowDown size={12} /></button>)}</div>
       </nav>
 
       <section id="experiencia" className="evl-section evl-intro">
@@ -98,6 +99,15 @@ export default function EventLanding({ event: e }: { event: RealEvent }) {
         </div>
         <p className="evl-small">Artistas anunciados en <a href={e.ticketsUrl} target="_blank" rel="noopener noreferrer">{e.ticketsVendor} ↗</a>.{L.artists.footnote ? ` ${L.artists.footnote}` : ''}</p>
       </section>
+
+      {L.videos && (
+        <section id="videos" className="evl-section evl-videos">
+          <div className="evl-section-heading"><div><span className="evl-eyebrow">{L.videos.eyebrow}</span><h2>{L.videos.h[0]} <em>{L.videos.h[1]}</em></h2></div>{L.videos.text && <p className="evl-rrpp-lead">{L.videos.text}</p>}</div>
+          <div className="evl-video-grid">
+            {L.videos.items.map((v) => <div key={v.src} className={v.portrait ? '' : 'is-wide'}><Video {...v} /></div>)}
+          </div>
+        </section>
+      )}
 
       <section id="lugar" className="evl-place">
         <img src={f(L.place.img)} alt={L.place.imgAlt} loading="lazy" style={L.place.imgPosition ? { objectPosition: L.place.imgPosition } : undefined} />
