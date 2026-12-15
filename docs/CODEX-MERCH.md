@@ -5,14 +5,14 @@ productora de fiestas electrónicas de Buenos Aires desde 1996.
 
 ## Dónde trabajar
 
-- Repo: `rpc-website`. Trabajá **solo en la V6** (`v6-src/`). No toques
-  `rpc-web-v4.html`, `/v5`, `/v5-src` ni `index.html` de la raíz.
+- Repo: `rpc-website`. Trabajá **solo en la V6** (raíz del repo). Las versiones viejas ya no están
+  acá (viven en la rama `archivo`): no las busques ni las restaures.
 - Tocá **solo** estos archivos (hay otra persona trabajando en el resto de la V6):
-  - `assets/merch/` (carpeta nueva, en la **raíz** del repo, no en v6-src)
-  - `v6-src/src/data/raver.ts` → solo el array `MERCH`
-  - `v6-src/src/pages/pista/Extras.tsx` → solo la función `Merch()`
+  - `assets/merch/` (carpeta nueva, en la **raíz** del repo)
+  - `src/data/raver.ts` → solo el array `MERCH`
+  - `src/pages/pista/Extras.tsx` → solo la función `Merch()`
 - Las imágenes de `/assets` se piden con `asset('merch/archivo.png')`
-  (`v6-src/src/lib/assets.ts`). No hace falta tocar nada para que funcione.
+  (`src/lib/assets.ts`). No hace falta tocar nada para que funcione.
 
 ## Qué productos
 
@@ -55,13 +55,13 @@ Hacé una imagen por producto (8 a 12). Sugerencia:
 
 ## Qué cambiar en el código
 
-1. En `v6-src/src/data/raver.ts`, reemplazá `MERCH` por los productos nuevos, con esta forma:
+1. En `src/data/raver.ts`, reemplazá `MERCH` por los productos nuevos, con esta forma:
    ```ts
    { id: 'remera-2027', name: 'Remera RPC 2027', price: 28000, img: 'merch/remera-2027.png', tag: '+30 años en la escena' }
    ```
    Precios en pesos, de ejemplo (remera 28.000 · buzo 52.000 · gorra 22.000 · llavero 9.000 ·
    bandana 14.000 · tote 16.000 · pulsera 6.000 · stickers 5.000 · vaso 7.000 · póster 18.000).
-2. En `Merch()` (`v6-src/src/pages/pista/Extras.tsx`) ajustá solo lo visual si hace falta para
+2. En `Merch()` (`src/pages/pista/Extras.tsx`) ajustá solo lo visual si hace falta para
    que las fotos se vean bien (por ejemplo, sacar el `p-6` si la imagen ya trae aire).
    **No cambies la lógica** (reservar, bloqueo sin entrada, toasts).
    Importante: los pedidos y premios **se retiran en el puesto de merch** de la fiesta. Nada de QR.
@@ -69,17 +69,17 @@ Hacé una imagen por producto (8 a 12). Sugerencia:
 ## Cómo probarlo
 
 ```bash
-cd v6-src
+cd rpc-website
 npm install        # si no está instalado
 npm run dev        # abrí http://localhost:5185/#/merch
 ```
 - El drop está bloqueado si no hay sesión: entrá en `#/tribu` → "Entrar como raver demo" y volvé a `#/merch`.
 - Revisá en compu (1440 px) y celu (390 px), sin errores en la consola.
-- `npm run build` tiene que terminar sin errores (genera `/v6`).
+- `npm run build` tiene que terminar sin errores (genera `dist/`, que no se sube: GitHub publica solo).
 
 ## Al terminar
 
-- Hacé commit **solo** de `assets/merch/`, `v6-src/src/data/raver.ts`, `v6-src/src/pages/pista/Extras.tsx`
-  y `/v6` (el build). Mensaje sugerido: `V6: imágenes del merch drop`.
+- Hacé commit **solo** de `assets/merch/`, `src/data/raver.ts`, `src/pages/pista/Extras.tsx`
+  (nunca `dist/`). Mensaje sugerido: `V6: imágenes del merch drop`.
 - **No hagas push**: avisá y lo publicamos.
 - Las imágenes pesan: mantené cada PNG por debajo de ~400 KB (comprimí o usá `.webp`).
