@@ -1,21 +1,21 @@
 import { NavLink, Navigate, useParams } from 'react-router'
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Pause, Play, Radio as RadioIcon, SkipBack, SkipForward } from 'lucide-react'
+import { Pause, Play, Radio as RadioIcon, SkipBack, SkipForward } from 'lucide-react'
 import { PROGRAM, RADIO, setTitle } from '../../data/radio'
-import { YT_CHANNELS } from '../../data/sets'
 import { useRadio } from '../../store/radio'
 import { asset, bg } from '../../lib/assets'
 import { Wave } from '../../components/widgets'
-import { Archivo, Sets, Video } from './Media'
+import { Archivo, Sets } from './Media'
+import { YouTubeGallery } from '../../components/YouTubeGallery'
 
 /**
- * RPC HQ — radio, sets, videos y fotos en un solo lugar.
- * /hq (radio) · /hq/sets · /hq/videos · /hq/fotos
+ * RPC HQ — arranca con lo audiovisual: los videos del canal de YouTube de RPC.
+ * /hq (videos) · /hq/radio · /hq/sets · /hq/fotos
  */
 const TABS = [
-  { id: 'radio', label: 'Radio', to: '/hq' },
+  { id: 'videos', label: 'Videos', to: '/hq' },
+  { id: 'radio', label: 'Radio', to: '/hq/radio' },
   { id: 'sets', label: 'Sets', to: '/hq/sets' },
-  { id: 'videos', label: 'Videos', to: '/hq/videos' },
   { id: 'fotos', label: 'Fotos', to: '/hq/fotos' },
 ]
 
@@ -86,29 +86,15 @@ function RadioTab() {
   )
 }
 
-function VideosTab() {
-  return (
-    <div>
-      <p className="mb-6 max-w-[58ch] text-[#C2D2E2]">Registros de pista y de cabina. Se cargan solo cuando los tocás, para que el sitio abra rápido.</p>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-[1fr_1fr_2fr] md:items-start">
-        <Video portrait src="web/javi-pano.mp4" poster="javi.jpg" kicker="Retrato en movimiento" title="Javier Bússola" meta="Vertical · tocá para reproducir" />
-        <Video portrait src="web/javi-otc.mp4" poster="javicumple26-posteo.jpg" kicker="Registro completo" title="Open to Close" meta="Vertical · con sonido" />
-        <div className="col-span-2 md:col-span-1"><Video src="web/javi-pista.mp4" poster="javicumple26-800x380jpg.jpg" kicker="Registro de pista" title="La noche" meta="Horizontal · tocá para reproducir" /></div>
-      </div>
-      <div className="mt-10 grid gap-2 md:grid-cols-3">{YT_CHANNELS.map((c) => <a key={c.url} href={c.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between border border-line px-5 py-5 font-bold glow-hover">{c.label}<ArrowUpRight size={16} className="text-acc" /></a>)}</div>
-    </div>
-  )
-}
-
 export default function HQ() {
-  const { tab = 'radio' } = useParams()
+  const { tab = 'videos' } = useParams()
   if (!TABS.some((t) => t.id === tab)) return <Navigate to="/hq" replace />
   return (
     <div>
       <section className="mx-auto max-w-[1400px] px-[clamp(16px,4vw,56px)] pt-14 md:pt-20">
-        <span className="label flex w-fit items-center gap-2 border border-acc px-2.5 py-1 text-[10px]! text-acc"><RadioIcon size={12} /> Radio · Sets · Videos · Fotos</span>
+        <span className="label flex w-fit items-center gap-2 border border-acc px-2.5 py-1 text-[10px]! text-acc"><RadioIcon size={12} /> Videos · Radio · Sets · Fotos</span>
         <h1 className="display mt-5 text-[clamp(56px,10vw,150px)]">RPC <span className="chrome-text">HQ</span></h1>
-        <p className="mt-4 max-w-[52ch] text-lg text-[#C2D2E2]">Todo lo que suena y se vive en RPC, en un solo lugar. La radio no para.</p>
+        <p className="mt-4 max-w-[52ch] text-lg text-[#C2D2E2]">Todo lo que suena y se vive en RPC, en un solo lugar: sets en video, docus, la radio y las fotos.</p>
         <nav className="no-scrollbar mt-8 flex gap-1 overflow-x-auto border-b border-line">
           {TABS.map((t) => (
             <NavLink key={t.id} to={t.to} end className={({ isActive }) => `label shrink-0 border-b-2 px-4 py-3 text-[11px]! ${isActive ? 'border-acc text-paper' : 'border-transparent text-muted hover:text-paper'}`}>{t.label}</NavLink>
@@ -118,7 +104,7 @@ export default function HQ() {
       <div className={tab === 'radio' || tab === 'videos' ? 'mx-auto max-w-[1400px] px-[clamp(16px,4vw,56px)] py-10' : ''}>
         {tab === 'radio' && <RadioTab />}
         {tab === 'sets' && <Sets embedded />}
-        {tab === 'videos' && <VideosTab />}
+        {tab === 'videos' && <YouTubeGallery />}
         {tab === 'fotos' && <Archivo embedded />}
       </div>
     </div>

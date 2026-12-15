@@ -24,7 +24,7 @@ export function RadioBar() {
               {playing ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" className="translate-x-px" />}
             </button>
             <img src={asset(cur.art)} alt="" className="hidden size-9 object-cover sm:block" />
-            <Link to="/hq" className="min-w-0 flex-1">
+            <Link to="/hq/radio" className="min-w-0 flex-1">
               <div className="label flex items-center gap-1.5 text-[9px]! text-acc"><RadioIcon size={11} /> Radio RPC · {playing ? 'en vivo' : 'en pausa'}</div>
               <div className="truncate text-[13px] font-bold">{cur.artist} <span className="font-normal text-muted">— {setTitle(cur)}</span></div>
             </Link>

@@ -171,7 +171,7 @@ export function Accesos() {
   const links: [string, string][] = [
     ['Instagram', 'https://www.instagram.com/ravepartiescorp/'],
     ['SoundCloud · Javier Bússola', 'https://soundcloud.com/javier-bussola'],
-    ['YouTube · RPC', 'https://www.youtube.com/@RavePartiesCorp'],
+    ['YouTube · RPC', 'https://www.youtube.com/ravepartiescorp'],
     ['YouTube · Javier Bússola', 'https://www.youtube.com/c/JavierBussola'],
   ]
   return (

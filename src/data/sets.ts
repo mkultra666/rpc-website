@@ -30,7 +30,7 @@ export const SETS: DjSet[] = [
 ]
 
 export const YT_CHANNELS = [
-  { label: 'YouTube · Rave Parties Corp', url: 'https://www.youtube.com/@RavePartiesCorp' },
+  { label: 'YouTube · Rave Parties Corp', url: 'https://www.youtube.com/ravepartiescorp' },
   { label: 'YouTube · Javier Bússola', url: 'https://www.youtube.com/c/JavierBussola' },
   { label: 'SoundCloud · Javier Bússola', url: 'https://soundcloud.com/javier-bussola' },
 ]

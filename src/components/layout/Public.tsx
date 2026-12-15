@@ -81,8 +81,9 @@ function Footer() {
           <span className="eyebrow mb-1">Explorar</span>
           <Link to="/agenda" className="text-muted hover:text-paper">Agenda</Link>
           <Link to="/fiestas" className="text-muted hover:text-paper">Propuestas</Link>
-          <Link to="/hq" className="text-muted hover:text-paper">RPC HQ · Radio</Link>
-          <Link to="/hq/sets" className="text-muted hover:text-paper">Sets y videos</Link>
+          <Link to="/hq" className="text-muted hover:text-paper">RPC HQ · Videos</Link>
+          <Link to="/hq/radio" className="text-muted hover:text-paper">Radio</Link>
+          <Link to="/hq/sets" className="text-muted hover:text-paper">Sets</Link>
           <Link to="/hq/fotos" className="text-muted hover:text-paper">Fotos</Link>
           <Link to="/manifiesto" className="text-muted hover:text-paper">Historia RPC</Link>
           <Link to="/primera-vez" className="text-muted hover:text-paper">¿Primera vez?</Link>
@@ -99,7 +100,7 @@ function Footer() {
           <span className="eyebrow mb-1">RPC</span>
           <Link to="/app" className="text-lime hover:text-paper">La app de RPC</Link>
           <a href={IG_URL} target="_blank" rel="noopener noreferrer" className="text-paper hover:text-[#ff5c93]">Instagram · {IG_HANDLE} ↗</a>
-          <a href="https://www.youtube.com/@RavePartiesCorp" target="_blank" rel="noopener noreferrer" className="text-muted hover:text-paper">YouTube ↗</a>
+          <a href="https://www.youtube.com/ravepartiescorp" target="_blank" rel="noopener noreferrer" className="text-muted hover:text-paper">YouTube ↗</a>
           <a href="./staff/" className="text-muted hover:text-paper">App del equipo ↗</a>
         </div>
       </div>
