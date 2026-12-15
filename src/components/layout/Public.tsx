@@ -7,6 +7,7 @@ import { useDemo } from '../../store/demo'
 import { StoreBadges } from '../StoreBadges'
 import { ChromeGrid, Cursor } from '../ChromeGrid'
 import { realEventById } from '../../data/realEvents'
+import { IG_HANDLE, IG_URL, IgBanner, IgHandle, IgNavButton } from '../Instagram'
 
 const LINKS = [
   { to: '/agenda', label: 'Agenda' },
@@ -25,7 +26,7 @@ function Nav() {
     <>
       <nav className="sticky top-0 z-[80] border-b border-line bg-ink/70 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-[1400px] items-center gap-1 px-[clamp(16px,4vw,56px)]">
-          <Link to="/" className="mr-auto flex items-center gap-3" aria-label="Inicio · Rave Parties Corp"><RpcLogo small className="drop-shadow-[0_0_14px_var(--acc)]" /><span className="label hidden text-[9.5px]! text-muted lg:block">Est. 1996 · Buenos Aires</span></Link>
+          <Link to="/" className="mr-auto flex shrink-0 items-center gap-3 max-[359px]:[&_img]:h-8 max-[359px]:[&_img]:w-auto" aria-label="Inicio · Rave Parties Corp"><RpcLogo small className="drop-shadow-[0_0_14px_var(--acc)]" /><span className="label hidden text-[9.5px]! text-muted lg:block">Est. 1996 · Buenos Aires</span></Link>
           <div className="hidden items-center md:flex">
             {LINKS.map((l) => (
               <NavLink key={l.to} to={l.to} className={({ isActive }) => `label px-3 py-2 transition ${isActive ? 'text-paper [text-shadow:0_0_12px_var(--acc)]' : 'text-muted hover:text-paper'}`}>{l.label}</NavLink>
@@ -33,8 +34,9 @@ function Nav() {
             <NavLink to="/tribu" data-tour="tribu-link" className={({ isActive }) => `label px-3 py-2 transition ${isActive ? 'text-paper [text-shadow:0_0_12px_var(--acc)]' : 'text-muted hover:text-paper'}`}>{raverIn ? 'Mi cuenta' : 'Ingresar'}</NavLink>
           </div>
           {/* las dos prioridades, siempre a la vista: 1) entradas (REGLA: siempre a la agenda con todas las fechas, nunca a una ticketera) 2) la app */}
-          <Btn to="/agenda" size="sm" className="ml-2" icon={<Ticket size={13} />}>Entradas</Btn>
-          <Link to="/app" data-tour="nav-app" className="label clip-cut ml-1.5 flex items-center gap-1.5 bg-lime px-3 py-2 text-[10px]! font-bold text-ink shadow-[0_0_24px_rgba(157,255,0,.35)] hover:brightness-110"><Smartphone size={13} /> La app</Link>
+          <IgNavButton className="ml-1 max-[429px]:ml-0 max-[359px]:size-8" />
+          <Btn to="/agenda" size="sm" className="ml-1.5 whitespace-nowrap max-[429px]:px-2.5 max-[429px]:[&_svg]:hidden max-[359px]:px-2" icon={<Ticket size={13} />}>Entradas</Btn>
+          <Link to="/app" data-tour="nav-app" className="label clip-cut ml-1.5 flex items-center gap-1.5 whitespace-nowrap bg-lime px-2.5 py-2 sm:px-3 max-[429px]:px-2.5 max-[429px]:[&_svg]:hidden max-[359px]:px-2 text-[10px]! font-bold text-ink shadow-[0_0_24px_rgba(157,255,0,.35)] hover:brightness-110"><Smartphone size={13} /> La app</Link>
           <button onClick={() => setOpen(true)} className="ml-1 p-2 text-paper md:hidden" aria-label="Abrir menú" aria-expanded={open}><Menu size={22} /></button>
         </div>
       </nav>
@@ -50,6 +52,7 @@ function Nav() {
               <Btn to="/agenda" size="lg" icon={<Ticket size={14} />}>Entradas</Btn>
               <Link to="/app" className="label clip-cut flex items-center justify-center gap-2 bg-lime px-4 py-4 font-bold text-ink"><Smartphone size={14} /> La app</Link>
             </div>
+            <IgBanner className="mt-3" text="Ahí anunciamos todo y vendemos las entradas." />
             <div className="mt-6 flex flex-col">
               {[{ to: '/', label: 'Inicio' }, ...LINKS, { to: '/tribu', label: raverIn ? 'Mi cuenta' : 'Ingresar' }].map((l) => (
                 <Link key={l.to} to={l.to} className="display border-b border-line py-3 text-[clamp(34px,10vw,52px)] hover:text-acc">{l.label}</Link>
@@ -66,10 +69,12 @@ function Footer() {
   const real = realEventById(useLocation().pathname.split('/evento/')[1])
   return (
     <footer className="relative border-t border-line bg-ink/80 px-[clamp(16px,4vw,56px)] pt-12 pb-16 text-sm backdrop-blur">
+      <IgBanner className="mx-auto mb-12 max-w-[1400px]" />
       <div className="mx-auto grid max-w-[1400px] gap-10 sm:grid-cols-2 md:grid-cols-4">
         <div>
           <RpcLogo small />
           <p className="mt-4 max-w-[30ch] text-muted">No seguimos la escena. La hacemos. +30 años en la escena de Buenos Aires · desde 1996.</p>
+          <IgHandle className="mt-4 text-lg text-paper" size={20} />
           <StoreBadges size="sm" className="mt-5" />
         </div>
         <div className="flex flex-col gap-2">
@@ -93,7 +98,7 @@ function Footer() {
         <div className="flex flex-col gap-2">
           <span className="eyebrow mb-1">RPC</span>
           <Link to="/app" className="text-lime hover:text-paper">La app de RPC</Link>
-          <a href="https://www.instagram.com/ravepartiescorp/" target="_blank" rel="noopener noreferrer" className="text-muted hover:text-paper">Instagram ↗</a>
+          <a href={IG_URL} target="_blank" rel="noopener noreferrer" className="text-paper hover:text-[#ff5c93]">Instagram · {IG_HANDLE} ↗</a>
           <a href="https://www.youtube.com/@RavePartiesCorp" target="_blank" rel="noopener noreferrer" className="text-muted hover:text-paper">YouTube ↗</a>
           <a href="./staff/" className="text-muted hover:text-paper">App del equipo ↗</a>
         </div>

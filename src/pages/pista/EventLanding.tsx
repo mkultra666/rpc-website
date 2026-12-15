@@ -8,6 +8,7 @@ import { money } from '../../lib/format'
 import { Video } from './Media'
 import { asset } from '../../lib/assets'
 import './event-landing.css'
+import { IG_HANDLE, IG_URL, IgBanner } from '../../components/Instagram'
 
 const sections = [{ id: 'experiencia', label: 'La experiencia' }, { id: 'artistas', label: 'Artistas' }, { id: 'videos', label: 'Videos' }, { id: 'lugar', label: 'Cómo llegar' }, { id: 'entradas', label: 'Entradas' }, { id: 'rrpp', label: 'RRPP' }, { id: 'info', label: 'Info útil' }]
 const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
@@ -128,7 +129,7 @@ export default function EventLanding({ event: e }: { event: RealEvent }) {
             ))}
           </ul>
           <Btn href={e.ticketsUrl} size="lg" icon={<ArrowUpRight size={17} />}>Comprar en {e.ticketsVendor}</Btn>
-          <span>{e.ticketsVendor} suma su service charge. ¿Sin service charge? <a href="#rrpp" onClick={(ev) => { ev.preventDefault(); scrollTo('rrpp') }}>Comprale a un RRPP ↓</a></span>
+          <span>Seguí todas las novedades en <a href={IG_URL} target="_blank" rel="noopener noreferrer">{IG_HANDLE} ↗</a>. {e.ticketsVendor} suma su service charge. ¿Sin service charge? <a href="#rrpp" onClick={(ev) => { ev.preventDefault(); scrollTo('rrpp') }}>Comprale a un RRPP ↓</a></span>
         </div>
       </section>
 
@@ -145,6 +146,7 @@ export default function EventLanding({ event: e }: { event: RealEvent }) {
         </ul>
         <RandomRrpp event={e} onPick={setPick} />
         <p className="evl-small">Solo estos son los RRPP oficiales de Rave Parties Corp.</p>
+        <IgBanner className="mt-8" text="Nuevos artistas, cambios de tanda y todo lo de esta fecha se anuncia primero ahí." />
       </section>
 
       <section id="info" className="evl-section evl-info">

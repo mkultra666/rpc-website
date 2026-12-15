@@ -9,6 +9,7 @@ import { SectionHead } from '../../components/ui'
 import { asset } from '../../lib/assets'
 import { shortDate, num } from '../../lib/format'
 import { upcoming } from '../../store/demo'
+import { IgBanner } from '../../components/Instagram'
 
 export default function Agenda() {
   const [params, setParams] = useSearchParams()
@@ -20,6 +21,7 @@ export default function Agenda() {
   return (
     <div className="mx-auto max-w-[1400px] px-[clamp(14px,4vw,56px)] py-14">
       <SectionHead n="01" title="Comprá tus tickets" eyebrow={`${events.length} ${events.length === 1 ? 'fecha a la venta' : 'fechas a la venta'}`} />
+      <IgBanner className="mb-8" text="Seguinos: ahí anunciamos cada fecha, las preventas y los cambios de tanda." />
       <div className="no-scrollbar -mx-[clamp(14px,4vw,56px)] mb-8 flex gap-2 overflow-x-auto px-[clamp(14px,4vw,56px)]" role="group" aria-label="Filtrar por fiesta">
         {[{ slug: 'all' as const, label: 'Todas', c: '#F7FBFF' }, ...PARTY_BRANDS.map((b) => ({ slug: b.slug, label: b.short, c: b.c })), { slug: 'rpc' as const, label: 'Especiales', c: BRANDS[5].c }].map((f) => (
           <button key={f.slug} onClick={() => pick(f.slug)} aria-pressed={filter === f.slug}

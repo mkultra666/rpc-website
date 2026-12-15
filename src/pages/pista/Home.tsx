@@ -10,6 +10,7 @@ import { AppSection } from './LaApp'
 import { asset } from '../../lib/assets'
 import { money } from '../../lib/format'
 import { fromPrice, upcoming, useEventTiers } from '../../store/demo'
+import { IgBanner } from '../../components/Instagram'
 
 const MES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC']
 const easeOut = [0.16, 1, 0.3, 1] as const
@@ -83,6 +84,8 @@ export default function Home() {
           {all.map((e, i) => <DateCard key={e.id} event={e} i={i} />)}
         </div>
       </section>
+
+      <section className="mx-auto mt-10 max-w-[1400px] px-[clamp(16px,4vw,56px)]"><IgBanner /></section>
 
       <AppSection />
 
