@@ -77,7 +77,6 @@ function Footer() {
           <span className="eyebrow mb-1">Explorar</span>
           <Link to="/agenda" className="text-muted hover:text-paper">Agenda</Link>
           <Link to="/hq" className="text-muted hover:text-paper">RPC HQ · Videos</Link>
-          <Link to="/hq/sets" className="text-muted hover:text-paper">Sets</Link>
           <Link to="/hq/fotos" className="text-muted hover:text-paper">Fotos</Link>
           <Link to="/primera-vez" className="text-muted hover:text-paper">¿Primera vez?</Link>
         </div>
