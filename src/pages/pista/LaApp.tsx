@@ -28,8 +28,7 @@ export const APP_BENEFITS = [
 function LockScreen() {
   const notis = [
     ['🔥 ¡Te regalamos el Boiler!', 'Acercate con 3 amigos a la entrada del Boiler y mostrá la app: los cuatro pasan gratis.', 'ahora'],
-    ['🎧 En la cabina ahora: NAX', 'Arrancó el closing set en el main. Acercate.', 'hace 2 min'],
-    ['¡Te ganaste una cerveza!', 'Saliste sorteado/a entre los 25 fieles de RPC que están en la pista. Pasá por el puesto de merch y mostrá la app 🍺', 'hace 9 min'],
+    ['¡Te ganaste una cerveza!', 'Saliste sorteado/a entre los 25 fieles de RPC que están en la pista. Pasá por el puesto de merch y mostrá la app 🍺', 'hace 6 min'],
   ]
   return (
     <Phone className="shadow-[0_40px_120px_-20px_rgba(22,139,255,.5)]">
