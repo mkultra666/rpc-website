@@ -221,14 +221,6 @@ export const JB_NY_2027: RealEvent = {
         { kind: 'photo', img: 'events/jb-ny-2027/fondo.webp', alt: 'Javier Bússola en cabina con la pista llena', title: ['Javier', 'Bússola'], eyebrow: 'Open to close', video: 'web/javi-pista.mp4', logo: { src: 'logos/artistas/javier-bussola.png', w: 1134, h: 361, alt: 'Javier Bússola' }, marks: [{ src: 'logos/marcas/himnos-del-psytrance.png', w: 1080, h: 122, alt: 'Himnos del Psytrance' }, { src: 'logos/marcas/boiler-psy.png', w: 505, h: 56, alt: 'Boiler Psy' }] },
       ],
     },
-    videos: {
-      eyebrow: 'Videos', h: ['Así', 'se vive.'],
-      text: 'Javier Bússola solo en cabina de principio a fin, recorriendo los himnos que hicieron grande al psytrance.',
-      items: [
-        { src: 'web/javi-pano.mp4', poster: 'javi.jpg', kicker: 'Retrato en movimiento', title: 'Javier Bússola', meta: 'Vertical · tocá para reproducir', portrait: true },
-        { src: 'web/javi-otc.mp4', poster: 'events/jb-ny-2027/fondo.webp', kicker: 'Registro completo', title: 'Open to Close', meta: 'Vertical · con sonido', portrait: true },
-      ],
-    },
     place: { eyebrow: '03 / El punto de encuentro', h: ['Groove', 'Palermo.'], logo: { src: 'logos/venues/groove.png', w: 356, h: 244, alt: 'Groove · Av. Santa Fe 4389, CABA' }, img: 'events/jb-ny-2027/fondo.webp', imgAlt: 'La pista de Groove con luces rojas', imgPosition: '35% 20%', note: ['Brindá donde quieras.', 'Después, nos vemos en la pista.'] },
     tickets: { eyebrow: '04 / Primera tanda a la venta', h: ['Arrancá el año', 'en la pista.'], sub: '31 de diciembre · Groove · open 01:30' },
     faq: [
