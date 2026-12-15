@@ -1,6 +1,7 @@
 import { NavLink, Navigate, useParams } from 'react-router'
-import { Radio as RadioIcon } from 'lucide-react'
-import { Archivo, Sets } from './Media'
+import { Camera, Radio as RadioIcon } from 'lucide-react'
+import { Sets } from './Media'
+import { IgHandle } from '../../components/Instagram'
 import { YouTubeGallery } from '../../components/YouTubeGallery'
 
 /**
@@ -32,7 +33,20 @@ export default function HQ() {
         {/* Radio RPC en pausa hasta definir cómo se reproduce (SoundCloud de Javier Bússola) */}
         {tab === 'sets' && <Sets embedded />}
         {tab === 'videos' && <YouTubeGallery />}
-        {tab === 'fotos' && <Archivo embedded />}
+        {tab === 'fotos' && (
+          // Fotos: muy pronto (el archivo real se carga más adelante)
+          <section className="mx-auto max-w-[1400px] px-[clamp(16px,4vw,56px)] py-16">
+            <div className="relative isolate grid min-h-[360px] place-items-center overflow-hidden border border-line-2 px-6 py-16 text-center">
+              <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_0%,rgba(var(--acc-rgb),.18),transparent_60%)]" />
+              <div>
+                <span className="label flex w-fit items-center gap-2 mx-auto border border-acc px-2.5 py-1 text-[10px]! text-acc"><Camera size={12} /> Fotos</span>
+                <h2 className="display mt-6 text-[clamp(40px,7vw,96px)]">Muy pronto</h2>
+                <p className="mx-auto mt-4 max-w-[46ch] text-lg text-[#C2D2E2]">Estamos armando el archivo de fotos de RPC. Mientras tanto, mirá las noches en nuestro Instagram.</p>
+                <div className="mt-8 flex justify-center"><IgHandle className="text-lg text-paper" size={20} /></div>
+              </div>
+            </div>
+          </section>
+        )}
       </div>
     </div>
   )
