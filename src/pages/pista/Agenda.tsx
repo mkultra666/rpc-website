@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { useEffect, useState } from 'react'
+import { Link, useLocation, useSearchParams } from 'react-router'
 import { AnimatePresence, motion } from 'framer-motion'
 import { BRANDS, PARTY_BRANDS, brandBySlug, type BrandSlug } from '../../data/brands'
 import { PAST_EVENTS } from '../../data/pastEvents'
@@ -10,8 +10,13 @@ import { asset } from '../../lib/assets'
 import { shortDate, num } from '../../lib/format'
 import { upcoming } from '../../store/demo'
 import { IgBanner } from '../../components/Instagram'
+import { RrppBlock } from '../../components/Rrpp'
 
 export default function Agenda() {
+  const loc = useLocation()
+  useEffect(() => {
+    if ((loc.state as { rrpp?: boolean } | null)?.rrpp) setTimeout(() => document.getElementById('rrpp')?.scrollIntoView({ block: 'start' }), 300)
+  }, [loc.state])
   const [params, setParams] = useSearchParams()
   const [filter, setFilter] = useState<BrandSlug | 'all'>((params.get('marca') as BrandSlug) || 'all')
   const events = upcoming().filter((e) => filter === 'all' || e.brand === filter)
@@ -43,8 +48,14 @@ export default function Agenda() {
         {!events.length && <p className="border border-line p-8 text-muted">No hay fechas anunciadas de esta fiesta todavía. Seguila desde su página y te avisamos primero.</p>}
       </div>
 
+      <section id="rrpp" className="rrpp-block mt-20">
+        <SectionHead n="02" title="Comprá con un RRPP" eyebrow="Sin service charge" />
+        <p className="mb-6 max-w-[56ch] text-[#C2D2E2]">Escribile por WhatsApp a cualquiera de nuestros RRPP oficiales y te ahorrás el service charge. Solo estos son los RRPP oficiales de Rave Parties Corp.</p>
+        <RrppBlock />
+      </section>
+
       <div className="mt-20">
-        <SectionHead n="02" title="Ya pasaron" eyebrow="Recap · van al archivo" />
+        <SectionHead n="03" title="Ya pasaron" eyebrow="Recap · van al archivo" />
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
           {past.map((p) => {
             const b = brandBySlug(p.brand)

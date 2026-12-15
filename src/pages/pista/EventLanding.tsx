@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { ArrowDown, ArrowUpRight, CalendarDays, Clock, MapPin, MessageCircle, Play, Shuffle, Ticket, Volume2, VolumeX } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, CalendarDays, Clock, MapPin, MessageCircle, Play, Ticket, Volume2, VolumeX } from 'lucide-react'
 import { EventHero, eventTheme } from '../../components/EventHero'
 import { Btn, Modal } from '../../components/ui'
-import { RRPP, eventFile, rrppWhatsApp, type RealEvent } from '../../data/realEvents'
+import { eventFile, type RealEvent } from '../../data/realEvents'
+import { RrppBlock } from '../../components/Rrpp'
 import { money } from '../../lib/format'
 import { Video } from './Media'
 import { YouTubeEmbed, YouTubeSet } from '../../components/YouTubeGallery'
@@ -14,46 +15,6 @@ import { IG_HANDLE, IG_URL, IgBanner } from '../../components/Instagram'
 const sections = [{ id: 'experiencia', label: 'La experiencia' }, { id: 'artistas', label: 'Artistas' }, { id: 'videos', label: 'Videos' }, { id: 'lugar', label: 'Cómo llegar' }, { id: 'entradas', label: 'Entradas' }, { id: 'rrpp', label: 'RRPP' }, { id: 'info', label: 'Info útil' }]
 const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
 const ICONS = { date: CalendarDays, time: Clock, place: MapPin }
-
-/** "¿No sabés a quién comprarle?": baraja los RRPP unos instantes y frena en uno al azar (nunca repite el anterior). */
-function RandomRrpp({ event, onPick }: { event: RealEvent; onPick: (i: number | null) => void }) {
-  const [shown, setShown] = useState<number | null>(null)
-  const [rolling, setRolling] = useState(false)
-  const timer = useRef<number>(0)
-  useEffect(() => () => window.clearTimeout(timer.current), [])
-  const roll = () => {
-    if (rolling) return
-    const n = RRPP.length
-    let final = Math.floor(Math.random() * n)
-    if (final === shown) final = (final + 1 + Math.floor(Math.random() * (n - 1))) % n
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setShown(final); onPick(final); return }
-    setRolling(true); onPick(null)
-    let step = 0, i = shown ?? 0
-    const steps = 14 + ((final - (i + 14)) % n + n) % n // termina justo en el elegido
-    const tick = () => {
-      i = (i + 1) % n; step++
-      setShown(i); onPick(i)
-      if (step < steps) timer.current = window.setTimeout(tick, 40 + step * step * 0.6)
-      else setRolling(false)
-    }
-    tick()
-  }
-  const r = shown === null ? null : RRPP[shown]
-  return (
-    <div className={`evl-random ${rolling ? 'is-rolling' : ''}`}>
-      <div className="evl-random-copy">
-        <strong>¿No sabés a quién comprarle?</strong>
-        <span>Tirate un random y conocé a los mejores.</span>
-      </div>
-      <div className="evl-random-result" aria-live="polite">
-        {r
-          ? <><span className="evl-random-name">{r.name}</span>{!rolling && <a href={rrppWhatsApp(r, event)} target="_blank" rel="noopener noreferrer" className="evl-random-wa"><MessageCircle size={15} /> Escribile a {r.name.split(' ')[0]}</a>}</>
-          : <span className="evl-random-name is-empty">???</span>}
-      </div>
-      <Btn size="lg" onClick={roll} disabled={rolling} icon={<Shuffle size={16} />}>{r && !rolling ? 'Tirar de nuevo' : 'Random RRPP'}</Btn>
-    </div>
-  )
-}
 
 /** Video de fondo de una tarjeta: muteado y en loop; se carga recién cuando aparece en pantalla y se pausa al salir. */
 function BgVideo({ src, poster }: { src: string; poster: string }) {
@@ -89,7 +50,6 @@ function BgVideo({ src, poster }: { src: string; poster: string }) {
 /** Landing de una fecha real: todo sale de data/realEvents.ts. */
 export default function EventLanding({ event: e }: { event: RealEvent }) {
   const [flyerOpen, setFlyerOpen] = useState(false)
-  const [pick, setPick] = useState<number | null>(null)
   const [ytOpen, setYtOpen] = useState<{ id: string; label: string } | null>(null)
   const L = e.landing
   const f = (n: string) => asset(n.includes('/') ? n : eventFile(e, n))
@@ -168,23 +128,17 @@ export default function EventLanding({ event: e }: { event: RealEvent }) {
               </li>
             ))}
           </ul>
-          <Btn href={e.ticketsUrl} size="lg" icon={<ArrowUpRight size={17} />}>Comprar en {e.ticketsVendor}</Btn>
+          <div className="evl-buy-row">
+            <Btn href={e.ticketsUrl} size="lg" icon={<ArrowUpRight size={17} />}>Comprar en {e.ticketsVendor}</Btn>
+            <Btn size="lg" variant="ghost" onClick={() => scrollTo('rrpp')} icon={<MessageCircle size={17} />}>Comprar con RRPP</Btn>
+          </div>
           <span>Seguí todas las novedades en <a href={IG_URL} target="_blank" rel="noopener noreferrer">{IG_HANDLE} ↗</a>. {e.ticketsVendor} suma su service charge. ¿Sin service charge? <a href="#rrpp" onClick={(ev) => { ev.preventDefault(); scrollTo('rrpp') }}>Comprale a un RRPP ↓</a></span>
         </div>
       </section>
 
-      <section id="rrpp" className="evl-section evl-rrpp">
+      <section id="rrpp" className="evl-section evl-rrpp rrpp-block">
         <div className="evl-section-heading"><div><span className="evl-eyebrow">05 / Sin service charge</span><h2>RRPP <em>oficiales.</em></h2></div><p className="evl-rrpp-lead">Comprá directamente con nuestros RRPP oficiales por WhatsApp y te ahorrás el service charge.</p></div>
-        <ul className="evl-rrpp-grid">
-          {RRPP.map((r, i) => (
-            <li key={r.name} className={pick === i ? 'is-picked' : ''}><a href={rrppWhatsApp(r, e)} target="_blank" rel="noopener noreferrer" aria-label={`Escribirle a ${r.name} por WhatsApp, ${r.phone}`}>
-              <span className="evl-rrpp-name">{r.name}</span>
-              <span className="evl-rrpp-phone"><MessageCircle size={14} />{r.phone}</span>
-              <ArrowUpRight className="evl-rrpp-go" size={16} />
-            </a></li>
-          ))}
-        </ul>
-        <RandomRrpp event={e} onPick={setPick} />
+        <RrppBlock event={e} />
         <p className="evl-small">Solo estos son los RRPP oficiales de Rave Parties Corp.</p>
         <IgBanner className="mt-8" text="Nuevos artistas, cambios de tanda y todo lo de esta fecha se anuncia primero ahí." />
       </section>

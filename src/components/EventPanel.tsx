@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, ChevronDown, MapPin, Ticket } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ChevronDown, MapPin, MessageCircle, Ticket } from 'lucide-react'
 import type { RpcEvent, Tier } from '../data/events'
 import { brandBySlug, brandFullName } from '../data/brands'
 import { BrandScope, BrandTexture } from './brand'
@@ -75,12 +75,19 @@ export function EventPanel({ event, index = 0, defaultOpen = false }: { event: R
 /** Todas las entradas de la fecha con su precio y su botón de compra. */
 function PriceList({ event, tiers }: { event: RpcEvent; tiers: Tier[] }) {
   const ext = event.ticketsUrl
+  const nav = useNavigate()
+  // lleva al bloque de RRPP de la página (en "Comprá tus tickets"); si no hay, va a esa página
+  const goRrpp = () => {
+    const el = document.getElementById('rrpp')
+    if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
+    else nav('/tickets', { state: { rrpp: true } })
+  }
   const rows = tiers.filter((t) => t.status !== 'closed')
   return (
     <div className="border-t border-line p-5 md:p-7">
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
         <span className="eyebrow">Entradas</span>
-        <span className="mono text-[10.5px] text-muted">{ext ? `Venta oficial en ${event.ticketsVendor ?? 'la ticketera'} · con los RRPP, sin service charge` : 'Sin service charge comprando en la app de RPC'}</span>
+        <span className="mono text-[10.5px] text-muted">{ext ? <>Comprá en {event.ticketsVendor ?? 'la ticketera'} o con un <button type="button" onClick={goRrpp} className="text-acc underline underline-offset-2">RRPP oficial</button>, sin service charge</> : 'Sin service charge comprando en la app de RPC'}</span>
       </div>
       <ul className="divide-y divide-line border-y border-line">
         {rows.map((t) => {
@@ -88,7 +95,7 @@ function PriceList({ event, tiers }: { event: RpcEvent; tiers: Tier[] }) {
           const next = t.status === 'next'
           const left = t.stock - t.sold
           return (
-            <li key={t.id} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 py-3 sm:grid-cols-[minmax(0,1fr)_7rem_136px]">
+            <li key={t.id} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 py-3 sm:grid-cols-[minmax(0,1fr)_7rem_auto]">
               <div className="col-span-2 min-w-0 sm:col-span-1">
                 <div className={`font-bold ${gone ? 'text-muted line-through' : ''}`}>{t.name}</div>
                 <div className="mono mt-0.5 text-[10.5px] text-muted">{gone ? 'Agotada' : next ? `Próxima · ${t.desc}` : !ext && left <= 60 ? <span className="text-warn">Quedan {num(left)}</span> : t.desc}</div>
@@ -97,13 +104,18 @@ function PriceList({ event, tiers }: { event: RpcEvent; tiers: Tier[] }) {
               {gone || next
                 ? <span className="label w-[136px] border border-line px-3 py-2.5 text-center text-[10px]! text-muted">{gone ? 'Agotada' : 'Próximamente'}</span>
                 : ext
-                  ? <a href={ext} target="_blank" rel="noopener noreferrer" className="label clip-cut flex w-[136px] items-center justify-center gap-1.5 bg-acc px-3 py-2.5 text-[10px]! font-bold text-ink hover:brightness-110">Comprar <ArrowUpRight size={13} /></a>
+                  ? (
+                    <div className="flex gap-1.5">
+                      <a href={ext} target="_blank" rel="noopener noreferrer" aria-label={`Comprar ${t.name} en ${event.ticketsVendor ?? 'la ticketera'}`} className="label clip-cut flex items-center justify-center gap-1 bg-acc px-3 py-2.5 text-[10px]! font-bold whitespace-nowrap text-ink hover:brightness-110">{event.ticketsVendor ?? 'Comprar'} <ArrowUpRight size={13} /></a>
+                      <button type="button" onClick={goRrpp} aria-label={`Comprar ${t.name} con un RRPP oficial, sin service charge`} className="label flex items-center justify-center gap-1 border border-acc px-3 py-2.5 text-[10px]! font-bold whitespace-nowrap text-acc hover:bg-acc hover:text-ink"><MessageCircle size={13} /> RRPP</button>
+                    </div>
+                  )
                   : <Link to={`/checkout/${event.id}?tier=${t.id}&qty=1`} className="label clip-cut flex w-[136px] items-center justify-center gap-1.5 bg-acc px-3 py-2.5 text-[10px]! font-bold text-ink hover:brightness-110"><Ticket size={13} /> Comprar</Link>}
             </li>
           )
         })}
         {event.addOns?.map((a) => (
-          <li key={a.id} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 py-3 sm:grid-cols-[minmax(0,1fr)_7rem_136px] text-muted">
+          <li key={a.id} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 py-3 sm:grid-cols-[minmax(0,1fr)_7rem_auto] text-muted">
             <div className="col-span-2 min-w-0 sm:col-span-1"><div className="font-bold text-paper/80">{a.name}</div>{a.desc && <div className="mono mt-0.5 text-[10.5px]">{a.desc}</div>}</div>
             <div className="font-bold sm:text-right">{money(a.price)}</div>
             {ext ? <a href={ext} target="_blank" rel="noopener noreferrer" className="label flex w-[136px] items-center justify-center gap-1.5 border border-line-2 px-3 py-2.5 text-[10px]! hover:border-acc hover:text-paper">Agregar <ArrowUpRight size={13} /></a> : <span className="hidden sm:block" />}
