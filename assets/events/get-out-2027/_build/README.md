@@ -5,7 +5,16 @@ Source artwork supplied by RPC: fondo get.jpg (landscape), GET OUT! of the city.
 
 Confirmed information from the supplied flyer: February 20–21, 2027;
 Estancia Shibumi, Ruta 6 km 74, San Vicente. Blazy is the first confirmed artist.
-No ticket price or sales URL has been supplied. The hero opens the original flyer.
+The hero links to /#/evento/get-out-of-the-city-2027. All purchase CTAs on that
+landing, including the main navigation, link to the real ticket page:
+https://centralticket.net/event/getoutofthecityfestival
+CentralTicket was checked on 2026-12-15: start Feb 20 at 14:00, end Feb 21 at
+08:00 (Argentina), artists Blazy and Javier Bússola, location -35.0780044,
+-58.5667244. Its prose says 19 hours but its structured dates span 18 hours;
+the landing uses the published start/end times without a duration claim.
+Prices/availability are intentionally left to the ticket site. This real event
+does not use the simulated inventory, demo clock or local checkout.
+The original flyer opens from the landing's experience section.
 
 The hero is responsive HTML/CSS layers, not a flattened recreation of the flyer.
 The original flyer remains available in full, with its aspect ratio preserved.

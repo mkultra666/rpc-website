@@ -6,6 +6,7 @@ import { RpcLogo, Btn } from '../ui'
 import { useDemo, nextEvent } from '../../store/demo'
 import { StoreBadges } from '../StoreBadges'
 import { ChromeGrid, Cursor } from '../ChromeGrid'
+import { GET_OUT_2027 } from '../../data/getOut2027'
 
 const LINKS = [
   { to: '/agenda', label: 'Agenda' },
@@ -18,6 +19,7 @@ function Nav() {
   const raverIn = useDemo((s) => s.raverIn)
   const loc = useLocation()
   const next = nextEvent()
+  const ticketLink = loc.pathname === GET_OUT_2027.route ? { href: GET_OUT_2027.tickets } : { to: `/evento/${next.id}` }
   useEffect(() => setOpen(false), [loc.pathname])
   useEffect(() => { document.body.style.overflow = open ? 'hidden' : '' }, [open])
 
@@ -33,7 +35,7 @@ function Nav() {
             <NavLink to="/tribu" data-tour="tribu-link" className={({ isActive }) => `label px-3 py-2 transition ${isActive ? 'text-paper [text-shadow:0_0_12px_var(--acc)]' : 'text-muted hover:text-paper'}`}>{raverIn ? 'Mi cuenta' : 'Ingresar'}</NavLink>
           </div>
           {/* las dos prioridades, siempre a la vista: 1) entradas 2) la app */}
-          <Btn to={`/evento/${next.id}`} size="sm" className="ml-2" icon={<Ticket size={13} />}>Entradas</Btn>
+          <Btn {...ticketLink} size="sm" className="ml-2" icon={<Ticket size={13} />}>Entradas</Btn>
           <Link to="/app" data-tour="nav-app" className="label clip-cut ml-1.5 flex items-center gap-1.5 bg-lime px-3 py-2 text-[10px]! font-bold text-ink shadow-[0_0_24px_rgba(157,255,0,.35)] hover:brightness-110"><Smartphone size={13} /> La app</Link>
           <button onClick={() => setOpen(true)} className="ml-1 p-2 text-paper md:hidden" aria-label="Abrir menú" aria-expanded={open}><Menu size={22} /></button>
         </div>
@@ -47,7 +49,7 @@ function Nav() {
               <button onClick={() => setOpen(false)} aria-label="Cerrar menú" className="p-2"><X size={24} /></button>
             </div>
             <div className="mt-8 grid grid-cols-2 gap-2">
-              <Btn to={`/evento/${next.id}`} size="lg" icon={<Ticket size={14} />}>Entradas</Btn>
+              <Btn {...ticketLink} size="lg" icon={<Ticket size={14} />}>Entradas</Btn>
               <Link to="/app" className="label clip-cut flex items-center justify-center gap-2 bg-lime px-4 py-4 font-bold text-ink"><Smartphone size={14} /> La app</Link>
             </div>
             <div className="mt-6 flex flex-col">
@@ -63,6 +65,7 @@ function Nav() {
 }
 
 function Footer() {
+  const isGetOut = useLocation().pathname === GET_OUT_2027.route
   return (
     <footer className="relative border-t border-line bg-ink/80 px-[clamp(16px,4vw,56px)] pt-12 pb-16 text-sm backdrop-blur">
       <div className="mx-auto grid max-w-[1400px] gap-10 sm:grid-cols-2 md:grid-cols-4">
@@ -99,7 +102,7 @@ function Footer() {
       </div>
       <div className="label mx-auto mt-12 flex max-w-[1400px] flex-wrap justify-between gap-3 border-t border-line pt-6 text-[9.5px]! text-muted">
         <span>© 1996 — 2027 Rave Parties Corp · +18</span>
-        <span>Demo · datos de ejemplo · V6</span>
+        <span>{isGetOut ? 'Get Out 2027 · Venta oficial en CentralTicket' : 'Demo · datos de ejemplo · V6'}</span>
       </div>
     </footer>
   )

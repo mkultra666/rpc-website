@@ -1,0 +1,94 @@
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
+import { ArrowDown, ArrowUpRight, CalendarDays, Clock, MapPin, MessageCircle, Ticket } from 'lucide-react'
+import GetOutHero from '../../components/GetOutHero'
+import { Btn, Modal } from '../../components/ui'
+import { GET_OUT_2027 as event, GET_OUT_RRPP } from '../../data/getOut2027'
+import { asset } from '../../lib/assets'
+import './get-out-landing.css'
+
+const file = (name: string) => asset(`events/get-out-2027/${name}`)
+const sections = [{ id: 'experiencia', label: 'La experiencia' }, { id: 'artistas', label: 'Artistas' }, { id: 'lugar', label: 'Cómo llegar' }, { id: 'rrpp', label: 'RRPP' }, { id: 'info', label: 'Info útil' }]
+const faq = [
+  ['¿Cuándo es?', 'El sábado 20 y domingo 21 de febrero de 2027. CentralTicket publica el inicio a las 14:00 del sábado y el cierre a las 08:00 del domingo.'],
+  ['¿Dónde compro mi entrada?', 'En CentralTicket (link en esta página) o directamente con nuestros RRPP oficiales por WhatsApp. Con los RRPP te ahorrás el service charge.'],
+  ['¿Quiénes tocan?', 'Blazy es el primer artista confirmado del anuncio de Get Out 2027. Javier Bússola también figura en la publicación de CentralTicket. Más artistas por anunciar.'],
+  ['¿Dónde es y cómo llego?', 'En Estancia Shibumi, Ruta 6 km 74, San Vicente, Buenos Aires. Usá el enlace a Google Maps de esta página para planificar tu viaje.'],
+  ['¿Ya están los Set Times?', 'Todavía no están publicados en esta página. Los horarios de cada artista se anunciarán más cerca del evento.'],
+]
+
+export default function GetOut2027() {
+  const [flyerOpen, setFlyerOpen] = useState(false)
+  useEffect(() => {
+    const previous = document.title
+    document.title = 'Get Out of the City 2027 · Blazy · Rave Parties Corp'
+    return () => { document.title = previous }
+  }, [])
+  return (
+    <div className="getout-landing">
+      <GetOutHero landing />
+      <nav className="go-section-nav" aria-label="Secciones del evento">
+        <span>Get Out / 2027</span>
+        <div>{sections.map(({ id, label }) => <button key={id} onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })}>{label}<ArrowDown size={12} /></button>)}</div>
+      </nav>
+
+      <section id="experiencia" className="go-section go-intro">
+        <div><span className="go-eyebrow">01 / Una nueva salida</span><h2>Fuera de la ciudad.<br /><em>Dentro de la música.</em></h2></div>
+        <div className="go-intro-copy"><p>Nos volvemos a encontrar al aire libre. Psytrance, naturaleza y el atardecer de San Vicente: Get Out of the City abre su temporada 2027 en Estancia Shibumi.</p><p>Una International Edition para vivir el día, atravesar la noche y encontrarnos en la pista.</p><button onClick={() => setFlyerOpen(true)} className="go-text-link">Ver flyer oficial <ArrowUpRight size={16} /></button></div>
+        <div className="go-facts">
+          <div><CalendarDays /><span>La fecha</span><strong>20 & 21 FEB 2027</strong></div>
+          <div><Clock /><span>Del sábado al domingo</span><strong>14:00 → 08:00</strong></div>
+          <div><MapPin /><span>San Vicente · Buenos Aires</span><strong>Estancia Shibumi</strong></div>
+        </div>
+      </section>
+
+      <section id="artistas" className="go-section">
+        <div className="go-section-heading"><div><span className="go-eyebrow">02 / La música nos encuentra</span><h2>Primeros <em>nombres.</em></h2></div><span className="go-announcement">Más artistas por anunciar</span></div>
+        <div className="go-lineup">
+          <article className="go-blazy-card">
+            <img className="go-artist-bg" src={file('landscape.webp')} alt="" loading="lazy" />
+            <img className="go-blazy-photo" src={file('blazy-cutout.webp')} alt="Blazy" loading="lazy" width={1024} height={1536} />
+            <div className="go-artist-caption"><span className="go-eyebrow">Primer artista confirmado · Brasil</span><h3><img src={file('blazy-logo.png')} alt="Blazy" width={975} height={194} /><span role="img" aria-label="Brasil">🇧🇷</span></h3></div>
+          </article>
+          <article className="go-javi-card">
+            <img className="go-javi-photo" src={asset('javi.jpg')} alt="Javier Bússola en cabina" loading="lazy" />
+            <div className="go-artist-caption"><span className="go-eyebrow">Rave Parties Corp</span><h3>Javier<br />Bússola</h3></div>
+          </article>
+        </div>
+        <p className="go-small">Artistas anunciados en <a href={event.tickets} target="_blank" rel="noopener noreferrer">CentralTicket ↗</a>. El lineup se seguirá ampliando.</p>
+      </section>
+
+      <section id="lugar" className="go-place">
+        <img src={file('landscape.webp')} alt="Paisaje de la gráfica de Get Out of the City: campo y cielo al atardecer" loading="lazy" />
+        <div className="go-place-content"><span className="go-eyebrow">03 / El punto de encuentro</span><h2>Estancia<br /><em>Shibumi.</em></h2><p>{event.address}</p><p className="go-place-note">La ciudad queda atrás.<br />Nos vemos al aire libre.</p><Btn href={event.maps} size="lg" icon={<MapPin size={16} />}>Cómo llegar</Btn></div>
+        <span className="go-place-credit">Gráfica oficial del evento</span>
+      </section>
+
+      <section id="entradas" className="go-section go-tickets">
+        <div><span className="go-eyebrow">04 / Tu próxima salida</span><h2>La pista<br /><em>te espera.</em></h2><p>20 & 21 de febrero · Estancia Shibumi</p></div>
+        <div className="go-ticket-box"><Ticket size={32} /><h3>Entradas en CentralTicket</h3><p>Elegí tu entrada y completá la compra en la ticketera oficial del evento.</p><Btn href={event.tickets} size="lg" icon={<ArrowUpRight size={17} />}>Comprar entradas</Btn><span>Precios, tandas y disponibilidad actualizados en CentralTicket. ¿Sin service charge? <a href="#rrpp" onClick={(e) => { e.preventDefault(); document.getElementById('rrpp')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}>Comprale a un RRPP ↓</a></span></div>
+      </section>
+
+      <section id="rrpp" className="go-section go-rrpp">
+        <div className="go-section-heading"><div><span className="go-eyebrow">05 / Sin service charge</span><h2>RRPP <em>oficiales.</em></h2></div><p className="go-rrpp-lead">Comprá directamente con nuestros RRPP oficiales por WhatsApp y te ahorrás el service charge.</p></div>
+        <ul className="go-rrpp-grid">
+          {GET_OUT_RRPP.map((r) => (
+            <li key={r.name}><a href={r.wa} target="_blank" rel="noopener noreferrer" aria-label={`Escribirle a ${r.name} por WhatsApp, ${r.phone}`}>
+              <span className="go-rrpp-name">{r.name}</span>
+              <span className="go-rrpp-phone"><MessageCircle size={14} />{r.phone}</span>
+              <ArrowUpRight className="go-rrpp-go" size={16} />
+            </a></li>
+          ))}
+        </ul>
+        <p className="go-small">Solo estos son los RRPP oficiales de Rave Parties Corp para Get Out of the City.</p>
+      </section>
+
+      <section id="info" className="go-section go-info">
+        <div><span className="go-eyebrow">06 / Antes de salir</span><h2>Todo <em>listo.</em></h2><p>La información para organizar tu Get Out.</p></div>
+        <div>{faq.map(([q, a]) => <details key={q}><summary>{q}<span aria-hidden>+</span></summary><p>{a}</p></details>)}<p className="go-small">Horarios e información de venta: <a href={event.tickets} target="_blank" rel="noopener noreferrer">publicación oficial en CentralTicket ↗</a>.</p></div>
+      </section>
+      <div className="go-back"><Link to="/">← Volver a RPC</Link><Btn href={event.tickets} icon={<Ticket size={15} />}>Comprar entradas</Btn></div>
+      <Modal open={flyerOpen} onClose={() => setFlyerOpen(false)} title="Get Out of the City · Flyer oficial"><img src={file('flyer.webp')} alt="Flyer oficial de Get Out of the City, 20 y 21 de febrero de 2027 en Estancia Shibumi, con Blazy" width={1080} height={1350} className="mx-auto max-h-[72svh] w-auto object-contain" /></Modal>
+    </div>
+  )
+}
