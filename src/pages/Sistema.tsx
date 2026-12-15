@@ -26,7 +26,7 @@ export function BrandManual({ compact = false }: { compact?: boolean }) {
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           <div className="border border-line p-5">
             <div className="eyebrow mb-3">Titulares · Gotham 900 (fallback Montserrat)</div>
-            <div className="display text-5xl">No seguimos<br />la escena.</div>
+            <div className="display text-5xl">No venimos<br />del pasado.</div>
           </div>
           <div className="border border-line p-5">
             <div className="eyebrow mb-3">Datos · IBM Plex Mono</div>

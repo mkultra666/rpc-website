@@ -73,7 +73,7 @@ function Footer() {
       <div className="mx-auto grid max-w-[1400px] gap-10 sm:grid-cols-2 md:grid-cols-4">
         <div>
           <RpcLogo small />
-          <p className="mt-4 max-w-[30ch] text-muted">No seguimos la escena. La hacemos. +30 años en la escena de Buenos Aires · desde 1996.</p>
+          <p className="mt-4 max-w-[30ch] text-muted">No venimos del pasado, nos adelantamos al futuro. +30 años en la escena de Buenos Aires · desde 1996.</p>
           <IgHandle className="mt-4 text-lg text-paper" size={20} />
           <StoreBadges size="sm" className="mt-5" />
         </div>
@@ -82,7 +82,6 @@ function Footer() {
           <Link to="/agenda" className="text-muted hover:text-paper">Agenda</Link>
           <Link to="/fiestas" className="text-muted hover:text-paper">Propuestas</Link>
           <Link to="/hq" className="text-muted hover:text-paper">RPC HQ · Videos</Link>
-          <Link to="/hq/radio" className="text-muted hover:text-paper">Radio</Link>
           <Link to="/hq/sets" className="text-muted hover:text-paper">Sets</Link>
           <Link to="/hq/fotos" className="text-muted hover:text-paper">Fotos</Link>
           <Link to="/manifiesto" className="text-muted hover:text-paper">Historia RPC</Link>
@@ -91,17 +90,14 @@ function Footer() {
         <div className="flex flex-col gap-2">
           <span className="eyebrow mb-1">Entradas</span>
           <Link to="/tribu" className="text-muted hover:text-paper">Mi cuenta</Link>
-          <Link to="/reventa" className="text-muted hover:text-paper">Reventa oficial</Link>
-          <Link to="/gift" className="text-muted hover:text-paper">Gift cards</Link>
-          <Link to="/merch" className="text-muted hover:text-paper">Merch</Link>
-          <Link to="/accesos" className="text-muted hover:text-paper">Prensa, RRPP y booking</Link>
+          <Link to="/tickets" className="text-muted hover:text-paper">Comprá tus tickets</Link>
+          <Link to="/tickets" state={{ rrpp: true }} className="text-muted hover:text-paper">RRPP oficiales</Link>
         </div>
         <div className="flex flex-col gap-2">
           <span className="eyebrow mb-1">RPC</span>
           <Link to="/app" className="text-lime hover:text-paper">La app de RPC</Link>
           <a href={IG_URL} target="_blank" rel="noopener noreferrer" className="text-paper hover:text-[#ff5c93]">Instagram · {IG_HANDLE} ↗</a>
           <a href="https://www.youtube.com/ravepartiescorp" target="_blank" rel="noopener noreferrer" className="text-muted hover:text-paper">YouTube ↗</a>
-          <a href="./staff/" className="text-muted hover:text-paper">App del equipo ↗</a>
         </div>
       </div>
       <div className="label mx-auto mt-12 flex max-w-[1400px] flex-wrap justify-between gap-3 border-t border-line pt-6 text-[9.5px]! text-muted">

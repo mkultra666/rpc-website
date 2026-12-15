@@ -186,7 +186,7 @@ export default function Evento() {
             <p className="mono mt-3 text-[10.5px] text-muted">Entradas nominales con QR · cada una entra una sola vez · +18</p>
             <div className="mt-5 border border-lime/50 bg-lime/5 p-4">
               <div className="label text-[10px]! text-lime">Mejor en la app de RPC</div>
-              <p className="mt-1.5 text-sm text-[#C2D2E2]">Sin service charge, preventas exclusivas, regalos y sorteos en plena fiesta.</p>
+              <p className="mt-1.5 text-sm text-[#C2D2E2]">Llega pronto. Te vas a enterar en el Instagram @ravepartiescorp.</p>
               <StoreBadges size="sm" className="mt-3" />
             </div>
 

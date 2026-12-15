@@ -12,6 +12,13 @@ import { brandBySlug } from '../data/brands'
  * TODO PRODUCCIÓN: esto lo reemplaza una suscripción a Supabase Realtime
  * sobre la tabla `orders`.
  */
+/** Sitio público: sin ventas simuladas. Solo vuelve arriba de todo al cambiar de página. */
+export function useScrollTop() {
+  const loc = useLocation()
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }) }, [loc.pathname])
+}
+
+/** App del equipo (demo): ventas simuladas para que se muevan los tableros. */
 export function useLiveEngine() {
   const loc = useLocation()
   useEffect(() => {

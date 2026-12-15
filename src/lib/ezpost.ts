@@ -57,7 +57,7 @@ export function buildCampaign(ev: RpcEvent): Piece[] {
   })
   return [
     mk('anuncio', 'Anuncio', -30, 'feed',
-      `${e[0]} ${ev.name.toUpperCase()} VUELVE ${e[0]}\n\n${b.manifesto}\n\n📅 ${longDate(d)}\n📍 ${ev.venue}${ev.addr.includes('CABA') ? ' · ' + ev.addr : ''}\n\nNo seguimos la escena. La hacemos. Activá las notificaciones: el lineup sale en una semana ${e[1]}`,
+      `${e[0]} ${ev.name.toUpperCase()} VUELVE ${e[0]}\n\n${b.manifesto}\n\n📅 ${longDate(d)}\n📍 ${ev.venue}${ev.addr.includes('CABA') ? ' · ' + ev.addr : ''}\n\nNo venimos del pasado, nos adelantamos al futuro. Activá las notificaciones: el lineup sale en una semana ${e[1]}`,
       `${ev.name}\n${shortDate(d)}\nActivá el recordatorio`,
       ['0–2 s: negro total, golpe de bombo', `2–5 s: aparece el logo de ${b.short} con la textura de la marca`, '5–9 s: planos de pista del archivo, cortes al ritmo', `9–12 s: fecha + "${ev.venue}" en tipografía gigante`, '12–15 s: "Activá el recordatorio" + EST. 1996'],
       `${e[0]} Se viene ${ev.name}: ${when}. El lineup sale en una semana. Guardá la fecha.`),

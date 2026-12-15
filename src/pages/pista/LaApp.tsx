@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { useState } from 'react'
-import { BadgePercent, Bell, BellRing, Clock, Gift, Headphones, Lock, Ticket, WifiOff } from 'lucide-react'
+import { Bell, BellRing, Headphones, Lock } from 'lucide-react'
 import { Phone } from '../../components/widgets'
 import { StoreBadges } from '../../components/StoreBadges'
 import { asset, rootFile } from '../../lib/assets'
@@ -14,21 +14,42 @@ import { IgBanner } from '../../components/Instagram'
 
 const easeOut = [0.16, 1, 0.3, 1] as const
 
-export const APP_BENEFITS = [
-  { icon: Ticket, title: 'Tus entradas', text: 'Vas a comprar en dos toques y a tu nombre. Quedan guardadas en el celu.' },
-  { icon: Lock, title: 'Preventas exclusivas', text: 'Vas a enterarte antes que nadie y comprar al mejor precio, solo en la app.' },
-  { icon: Headphones, title: 'Quién toca ahora', text: 'Te avisamos qué DJ está en la cabina y quién sigue, para que no te pierdas a nadie.' },
-  { icon: BadgePercent, title: 'Sin service charge', text: 'Comprando en la app no vas a pagar cargo por servicio. Nunca.' },
-  { icon: Gift, title: 'Sorteos en plena fiesta', text: 'Solo para quienes tengan la app: cerveza, helado, remera, upgrade al Boiler. Lo vas a retirar en el puesto de merch.' },
-  { icon: Clock, title: 'Set times y avisos', text: 'Los set times el día de la fecha y una noti 10 minutos antes de los que no te querés perder.' },
-  { icon: WifiOff, title: 'Tu entrada sin señal', text: 'Vas a abrir la app en la puerta y entrar, aunque en el lugar no haya señal.' },
-  { icon: BellRing, title: 'Todo por notificación', text: 'Preventas, sorteos, regalos y quién está tocando: te va a llegar al celu, aunque lo tengas en el bolsillo.' },
-]
+/**
+ * FUNCIONES DE LA APP — OCULTAS por ahora (pedido de RPC: no avisarle a la competencia).
+ * Se muestran borrosas y sin texto real en la página: los textos verdaderos no están en el código publicado.
+ * Para volver a mostrarlas, recuperar APP_BENEFITS del historial de git (commit "La app: fuera el happy hour…").
+ */
+const HIDDEN_FEATURES = 8
+
+/** Tarjetas borrosas con un cartel "Muy pronto". No contienen texto real. */
+function BlurredFeatures({ count = HIDDEN_FEATURES, cols = 'sm:grid-cols-2 xl:grid-cols-4' }: { count?: number; cols?: string }) {
+  return (
+    <div className="relative" aria-label="Funciones de la app: muy pronto">
+      <div className={`grid gap-px bg-line ${cols} pointer-events-none select-none`} aria-hidden>
+        {Array.from({ length: count }, (_, i) => (
+          <div key={i} className="bg-ink/85 p-5">
+            <div className="blur-[7px]">
+              <div className="size-6 rounded-[6px] bg-acc/70" />
+              <div className="mt-3 h-4 rounded bg-white/70" style={{ width: `${55 + ((i * 17) % 35)}%` }} />
+              <div className="mt-1.5 h-4 rounded bg-white/50" style={{ width: `${30 + ((i * 23) % 30)}%` }} />
+              <div className="mt-3 space-y-1.5">
+                <div className="h-2.5 rounded bg-white/25" /><div className="h-2.5 rounded bg-white/25" style={{ width: '88%' }} /><div className="h-2.5 rounded bg-white/25" style={{ width: `${45 + ((i * 13) % 40)}%` }} />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="absolute inset-0 grid place-items-center">
+        <span className="label flex items-center gap-2 border border-line-2 bg-ink/85 px-4 py-2.5 text-[10.5px]! text-paper backdrop-blur"><Lock size={13} className="text-acc" /> Muy pronto · lo vas a descubrir cuando salga</span>
+      </div>
+    </div>
+  )
+}
 
 function LockScreen() {
   const notis = [
     ['🔥 ¡Te regalamos el Boiler!', 'Acercate con 3 amigos a la entrada del Boiler y mostrá la app: los cuatro pasan gratis.', 'ahora'],
-    ['¡Te ganaste una cerveza!', 'Saliste sorteado/a entre los 25 fieles de RPC que están en la pista. Pasá por el puesto de merch y mostrá la app 🍺', 'hace 6 min'],
+    ['¡Te ganaste una cerveza!', 'Saliste sorteado/a en plena pista. Pasá por el puesto de merch, mostrá la app y es tuya 🍺', 'hace 6 min'],
   ]
   return (
     <Phone className="shadow-[0_40px_120px_-20px_rgba(22,139,255,.5)]">
@@ -64,24 +85,13 @@ export function AppSection({ page = false }: { page?: boolean }) {
           <span className="label flex w-fit items-center gap-2 border border-lime px-2.5 py-1 text-[10px]! text-lime"><BellRing size={12} /> La app de RPC · Próximamente</span>
           <motion.h2 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: easeOut }}
             className="display mt-5 max-w-[14ch] text-[clamp(44px,7vw,104px)]">Se viene la app <span className="chrome-text">de RPC</span></motion.h2>
-          <p className="mt-6 max-w-[52ch] text-lg text-[#C2D2E2]">Vas a poder comprar tus entradas en dos toques, enterarte primero de las preventas, saber qué DJ está en la cabina y no pagar service charge. Y en plena fiesta, sorteos que te llegan por notificación: <b className="text-paper">esa noti que te la sube.</b></p>
+          <p className="mt-6 max-w-[52ch] text-lg text-[#C2D2E2]">Una nueva forma de vivir RPC: antes, durante y después de cada noche. Lo que hace, lo vas a descubrir cuando salga. Por ahora, una pista: <b className="text-paper">esa noti que te la sube.</b></p>
           <div data-tour="app-badges" className="mt-8 w-fit"><StoreBadges /></div>
           <p className="mono mt-3 text-[10.5px] text-muted">iPhone y Android · gratis · llega pronto</p>
           <Notify className="mt-8" />
 
-          {/* entrada suave: la grilla aparece entera con un fundido lento y el contenido se enciende de a poco */}
-          <motion.div className="mt-6 grid gap-px bg-line sm:grid-cols-2 xl:grid-cols-4"
-            initial="off" whileInView="on" viewport={{ once: true, amount: 0.25 }}
-            variants={{ off: { opacity: 0 }, on: { opacity: 1, transition: { duration: 1.2, ease: 'easeOut', staggerChildren: 0.12, delayChildren: 0.25 } } }}>
-            {APP_BENEFITS.map((b) => (
-              <div key={b.title} className="bg-ink/85 p-5 backdrop-blur">
-                <motion.div variants={{ off: { opacity: 0, y: 6 }, on: { opacity: 1, y: 0, transition: { duration: 1.3, ease: [0.25, 0.1, 0.25, 1] } } }}>
-                  <b.icon size={22} className="text-acc" />
-                  <div className="mt-3 text-lg leading-tight font-black uppercase tracking-tight">{b.title}</div>
-                  <p className="mt-1.5 text-sm text-muted">{b.text}</p>
-                </motion.div>
-              </div>
-            ))}
+          <motion.div className="mt-6" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 1.2, ease: 'easeOut' }}>
+            <BlurredFeatures />
           </motion.div>
         </div>
 
@@ -158,16 +168,7 @@ export default function LaApp() {
       <AppSection page />
       <section className="mx-auto max-w-[1400px] px-[clamp(16px,4vw,56px)] py-16">
         <h2 className="display text-[clamp(32px,4.6vw,56px)]">Lo que vas a tener con la app</h2>
-        <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {[
-            ['Preventas', 'Cada fecha va a abrir primero en la app. Con la app te enterás antes y pagás menos.'],
-            ['Sorteos de la noche', 'Durante la fiesta vamos a sortear entre los que están adentro y tienen la app. El premio se retira en el puesto de merch.'],
-            ['Regalos sorpresa', 'En plena noche te puede llegar: "Acercate con 3 amigos al Boiler, les regalamos el acceso". Solo con la app.'],
-            ['Sin cargos extra', 'El precio que ves va a ser el que pagás. Sin service charge comprando desde la app.'],
-          ].map(([t, d]) => (
-            <div key={t} className="border border-line bg-ink-2/70 p-6"><div className="text-xl font-black uppercase tracking-tight">{t}</div><p className="mt-2 text-sm text-muted">{d}</p></div>
-          ))}
-        </div>
+        <div className="mt-8"><BlurredFeatures count={4} cols="md:grid-cols-2 xl:grid-cols-4" /></div>
         <StoreBadges className="mt-10" />
       </section>
     </div>

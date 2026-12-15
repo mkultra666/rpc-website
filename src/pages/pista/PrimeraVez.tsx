@@ -56,7 +56,7 @@ const FAQ: [string, string][] = [
   ['¿Qué me pongo?', 'Lo que te haga sentir cómodo/a para bailar horas. No hay código de vestimenta.'],
   ['¿Es seguro?', 'Tenemos seguridad, médicos en el lugar, punto de hidratación gratis y staff atento toda la noche. Si te sentís mal o ves a alguien mal, avisá a cualquier persona con credencial RPC.'],
   ['¿A qué hora conviene ir?', 'Temprano. Hay menos fila, a veces la entrada es más barata y vivís la noche entera.'],
-  ['¿Qué pasa si no puedo ir?', 'Revendés tu entrada en la reventa oficial al mismo precio. El QR se pasa a nombre del comprador.'],
+  ['¿Qué pasa si no puedo ir?', 'Escribile a un RRPP oficial o mandanos un mensaje por Instagram y te ayudamos con tu entrada.'],
 ]
 
 /** Mini test: 3 preguntas → qué fiesta es para vos */

@@ -109,7 +109,7 @@ export function InstallCard() {
       <img src={rootFile('icons/icon-192.png')} alt="" className="size-14 rounded-[14px]" />
       <div>
         <b className="block text-lg leading-tight font-black uppercase">{installed ? 'Activá los avisos de la noche' : 'Se viene la app de RPC'}</b>
-        <p className="text-sm text-muted">{installed ? 'Premios, sorteos y set times te llegan al celu durante la fiesta.' : 'Preventas exclusivas, sin service charge y sorteos en plena fiesta. Llega pronto: te avisamos.'}</p>
+        <p className="text-sm text-muted">{installed ? 'Premios, sorteos y set times te llegan al celu durante la fiesta.' : 'Llega pronto. Te vas a enterar en el Instagram @ravepartiescorp.'}</p>
       </div>
       <div className="flex flex-wrap gap-2">
         {!installed && <StoreBadges size="sm" />}

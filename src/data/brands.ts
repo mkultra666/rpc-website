@@ -107,7 +107,7 @@ export const BRANDS: Brand[] = [
     c: '#168BFF', c2: '#9DFF00', texture: 'chrome',
     logo: 'RPC LOGO BLANCO.png',
     kicker: 'Rave Parties Corp · est. 1996',
-    manifesto: 'No seguimos la escena. La hacemos.',
+    manifesto: 'No venimos del pasado, nos adelantamos al futuro.',
     history: 'Más de treinta años construyendo pistas, rituales y recuerdos en Buenos Aires.',
     facts: [['Desde', '1996'], ['Base', 'Buenos Aires']],
     sound: ['Todo el arco'],
