@@ -1,6 +1,7 @@
+import { useState } from 'react'
 import { Link } from 'react-router'
-import { motion } from 'framer-motion'
-import { ArrowUpRight, MapPin } from 'lucide-react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowRight, ArrowUpRight, ChevronDown, MapPin, Ticket } from 'lucide-react'
 import type { RpcEvent, Tier } from '../data/events'
 import { brandBySlug, brandFullName } from '../data/brands'
 import { BrandScope, BrandTexture } from './brand'
@@ -18,19 +19,23 @@ export function saleBadge(tiers: Tier[]): { text: string; tone: 'acc' | 'warn' |
   return { text: t.name.replace(' · ', ' '), tone: 'acc' }
 }
 
-/** Panel horizontal: flyer a la izquierda, info y precios a la derecha (formato preferido de la V4). */
-export function EventPanel({ event, index = 0 }: { event: RpcEvent; index?: number }) {
+/** Panel horizontal: flyer a la izquierda, info a la derecha. Se despliega con todos los precios de la fecha
+ * y un botón de compra por entrada; abajo, el link a la página (o landing) del evento. */
+export function EventPanel({ event, index = 0, defaultOpen = false }: { event: RpcEvent; index?: number; defaultOpen?: boolean }) {
   const b = brandBySlug(event.brand)
   const tiers = useEventTiers(event.id)
   const badge = saleBadge(tiers)
   const d = new Date(event.date)
   const from = fromPrice(tiers)
+  const [open, setOpen] = useState(defaultOpen)
+  const panelId = `precios-${event.id}`
   return (
     <BrandScope brand={event.brand}>
-      <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.7, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}>
-        <Link to={`/evento/${event.id}`} className="group relative isolate grid overflow-hidden border border-line bg-ink-2/70 glow-hover sm:grid-cols-[minmax(0,260px)_1fr] md:grid-cols-[minmax(0,320px)_1fr]">
-          <EventArt event={event} className="transition duration-700 group-hover:scale-[1.02]" />
-          <div className="relative flex flex-col gap-4 p-5 md:p-7">
+      <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.7, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
+        className={`border bg-ink-2/70 transition ${open ? 'border-acc glow' : 'border-line glow-hover'}`}>
+        <div className="group relative isolate grid overflow-hidden sm:grid-cols-[minmax(0,260px)_1fr] md:grid-cols-[minmax(0,320px)_1fr]">
+          <Link to={`/evento/${event.id}`} aria-label={`Ver ${event.name}`} className="block overflow-hidden"><EventArt event={event} className="transition duration-700 group-hover:scale-[1.02]" /></Link>
+          <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls={panelId} className="relative flex flex-col gap-4 p-5 text-left md:p-7">
             <BrandTexture texture={b.texture} className="opacity-50" />
             <div className="relative flex flex-wrap items-center gap-2">
               <span className="mono text-[11px] text-acc">{brandFullName(b)}</span>
@@ -41,7 +46,7 @@ export function EventPanel({ event, index = 0 }: { event: RpcEvent; index?: numb
               <div className="mt-1 text-sm font-bold tracking-wide text-muted">{event.sub}</div>
             </div>
             <div className="relative grid grid-cols-2 gap-px bg-line text-sm sm:max-w-md">
-              <div className="bg-ink-2 p-3"><div className="eyebrow mb-1">Fecha</div><div className="font-bold first-letter:uppercase">{shortDate(d)}</div><div className="mono text-[11px] text-muted">{event.hours}</div></div>
+              <div className="bg-ink-2 p-3"><div className="eyebrow mb-1">Fecha</div><div className="font-bold first-letter:uppercase">{event.dayLabel ? `${event.dayLabel} ${shortDate(d).split(' ').pop()}` : shortDate(d)}</div><div className="mono text-[11px] text-muted">{event.hours}</div></div>
               <div className="bg-ink-2 p-3"><div className="eyebrow mb-1">Dónde</div><div className="font-bold">{event.venue}</div><div className="mono truncate text-[11px] text-muted">{event.addr}</div></div>
             </div>
             <div className="relative mt-auto flex items-end justify-between gap-3">
@@ -49,12 +54,67 @@ export function EventPanel({ event, index = 0 }: { event: RpcEvent; index?: numb
                 <div className="eyebrow">Desde</div>
                 <div className="text-2xl font-semibold">{from === Infinity ? '—' : money(from)}</div>
               </div>
-              <span className="mono flex items-center gap-1 text-[11px] text-acc transition group-hover:translate-x-1">Ver fecha <ArrowUpRight size={15} /></span>
+              <span className="label clip-cut flex items-center gap-2 bg-acc px-4 py-3 text-[10.5px]! font-bold text-ink">
+                <Ticket size={14} /> {open ? 'Ocultar precios' : 'Precios y entradas'} <ChevronDown size={15} className={`transition ${open ? 'rotate-180' : ''}`} />
+              </span>
             </div>
-          </div>
-        </Link>
+          </button>
+        </div>
+        <AnimatePresence initial={false}>
+          {open && (
+            <motion.div id={panelId} key="p" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }} className="overflow-hidden">
+              <PriceList event={event} tiers={tiers} />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </motion.div>
     </BrandScope>
+  )
+}
+
+/** Todas las entradas de la fecha con su precio y su botón de compra. */
+function PriceList({ event, tiers }: { event: RpcEvent; tiers: Tier[] }) {
+  const ext = event.ticketsUrl
+  const rows = tiers.filter((t) => t.status !== 'closed')
+  return (
+    <div className="border-t border-line p-5 md:p-7">
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+        <span className="eyebrow">Entradas</span>
+        <span className="mono text-[10.5px] text-muted">{ext ? 'Venta oficial en CentralTicket · con los RRPP, sin service charge' : 'Sin service charge comprando en la app de RPC'}</span>
+      </div>
+      <ul className="divide-y divide-line border-y border-line">
+        {rows.map((t) => {
+          const gone = t.status === 'soldout'
+          const next = t.status === 'next'
+          const left = t.stock - t.sold
+          return (
+            <li key={t.id} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 py-3 sm:grid-cols-[minmax(0,1fr)_7rem_136px]">
+              <div className="col-span-2 min-w-0 sm:col-span-1">
+                <div className={`font-bold ${gone ? 'text-muted line-through' : ''}`}>{t.name}</div>
+                <div className="mono mt-0.5 text-[10.5px] text-muted">{gone ? 'Agotada' : next ? `Próxima · ${t.desc}` : !ext && left <= 60 ? <span className="text-warn">Quedan {num(left)}</span> : t.desc}</div>
+              </div>
+              <div className={`text-lg font-black sm:text-right ${gone ? 'text-muted line-through' : ''}`}>{money(t.price)}</div>
+              {gone || next
+                ? <span className="label w-[136px] border border-line px-3 py-2.5 text-center text-[10px]! text-muted">{gone ? 'Agotada' : 'Próximamente'}</span>
+                : ext
+                  ? <a href={ext} target="_blank" rel="noopener noreferrer" className="label clip-cut flex w-[136px] items-center justify-center gap-1.5 bg-acc px-3 py-2.5 text-[10px]! font-bold text-ink hover:brightness-110">Comprar <ArrowUpRight size={13} /></a>
+                  : <Link to={`/checkout/${event.id}?tier=${t.id}&qty=1`} className="label clip-cut flex w-[136px] items-center justify-center gap-1.5 bg-acc px-3 py-2.5 text-[10px]! font-bold text-ink hover:brightness-110"><Ticket size={13} /> Comprar</Link>}
+            </li>
+          )
+        })}
+        {event.addOns?.map((a) => (
+          <li key={a.id} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 py-3 sm:grid-cols-[minmax(0,1fr)_7rem_136px] text-muted">
+            <div className="col-span-2 min-w-0 sm:col-span-1"><div className="font-bold text-paper/80">{a.name}</div>{a.desc && <div className="mono mt-0.5 text-[10.5px]">{a.desc}</div>}</div>
+            <div className="font-bold sm:text-right">{money(a.price)}</div>
+            {ext ? <a href={ext} target="_blank" rel="noopener noreferrer" className="label flex w-[136px] items-center justify-center gap-1.5 border border-line-2 px-3 py-2.5 text-[10px]! hover:border-acc hover:text-paper">Agregar <ArrowUpRight size={13} /></a> : <span className="hidden sm:block" />}
+          </li>
+        ))}
+      </ul>
+      <Link to={`/evento/${event.id}`} className="group mt-5 flex items-center justify-between gap-3 border border-line-2 px-4 py-3.5 hover:border-acc">
+        <span><span className="eyebrow block">{event.real ? 'Landing del evento' : 'Página de la fecha'}</span><span className="mt-1 block font-bold">Lineup, cómo llegar, info útil{event.real ? ' y RRPP' : ' y Set Times'}</span></span>
+        <ArrowRight size={18} className="shrink-0 text-acc transition group-hover:translate-x-1" />
+      </Link>
+    </div>
   )
 }
 

@@ -500,12 +500,14 @@ export function useEventTiers(eventId: string): Tier[] {
   return useDemo((s) => s.tiers[eventId]) ?? []
 }
 
-export const upcoming = (): RpcEvent[] => [...EVENTS].sort((a, b) => +new Date(a.date) - +new Date(b.date))
+const byDate = (a: RpcEvent, b: RpcEvent) => +new Date(a.date) - +new Date(b.date)
+/** Orden público (agenda, Lo que viene, barra verde): primero las fechas reales, después las de ejemplo; cada grupo en orden cronológico. */
+export const upcoming = (): RpcEvent[] => [...EVENTS].sort((a, b) => Number(!!b.real) - Number(!!a.real) || byDate(a, b))
 
 /** La próxima fecha según el reloj de la demo (si ya pasaron todas, la última). */
 export const nextEvent = (): RpcEvent => {
   const t = clock()
-  const list = upcoming()
+  const list = [...EVENTS].sort(byDate)
   return list.find((e) => +new Date(e.date) + 8 * 3600_000 > t) ?? list[list.length - 1]
 }
 

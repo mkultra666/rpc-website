@@ -124,6 +124,12 @@ export interface RpcEvent {
   collectible?: boolean
   /** fechas de más de un día: cómo mostrar el día corto (p. ej. '20 & 21') */
   dayLabel?: string
+  /** fecha real (no de ejemplo): va primero en la agenda */
+  real?: boolean
+  /** venta en una ticketera externa: los botones de compra llevan acá */
+  ticketsUrl?: string
+  /** adicionales que se venden con la fecha (estacionamiento, etc.) */
+  addOns?: { id: string; name: string; price: number; desc?: string }[]
 }
 
 const GROOVE = { venue: 'Groove', addr: 'Av. Santa Fe 4389, CABA', mapsQuery: 'Groove Av. Santa Fe 4389 Buenos Aires' }
@@ -218,7 +224,7 @@ export const EVENTS: RpcEvent[] = [
   {
     // FECHA REAL. El id es la ruta de su landing (/evento/get-out-of-the-city-2027), así todas las tarjetas llevan ahí.
     // Precios reales de CentralTicket (ver data/getOut2027.ts); las vendidas son de ejemplo para la app del equipo.
-    id: GET_OUT_2027.route.split('/').pop()!, brand: 'gooc', name: 'Get Out of the City', sub: 'International Edition · Open Air',
+    id: GET_OUT_2027.route.split('/').pop()!, real: true, ticketsUrl: GET_OUT_2027.tickets, brand: 'gooc', name: 'Get Out of the City', sub: 'International Edition · Open Air',
     date: GET_OUT_2027.startsAt, dayLabel: '20 & 21', hours: '14:00 — 08:00', venue: GET_OUT_2027.venue, addr: 'Ruta 6 km 74, San Vicente',
     mapsQuery: '-35.0780044,-58.5667244',
     art: 'events/get-out-2027/flyer.webp',
@@ -231,6 +237,7 @@ export const EVENTS: RpcEvent[] = [
       stock: i === 0 ? 900 : 120, sold: i === 0 ? 312 : [0, 71, 70, 64, 38][i], status: 'active' as const,
       ...('desc' in t ? { desc: t.desc } : {}),
     }))),
+    addOns: GET_OUT_TICKETS.filter((t) => t.kind === 'extra'),
     prevEdition: 'past-gooc-25',
     note: 'Venta en CentralTicket o con los RRPP oficiales, sin service charge.',
   },
