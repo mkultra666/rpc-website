@@ -100,8 +100,8 @@ export const RRPP = [
 ]
 export const rrppWhatsApp = (r: { name: string; phone: string }, e?: RealEvent) =>
   `https://wa.me/549${r.phone.replace(/\D/g, '')}?text=${encodeURIComponent(e
-    ? `¡Hola ${r.name.split(' ')[0]}! Quiero entradas para ${e.name} (${e.hero.dateBig.join(' ')}, ${e.venue}).`
-    : `¡Hola ${r.name.split(' ')[0]}! Quiero entradas para la próxima de RPC.`)}`
+    ? `¡Hola ${r.name.split(' ')[0]}! Vengo del website de RPC y quiero entradas para ${e.name} (${e.hero.dateBig.join(' ')}, ${e.venue}).`
+    : `¡Hola ${r.name.split(' ')[0]}! Vengo del website de RPC y quiero entradas para un evento de RPC.`)}`
 
 export const eventFile = (e: RealEvent, name: string) => `events/${e.folder}/${name}`
 
