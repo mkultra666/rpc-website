@@ -34,7 +34,7 @@ export function EventPanel({ event, index = 0, defaultOpen = false }: { event: R
       <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.7, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
         className={`border bg-ink-2/70 transition ${open ? 'border-acc glow' : 'border-line glow-hover'}`}>
         <div className="group relative isolate grid overflow-hidden sm:grid-cols-[minmax(0,260px)_1fr] md:grid-cols-[minmax(0,320px)_1fr]">
-          <Link to={`/evento/${event.id}`} aria-label={`Ver ${event.name}`} className="block overflow-hidden"><EventArt event={event} className="transition duration-700 group-hover:scale-[1.02]" /></Link>
+          <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls={panelId} aria-label={`Precios y entradas de ${event.name}`} className="block overflow-hidden"><EventArt event={event} className="transition duration-700 group-hover:scale-[1.02]" /></button>
           <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls={panelId} className="relative flex flex-col gap-4 p-5 text-left md:p-7">
             <BrandTexture texture={b.texture} className="opacity-50" />
             <div className="relative flex flex-wrap items-center gap-2">

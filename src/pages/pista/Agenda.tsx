@@ -34,7 +34,7 @@ export default function Agenda() {
         <AnimatePresence mode="popLayout">
           {events.map((e, i) => (
             <motion.div key={e.id} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: 0.98 }}>
-              <EventPanel event={e} index={i} defaultOpen={i === 0} />
+              <EventPanel event={e} index={i} />
             </motion.div>
           ))}
         </AnimatePresence>
