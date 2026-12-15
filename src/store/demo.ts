@@ -475,6 +475,11 @@ export const useDemo = create<State>()(
     {
       name: 'rpc-os-v6',
       version: 1,
+      // fechas nuevas: el estado guardado no las tiene, se completan con sus valores iniciales
+      merge: (persisted, current) => {
+        const p = (persisted ?? {}) as Partial<typeof current>
+        return { ...current, ...p, tiers: { ...cloneTiers(), ...p.tiers }, door: { ...initialDoor(), ...p.door } }
+      },
       partialize: (s) => {
         const { tour: _t, incoming: _i, ...rest } = s
         return rest

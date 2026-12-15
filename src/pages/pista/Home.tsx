@@ -5,7 +5,6 @@ import { brandBySlug } from '../../data/brands'
 import type { RpcEvent } from '../../data/events'
 import { BrandScope } from '../../components/brand'
 import GetOutHero from '../../components/GetOutHero'
-import { GET_OUT_2027 } from '../../data/getOut2027'
 import { AppSection } from './LaApp'
 import { asset } from '../../lib/assets'
 import { money } from '../../lib/format'
@@ -16,17 +15,12 @@ const easeOut = [0.16, 1, 0.3, 1] as const
 
 // ---------- 2. cinta con todas las fechas ----------
 
-/** La barra verde de fechas. REGLA: toda fecha nueva se suma acá. Las de la agenda entran solas;
- * las fechas reales que viven fuera de la agenda demo (como Get Out 2027) se agregan en TICKER_EXTRA. */
-const TICKER_EXTRA = [
-  { date: GET_OUT_2027.startsAt, text: `Get Out of the City · 20 & 21 ${MES[1]} · ${GET_OUT_2027.venue}` },
-]
-
+/** La barra verde de fechas. REGLA: toda fecha nueva va acá, en la agenda y en la venta: se carga en data/events.ts y entra sola. */
 function Ticker({ events }: { events: RpcEvent[] }) {
-  const items = [
-    ...events.map((e) => { const d = new Date(e.date); return { date: e.date, text: `${e.name} · ${d.getDate()} ${MES[d.getMonth()]} · ${e.venue}` } }),
-    ...TICKER_EXTRA,
-  ].sort((a, b) => +new Date(a.date) - +new Date(b.date)).map((x) => x.text)
+  const items = events.map((e) => {
+    const d = new Date(e.date)
+    return `${e.name} · ${e.dayLabel ?? d.getDate()} ${MES[d.getMonth()]} · ${e.venue}`
+  })
   const row = [...items, ...items, ...items]
   return (
     <div className="marquee -rotate-1 border-y border-ink bg-lime py-3 text-ink" aria-label="Próximas fechas">
@@ -56,7 +50,7 @@ function DateCard({ event, i }: { event: RpcEvent; i: number }) {
           <div className="flex items-end justify-between gap-3 p-4">
             <div className="min-w-0">
               <div className="label text-[9.5px]! text-acc">{b.short}</div>
-              <div className="mt-1 truncate text-xl leading-tight font-black uppercase tracking-tight">{event.name}</div>
+              <div className="mt-1 line-clamp-2 text-xl leading-tight font-black uppercase tracking-tight">{event.name}</div>
               <div className="mono mt-1 truncate text-[11px] text-muted">{event.sub} · {event.venue}</div>
             </div>
             <div className="shrink-0 text-right">
@@ -84,7 +78,7 @@ export default function Home() {
           <h2 className="display text-[clamp(40px,6vw,84px)]">Lo que viene</h2>
           <Link to="/agenda" className="label flex items-center gap-1.5 text-muted hover:text-paper">Agenda completa <ArrowRight size={13} /></Link>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className={`grid gap-4 sm:grid-cols-2 ${all.length === 5 ? 'lg:grid-cols-3 xl:grid-cols-5' : 'lg:grid-cols-4'}`}>
           {all.map((e, i) => <DateCard key={e.id} event={e} i={i} />)}
         </div>
       </section>

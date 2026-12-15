@@ -3,7 +3,8 @@ import { Link } from 'react-router'
 import { ArrowDown, ArrowUpRight, CalendarDays, Clock, MapPin, MessageCircle, Shuffle, Ticket } from 'lucide-react'
 import GetOutHero from '../../components/GetOutHero'
 import { Btn, Modal } from '../../components/ui'
-import { GET_OUT_2027 as event, GET_OUT_RRPP } from '../../data/getOut2027'
+import { GET_OUT_2027 as event, GET_OUT_PRICES_CHECKED, GET_OUT_RRPP, GET_OUT_TICKETS } from '../../data/getOut2027'
+import { money } from '../../lib/format'
 import { asset } from '../../lib/assets'
 import './get-out-landing.css'
 
@@ -11,6 +12,7 @@ const file = (name: string) => asset(`events/get-out-2027/${name}`)
 const sections = [{ id: 'experiencia', label: 'La experiencia' }, { id: 'artistas', label: 'Artistas' }, { id: 'lugar', label: 'Cómo llegar' }, { id: 'rrpp', label: 'RRPP' }, { id: 'info', label: 'Info útil' }]
 const faq = [
   ['¿Cuándo es?', 'El sábado 20 y domingo 21 de febrero de 2027. CentralTicket publica el inicio a las 14:00 del sábado y el cierre a las 08:00 del domingo.'],
+  ['¿Cuánto sale?', 'Preventa: entrada general $60.000; general con traslado ida y vuelta (13 h, 16 h, 20 h o desde La Plata) $90.000; estacionamiento $20.000. Precios de CentralTicket, sin su service charge.'],
   ['¿Dónde compro mi entrada?', 'En CentralTicket (link en esta página) o directamente con nuestros RRPP oficiales por WhatsApp. Con los RRPP te ahorrás el service charge.'],
   ['¿Quiénes tocan?', 'Blazy es el primer artista confirmado del anuncio de Get Out 2027. Javier Bússola también figura en la publicación de CentralTicket. Más artistas por anunciar.'],
   ['¿Dónde es y cómo llego?', 'En Estancia Shibumi, Ruta 6 km 74, San Vicente, Buenos Aires. Usá el enlace a Google Maps de esta página para planificar tu viaje.'],
@@ -108,7 +110,19 @@ export default function GetOut2027() {
 
       <section id="entradas" className="go-section go-tickets">
         <div><span className="go-eyebrow">04 / Tu próxima salida</span><h2>Vení a vivir<br /><em>Get Out<br />of the City.</em></h2><p>20 & 21 de febrero · Estancia Shibumi</p></div>
-        <div className="go-ticket-box"><Ticket size={32} /><h3>Entradas en CentralTicket</h3><p>Elegí tu entrada y completá la compra en la ticketera oficial del evento.</p><Btn href={event.tickets} size="lg" icon={<ArrowUpRight size={17} />}>Comprar entradas</Btn><span>Precios, tandas y disponibilidad actualizados en CentralTicket. ¿Sin service charge? <a href="#rrpp" onClick={(e) => { e.preventDefault(); document.getElementById('rrpp')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}>Comprale a un RRPP ↓</a></span></div>
+        <div className="go-ticket-box">
+          <div className="go-ticket-head"><Ticket size={26} /><div><h3>Opciones de entradas</h3><span>Preventa · precios en CentralTicket al {GET_OUT_PRICES_CHECKED}</span></div></div>
+          <ul className="go-ticket-list">
+            {GET_OUT_TICKETS.map((t) => (
+              <li key={t.id} className={`is-${t.kind}`}>
+                <div><strong>{t.name}</strong>{'desc' in t && <span>{t.desc}</span>}</div>
+                <b>{money(t.price)}</b>
+              </li>
+            ))}
+          </ul>
+          <Btn href={event.tickets} size="lg" icon={<ArrowUpRight size={17} />}>Comprar en CentralTicket</Btn>
+          <span>Hasta 5 por compra. CentralTicket suma su service charge. ¿Sin service charge? <a href="#rrpp" onClick={(e) => { e.preventDefault(); document.getElementById('rrpp')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}>Comprale a un RRPP ↓</a></span>
+        </div>
       </section>
 
       <section id="rrpp" className="go-section go-rrpp">

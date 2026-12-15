@@ -12,6 +12,18 @@ export const GET_OUT_2027 = {
   endsAt: '2027-02-21T08:00:00-03:00',
 } as const
 
+/** Entradas publicadas en CentralTicket (leído el 2026-12-15). Precio por entrada, sin el service charge de la ticketera.
+ * Si cambian las tandas, actualizar acá: alimenta la landing y la fecha en la agenda y en Ventas. */
+export const GET_OUT_TICKETS = [
+  { id: 'pre-gral', name: 'Preventa · Entrada general', price: 60000, kind: 'entrada' as const },
+  { id: 'pre-tr-13', name: 'Preventa · General + traslado 13 h', price: 90000, kind: 'traslado' as const, desc: 'Ida y vuelta · sale 13:00' },
+  { id: 'pre-tr-16', name: 'Preventa · General + traslado 16 h', price: 90000, kind: 'traslado' as const, desc: 'Ida y vuelta · sale 16:00' },
+  { id: 'pre-tr-20', name: 'Preventa · General + traslado 20 h', price: 90000, kind: 'traslado' as const, desc: 'Ida y vuelta · sale 20:00' },
+  { id: 'pre-tr-lp', name: 'Preventa · General + traslado La Plata', price: 90000, kind: 'traslado' as const, desc: 'Ida y vuelta desde La Plata' },
+  { id: 'parking', name: 'Estacionamiento', price: 20000, kind: 'extra' as const, desc: 'Por auto' },
+]
+export const GET_OUT_PRICES_CHECKED = '15/12/2026'
+
 /** RRPP oficiales, tal como los publicó RPC en Instagram (2026-12-15).
  * Comprando con ellos no se paga service charge. wa = número argentino para wa.me (54 9 + área + número). */
 export const GET_OUT_RRPP = [

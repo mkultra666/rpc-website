@@ -54,6 +54,11 @@ export const ARTISTS: Record<string, Artist> = {
     ig: 'emilianopavon', origin: 'Buenos Aires',
     set: { kind: 'sim', bpm: 150, title: 'Resistance live · hard trance' },
   },
+  blazy: {
+    id: 'blazy', name: 'Blazy', role: 'Primer artista confirmado · International Edition', real: true,
+    ig: 'blazyhenrique', origin: 'Brasil',
+    set: { kind: 'sim', bpm: 142, title: 'Psytrance set' },
+  },
   korrosiv: {
     id: 'korrosiv', name: 'Korrosiv', role: 'Residente de DURX', real: true,
     ig: 'korrosiv', origin: 'Buenos Aires',
@@ -117,10 +122,14 @@ export interface RpcEvent {
   prevEdition?: string
   note?: string
   collectible?: boolean
+  /** fechas de más de un día: cómo mostrar el día corto (p. ej. '20 & 21') */
+  dayLabel?: string
 }
 
 const GROOVE = { venue: 'Groove', addr: 'Av. Santa Fe 4389, CABA', mapsQuery: 'Groove Av. Santa Fe 4389 Buenos Aires' }
 const UNICLUB = { venue: 'Uniclub', addr: 'Guardia Vieja 3360, CABA', mapsQuery: 'Uniclub Guardia Vieja 3360 Buenos Aires' }
+
+import { GET_OUT_2027, GET_OUT_TICKETS } from './getOut2027'
 
 type T = Omit<Tier, 'desc'> & { desc?: string }
 const tiers = (list: T[]): Tier[] => list.map((t) => ({ desc: 'Acceso general · +18', ...t }))
@@ -206,6 +215,25 @@ export const EVENTS: RpcEvent[] = [
     ]),
     prevEdition: 'past-temple-im',
   },
+  {
+    // FECHA REAL. El id es la ruta de su landing (/evento/get-out-of-the-city-2027), así todas las tarjetas llevan ahí.
+    // Precios reales de CentralTicket (ver data/getOut2027.ts); las vendidas son de ejemplo para la app del equipo.
+    id: GET_OUT_2027.route.split('/').pop()!, brand: 'gooc', name: 'Get Out of the City', sub: 'International Edition · Open Air',
+    date: GET_OUT_2027.startsAt, dayLabel: '20 & 21', hours: '14:00 — 08:00', venue: GET_OUT_2027.venue, addr: 'Ruta 6 km 74, San Vicente',
+    mapsQuery: '-35.0780044,-58.5667244',
+    art: 'events/get-out-2027/flyer.webp',
+    lede: 'Una jornada a puro psytrance y naturaleza, con el atardecer de San Vicente. Blazy, primer artista internacional confirmado.',
+    lineup: ['blazy', 'javier-bussola'],
+    timetable: [],
+    onSale: '2026-07-20T12:00:00-03:00', capacity: 2500,
+    tiers: tiers(GET_OUT_TICKETS.filter((t) => t.kind !== 'extra').map((t, i) => ({
+      id: t.id, name: t.name, kind: 'general' as const, phase: 0 as const, price: t.price,
+      stock: i === 0 ? 900 : 120, sold: i === 0 ? 312 : [0, 71, 70, 64, 38][i], status: 'active' as const,
+      ...('desc' in t ? { desc: t.desc } : {}),
+    }))),
+    prevEdition: 'past-gooc-25',
+    note: 'Venta en CentralTicket o con los RRPP oficiales, sin service charge.',
+  },
 ]
 
 export const eventById = (id: string) => EVENTS.find((e) => e.id === id)
@@ -219,7 +247,7 @@ export const eventDate = (e: { date: string }) => new Date(e.date)
 
 /** Prefijo corto para los códigos de entrada */
 export const EVENT_CODE: Record<string, string> = {
-  'infected-ago26': 'IM', 'tr-ago26': 'TR', 'jb-sep26': 'JB', 'ace-oct26': 'ACE',
+  'infected-ago26': 'IM', 'tr-ago26': 'TR', 'jb-sep26': 'JB', 'ace-oct26': 'ACE', 'get-out-of-the-city-2027': 'GO',
 }
 
 export const MAX_PER_PURCHASE = 4
