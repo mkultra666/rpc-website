@@ -45,5 +45,16 @@
 .go-rrpp-phone svg { color:#25d366; flex-shrink:0; }
 .go-rrpp-go { position:absolute; top:20px; right:18px; color:#ffbf00; }
 @media(max-width:900px) { .go-section { padding-block:60px; }.go-section-nav { overflow-x:auto; }.go-section-nav > span { display:none; }.go-section-nav > div { gap:24px; }.go-intro,.go-tickets,.go-info { gap:30px; }.go-lineup article { min-height:420px; }.go-blazy-photo { width:100%; bottom:-18%; }.go-ticket-box { padding:25px; } }
+.go-rrpp-grid li.is-picked a { border-color:#ffbf00; background:#ffbf001a; box-shadow:0 0 0 1px #ffbf00, 0 0 30px #ffbf0040; }
+.go-random { margin-top:24px; display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:28px; padding:26px 28px; border:1px dashed #ffbf0088; background:linear-gradient(120deg,#ffbf0010,#0a1420 60%); }
+.go-random-copy strong { display:block; font-size:22px; font-weight:900; text-transform:uppercase; letter-spacing:-.03em; line-height:1.1; }
+.go-random-copy span { display:block; margin-top:6px; color:#b6c3cf; font-size:14px; }
+.go-random-result { min-width:220px; display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
+.go-random-name { font-size:34px; font-weight:900; text-transform:uppercase; letter-spacing:-.04em; line-height:1; color:#ffbf00; text-shadow:0 0 24px #ffbf0055; }
+.go-random-name.is-empty { color:#ffffff33; text-shadow:none; }
+.is-rolling .go-random-name { color:#fff; }
+.go-random-wa { display:inline-flex; align-items:center; gap:8px; font:12px var(--font-mono); color:#25d366; border-bottom:1px solid #25d36666; padding-bottom:2px; }
+.go-random-wa:hover { color:#fff; }
+@media(max-width:900px) { .go-random { grid-template-columns:1fr; gap:18px; } .go-random > a, .go-random > button { width:100%; } }
 @media(max-width:900px) { .go-rrpp-grid { grid-template-columns:repeat(2,1fr); } }
 @media(max-width:600px) { .go-rrpp-grid { gap:8px; }.go-rrpp-grid a { padding:16px 14px; }.go-rrpp-name { font-size:16px; }.go-rrpp-phone { font-size:11px; }.go-rrpp-go { top:16px; right:12px; } .go-intro,.go-tickets,.go-info { grid-template-columns:1fr; }.go-intro-copy { padding:0; }.go-facts { grid-template-columns:1fr; }.go-facts > div { border-right:0; border-bottom:1px solid #ffffff1a; padding:20px 0 20px 40px; position:relative; }.go-facts > div:last-child { border-bottom:0; }.go-facts svg { position:absolute; left:0; top:24px; }.go-section-heading { align-items:start; flex-direction:column; gap:20px; }.go-lineup { grid-template-columns:1fr; }.go-lineup article { min-height:440px; }.go-blazy-photo { width:100%; bottom:-25%; }.go-javi-card { min-height:360px!important; }.go-artist-caption { left:24px; right:24px; }.go-place { min-height:570px; }.go-place-content p { max-width:27ch; }.go-ticket-box h3 { font-size:22px; }.go-back { flex-wrap:wrap; } }

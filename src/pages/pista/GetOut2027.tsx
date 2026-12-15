@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { ArrowDown, ArrowUpRight, CalendarDays, Clock, MapPin, MessageCircle, Ticket } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, CalendarDays, Clock, MapPin, MessageCircle, Shuffle, Ticket } from 'lucide-react'
 import GetOutHero from '../../components/GetOutHero'
 import { Btn, Modal } from '../../components/ui'
 import { GET_OUT_2027 as event, GET_OUT_RRPP } from '../../data/getOut2027'
@@ -17,8 +17,50 @@ const faq = [
   ['¿Ya están los Set Times?', 'Todavía no están publicados en esta página. Los horarios de cada artista se anunciarán más cerca del evento.'],
 ]
 
+/** "¿No sabés a quién comprarle?": baraja los RRPP unos instantes y frena en uno al azar (nunca repite el anterior). */
+function RandomRrpp({ onPick }: { onPick: (i: number | null) => void }) {
+  const [shown, setShown] = useState<number | null>(null)
+  const [rolling, setRolling] = useState(false)
+  const timer = useRef<number>(0)
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+  const roll = () => {
+    if (rolling) return
+    const n = GET_OUT_RRPP.length
+    let final = Math.floor(Math.random() * n)
+    if (final === shown) final = (final + 1 + Math.floor(Math.random() * (n - 1))) % n
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduce) { setShown(final); onPick(final); return }
+    setRolling(true); onPick(null)
+    let step = 0, i = shown ?? 0
+    const steps = 14 + ((final - (i + 14)) % n + n) % n // termina justo en el elegido
+    const tick = () => {
+      i = (i + 1) % n; step++
+      setShown(i); onPick(i)
+      if (step < steps) timer.current = window.setTimeout(tick, 40 + step * step * 0.6)
+      else setRolling(false)
+    }
+    tick()
+  }
+  const r = shown === null ? null : GET_OUT_RRPP[shown]
+  return (
+    <div className={`go-random ${rolling ? 'is-rolling' : ''}`}>
+      <div className="go-random-copy">
+        <strong>¿No sabés a quién comprarle?</strong>
+        <span>Tirate un random y conocé a los mejores.</span>
+      </div>
+      <div className="go-random-result" aria-live="polite">
+        {r
+          ? <><span className="go-random-name">{r.name}</span>{!rolling && <a href={r.wa} target="_blank" rel="noopener noreferrer" className="go-random-wa"><MessageCircle size={15} /> Escribile a {r.name.split(' ')[0]}</a>}</>
+          : <span className="go-random-name is-empty">???</span>}
+      </div>
+      <Btn size="lg" onClick={roll} disabled={rolling} icon={<Shuffle size={16} />}>{r && !rolling ? 'Tirar de nuevo' : 'Random RRPP'}</Btn>
+    </div>
+  )
+}
+
 export default function GetOut2027() {
   const [flyerOpen, setFlyerOpen] = useState(false)
+  const [pick, setPick] = useState<number | null>(null)
   useEffect(() => {
     const previous = document.title
     document.title = 'Get Out of the City 2027 · Blazy · Rave Parties Corp'
@@ -33,7 +75,7 @@ export default function GetOut2027() {
       </nav>
 
       <section id="experiencia" className="go-section go-intro">
-        <div><span className="go-eyebrow">01 / Una nueva salida</span><h2>Fuera de la ciudad.<br /><em>Dentro de la música.</em></h2></div>
+        <div><span className="go-eyebrow">01 / Una nueva salida</span><h2>Fuera de<br /><em>la ciudad.</em></h2></div>
         <div className="go-intro-copy"><p>Nos volvemos a encontrar al aire libre. Psytrance, naturaleza y el atardecer de San Vicente: Get Out of the City abre su temporada 2027 en Estancia Shibumi.</p><p>Una International Edition para vivir el día, atravesar la noche y encontrarnos en la pista.</p><button onClick={() => setFlyerOpen(true)} className="go-text-link">Ver flyer oficial <ArrowUpRight size={16} /></button></div>
         <div className="go-facts">
           <div><CalendarDays /><span>La fecha</span><strong>20 & 21 FEB 2027</strong></div>
@@ -43,7 +85,7 @@ export default function GetOut2027() {
       </section>
 
       <section id="artistas" className="go-section">
-        <div className="go-section-heading"><div><span className="go-eyebrow">02 / La música nos encuentra</span><h2>Primeros <em>nombres.</em></h2></div><span className="go-announcement">Más artistas por anunciar</span></div>
+        <div className="go-section-heading"><div><span className="go-eyebrow">02 / El mejor psytrance del mundo</span><h2>Primeros <em>nombres.</em></h2></div><span className="go-announcement">Más artistas por anunciar</span></div>
         <div className="go-lineup">
           <article className="go-blazy-card">
             <img className="go-artist-bg" src={file('landscape.webp')} alt="" loading="lazy" />
@@ -72,14 +114,15 @@ export default function GetOut2027() {
       <section id="rrpp" className="go-section go-rrpp">
         <div className="go-section-heading"><div><span className="go-eyebrow">05 / Sin service charge</span><h2>RRPP <em>oficiales.</em></h2></div><p className="go-rrpp-lead">Comprá directamente con nuestros RRPP oficiales por WhatsApp y te ahorrás el service charge.</p></div>
         <ul className="go-rrpp-grid">
-          {GET_OUT_RRPP.map((r) => (
-            <li key={r.name}><a href={r.wa} target="_blank" rel="noopener noreferrer" aria-label={`Escribirle a ${r.name} por WhatsApp, ${r.phone}`}>
+          {GET_OUT_RRPP.map((r, i) => (
+            <li key={r.name} className={pick === i ? 'is-picked' : ''}><a href={r.wa} target="_blank" rel="noopener noreferrer" aria-label={`Escribirle a ${r.name} por WhatsApp, ${r.phone}`}>
               <span className="go-rrpp-name">{r.name}</span>
               <span className="go-rrpp-phone"><MessageCircle size={14} />{r.phone}</span>
               <ArrowUpRight className="go-rrpp-go" size={16} />
             </a></li>
           ))}
         </ul>
+        <RandomRrpp onPick={setPick} />
         <p className="go-small">Solo estos son los RRPP oficiales de Rave Parties Corp para Get Out of the City.</p>
       </section>
 
