@@ -5,6 +5,7 @@ import { brandBySlug } from '../../data/brands'
 import type { RpcEvent } from '../../data/events'
 import { BrandScope } from '../../components/brand'
 import GetOutHero from '../../components/GetOutHero'
+import { GET_OUT_2027 } from '../../data/getOut2027'
 import { AppSection } from './LaApp'
 import { asset } from '../../lib/assets'
 import { money } from '../../lib/format'
@@ -15,8 +16,17 @@ const easeOut = [0.16, 1, 0.3, 1] as const
 
 // ---------- 2. cinta con todas las fechas ----------
 
+/** La barra verde de fechas. REGLA: toda fecha nueva se suma acá. Las de la agenda entran solas;
+ * las fechas reales que viven fuera de la agenda demo (como Get Out 2027) se agregan en TICKER_EXTRA. */
+const TICKER_EXTRA = [
+  { date: GET_OUT_2027.startsAt, text: `Get Out of the City · 20 & 21 ${MES[1]} · ${GET_OUT_2027.venue}` },
+]
+
 function Ticker({ events }: { events: RpcEvent[] }) {
-  const items = events.map((e) => { const d = new Date(e.date); return `${e.name} · ${d.getDate()} ${MES[d.getMonth()]} · ${e.venue}` })
+  const items = [
+    ...events.map((e) => { const d = new Date(e.date); return { date: e.date, text: `${e.name} · ${d.getDate()} ${MES[d.getMonth()]} · ${e.venue}` } }),
+    ...TICKER_EXTRA,
+  ].sort((a, b) => +new Date(a.date) - +new Date(b.date)).map((x) => x.text)
   const row = [...items, ...items, ...items]
   return (
     <div className="marquee -rotate-1 border-y border-ink bg-lime py-3 text-ink" aria-label="Próximas fechas">
