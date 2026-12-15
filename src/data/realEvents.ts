@@ -76,7 +76,9 @@ export interface RealEvent {
     navLabel: string
     intro: { eyebrow: string; h: [string, string]; body: string[]; marks?: Img[] }
     facts: { label: string; value: string; icon: 'date' | 'time' | 'place' }[]
-    artists: { eyebrow: string; h: [string, string]; note?: string; cards: ({ kind: 'cutout'; bg: string; photo: Img; logo: Img; eyebrow: string; flag?: [string, string] } | { kind: 'photo'; img: string; alt: string; title: [string, string]; eyebrow: string; logo?: Img; marks?: Img[]; /** video de fondo (ruta desde assets/), muteado y en loop */ video?: string })[]; footnote?: string }
+    artists: { eyebrow: string; h: [string, string]; note?: string; cards: ({ kind: 'cutout'; bg: string; photo: Img; logo: Img; eyebrow: string; flag?: [string, string] } | { kind: 'photo'; img: string; alt: string; title: [string, string]; eyebrow: string; logo?: Img; marks?: Img[]; /** video de fondo (ruta desde assets/), muteado y en loop */ video?: string; /** set del artista en YouTube */ ytSet?: { id: string; label: string } })[]; footnote?: string }
+    /** videos de YouTube (ids de data/youtube.ts): reproductor destacado + miniaturas */
+    yt?: { eyebrow: string; h: [string, string]; text?: string; ids: string[] }
     /** videos (rutas desde assets/) */
     videos?: { eyebrow: string; h: [string, string]; text?: string; items: { src: string; poster: string; kicker: string; title: string; meta: string; portrait?: boolean }[] }
     place: { eyebrow: string; h: [string, string]; logo?: Img; img: string; imgAlt: string; imgPosition?: string; note: [string, string]; credit?: string }
@@ -151,9 +153,14 @@ export const GET_OUT_2027: RealEvent = {
       eyebrow: '02 / El mejor psytrance del mundo', h: ['Primeros', 'nombres.'], note: 'Más artistas por anunciar',
       cards: [
         { kind: 'cutout', bg: 'landscape.webp', photo: { src: 'blazy-cutout.webp', w: 1024, h: 1536, alt: 'Blazy' }, logo: { src: 'blazy-logo.png', w: 975, h: 194, alt: 'Blazy' }, eyebrow: 'Primer artista confirmado · Brasil', flag: ['🇧🇷', 'Brasil'] },
-        { kind: 'photo', img: 'javi.jpg', alt: 'Javier Bússola en cabina', title: ['Javier', 'Bússola'], eyebrow: 'Rave Parties Corp' },
+        { kind: 'photo', img: 'javi.jpg', alt: 'Javier Bússola en cabina', title: ['Javier', 'Bússola'], eyebrow: 'Rave Parties Corp', ytSet: { id: 'CI0ECA4AwHE', label: 'Su set en Get Out 2026' } },
       ],
       footnote: 'El lineup se seguirá ampliando.',
+    },
+    yt: {
+      eyebrow: 'Videos', h: ['Así se vive', 'Get Out.'],
+      text: 'Sets completos de ediciones anteriores, filmados en la pista. Así suena un día entero afuera de la ciudad.',
+      ids: ['zbt0fSQocDk', 'Osx8fxTIzu4', '6VXS8EYF8kQ', 'CI0ECA4AwHE'],
     },
     place: { eyebrow: '03 / El punto de encuentro', h: ['Estancia', 'Shibumi.'], img: 'landscape.webp', imgAlt: 'Paisaje de la gráfica de Get Out of the City: campo y cielo al atardecer', imgPosition: '50% 74%', note: ['La ciudad queda atrás.', 'Nos vemos al aire libre.'], credit: 'Gráfica oficial del evento' },
     tickets: { eyebrow: '04 / Tu próxima salida', h: ['Vení a vivir', 'Get Out of the City.'], sub: '20 & 21 de febrero · Estancia Shibumi' },

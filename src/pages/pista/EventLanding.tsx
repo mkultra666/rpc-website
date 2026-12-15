@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { ArrowDown, ArrowUpRight, CalendarDays, Clock, MapPin, MessageCircle, Shuffle, Ticket, Volume2, VolumeX } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, CalendarDays, Clock, MapPin, MessageCircle, Play, Shuffle, Ticket, Volume2, VolumeX } from 'lucide-react'
 import { EventHero, eventTheme } from '../../components/EventHero'
 import { Btn, Modal } from '../../components/ui'
 import { RRPP, eventFile, rrppWhatsApp, type RealEvent } from '../../data/realEvents'
 import { money } from '../../lib/format'
 import { Video } from './Media'
+import { YouTubeEmbed, YouTubeSet } from '../../components/YouTubeGallery'
 import { asset } from '../../lib/assets'
 import './event-landing.css'
 import { IG_HANDLE, IG_URL, IgBanner } from '../../components/Instagram'
@@ -89,6 +90,7 @@ function BgVideo({ src, poster }: { src: string; poster: string }) {
 export default function EventLanding({ event: e }: { event: RealEvent }) {
   const [flyerOpen, setFlyerOpen] = useState(false)
   const [pick, setPick] = useState<number | null>(null)
+  const [ytOpen, setYtOpen] = useState<{ id: string; label: string } | null>(null)
   const L = e.landing
   const f = (n: string) => asset(n.includes('/') ? n : eventFile(e, n))
   useEffect(() => {
@@ -101,7 +103,7 @@ export default function EventLanding({ event: e }: { event: RealEvent }) {
       <EventHero event={e} landing />
       <nav className="evl-section-nav" aria-label="Secciones del evento">
         <span>{L.navLabel}</span>
-        <div>{sections.filter((x) => x.id !== 'videos' || L.videos).map(({ id, label }) => <button key={id} onClick={() => scrollTo(id)}>{label}<ArrowDown size={12} /></button>)}</div>
+        <div>{sections.filter((x) => x.id !== 'videos' || L.videos || L.yt).map(({ id, label }) => <button key={id} onClick={() => scrollTo(id)}>{label}<ArrowDown size={12} /></button>)}</div>
       </nav>
 
       <section id="experiencia" className="evl-section evl-intro">
@@ -125,12 +127,19 @@ export default function EventLanding({ event: e }: { event: RealEvent }) {
             ) : (
               <article key={c.alt} className="evl-javi-card">
                 {c.video ? <BgVideo src={c.video} poster={c.img} /> : <img className="evl-javi-photo" src={asset(c.img)} alt={c.alt} loading="lazy" />}
-                <div className="evl-artist-caption"><span className="evl-eyebrow">{c.eyebrow}</span>{c.logo ? <h3 className="evl-artist-logo"><img src={f(c.logo.src)} alt={c.logo.alt} width={c.logo.w} height={c.logo.h} loading="lazy" /></h3> : <h3>{c.title[0]}<br />{c.title[1]}</h3>}{c.marks && <div className="evl-card-marks">{c.marks.map((m) => <img key={m.src} src={f(m.src)} alt={m.alt} width={m.w} height={m.h} loading="lazy" />)}</div>}</div>
+                <div className="evl-artist-caption"><span className="evl-eyebrow">{c.eyebrow}</span>{c.logo ? <h3 className="evl-artist-logo"><img src={f(c.logo.src)} alt={c.logo.alt} width={c.logo.w} height={c.logo.h} loading="lazy" /></h3> : <h3>{c.title[0]}<br />{c.title[1]}</h3>}{c.ytSet && <button onClick={() => setYtOpen(c.ytSet!)} className="evl-ytset"><Play size={14} fill="currentColor" /> {c.ytSet.label}</button>}{c.marks && <div className="evl-card-marks">{c.marks.map((m) => <img key={m.src} src={f(m.src)} alt={m.alt} width={m.w} height={m.h} loading="lazy" />)}</div>}</div>
               </article>
             ))}
         </div>
         <p className="evl-small">Artistas anunciados en <a href={e.ticketsUrl} target="_blank" rel="noopener noreferrer">{e.ticketsVendor} ↗</a>.{L.artists.footnote ? ` ${L.artists.footnote}` : ''}</p>
       </section>
+
+      {L.yt && (
+        <section id="videos" className="evl-section evl-videos">
+          <div className="evl-section-heading"><div><span className="evl-eyebrow">{L.yt.eyebrow}</span><h2>{L.yt.h[0]} <em>{L.yt.h[1]}</em></h2></div>{L.yt.text && <p className="evl-rrpp-lead">{L.yt.text}</p>}</div>
+          <YouTubeSet ids={L.yt.ids} />
+        </section>
+      )}
 
       {L.videos && (
         <section id="videos" className="evl-section evl-videos">
@@ -185,6 +194,7 @@ export default function EventLanding({ event: e }: { event: RealEvent }) {
         <div>{L.faq.map(([q, a]) => <details key={q}><summary>{q}<span aria-hidden>+</span></summary><p>{a}</p></details>)}<p className="evl-small">Horarios e información de venta: <a href={e.ticketsUrl} target="_blank" rel="noopener noreferrer">publicación oficial en {e.ticketsVendor} ↗</a>.</p></div>
       </section>
       <div className="evl-back"><Link to="/agenda">← Todas las fechas</Link><Btn href={e.ticketsUrl} icon={<Ticket size={15} />}>Comprar entradas</Btn></div>
+      <Modal open={!!ytOpen} onClose={() => setYtOpen(null)} title={ytOpen?.label ?? ''}>{ytOpen && <YouTubeEmbed id={ytOpen.id} title={ytOpen.label} />}</Modal>
       <Modal open={flyerOpen} onClose={() => setFlyerOpen(false)} title={`${e.name} · Flyer oficial`}><img src={f(e.flyer ?? 'flyer.webp')} alt={`Flyer oficial de ${e.name}`} width={1080} height={1350} className="mx-auto max-h-[72svh] w-auto object-contain" /></Modal>
     </div>
   )

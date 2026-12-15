@@ -93,3 +93,7 @@
 .evl-sound { position:absolute; z-index:4; top:18px; right:18px; display:flex; align-items:center; gap:8px; padding:9px 13px; font:10px var(--font-mono); letter-spacing:.1em; text-transform:uppercase; color:#fff; background:rgb(0 0 0 / .55); border:1px solid #ffffff40; backdrop-filter:blur(8px); transition:border-color .2s, color .2s; }
 .evl-sound:hover, .evl-sound[aria-pressed="true"] { border-color:var(--ev); color:var(--ev-soft); }
 @media(max-width:600px) { .evl-sound { top:12px; right:12px; padding:8px 10px; } .evl-sound span { display:none; } }
+
+.evl-ytset { display:inline-flex; align-items:center; gap:8px; margin-top:16px; padding:10px 14px; font:10.5px var(--font-mono); letter-spacing:.08em; text-transform:uppercase; color:#111; background:var(--ev); clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px)); }
+.evl-ytset:hover { filter:brightness(1.1); }
+.evl-videos .bg-acc { background:var(--ev); } .evl-videos .text-acc, .evl-videos .group-hover\:text-acc:hover { color:var(--ev-soft); } .evl-videos .border-acc { border-color:var(--ev); }

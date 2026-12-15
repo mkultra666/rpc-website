@@ -27,10 +27,10 @@ function Player({ v, playing, onPlay }: { v: YtVideo; playing: boolean; onPlay: 
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} />
           </AnimatePresence>
           <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
-          <span className="absolute top-1/2 left-1/2 grid size-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-acc text-ink shadow-[0_0_40px_rgba(var(--acc-rgb),.5)] transition group-hover:scale-110"><Play size={30} fill="currentColor" className="translate-x-0.5" /></span>
+          <span className="absolute top-1/2 left-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-acc sm:size-20 text-ink shadow-[0_0_40px_rgba(var(--acc-rgb),.5)] transition group-hover:scale-110"><Play size={30} fill="currentColor" className="translate-x-0.5" /></span>
           <span className="absolute inset-x-0 bottom-0 p-5 md:p-8">
             <span className="mono block text-[10.5px] text-acc">{KIND_LABEL[v.kind]}{v.channel ? ` · canal de ${v.channel}` : ''}</span>
-            <span className="display mt-1 block max-w-[24ch] text-[clamp(24px,3.4vw,48px)]">{v.title}</span>
+            <span className="display mt-1 hidden max-w-[24ch] text-[clamp(24px,3.4vw,48px)] sm:block">{v.title}</span>
           </span>
         </button>
       )}
@@ -90,6 +90,42 @@ export function YouTubeGallery() {
         </span>
         <span className="label clip-cut bg-paper px-4 py-2.5 text-[10.5px]! font-bold text-ink transition group-hover:bg-[#ff3355] group-hover:text-white">Ir al canal ↗</span>
       </a>
+    </div>
+  )
+}
+
+/** Un grupo de videos elegidos (p. ej. los de una fiesta): el primero destacado y el resto en miniatura. */
+export function YouTubeSet({ ids }: { ids: string[] }) {
+  const vids = ids.map((id) => YT_VIDEOS.find((v) => v.id === id)).filter(Boolean) as YtVideo[]
+  const [cur, setCur] = useState(vids[0])
+  const [playing, setPlaying] = useState(false)
+  if (!cur) return null
+  return (
+    <div>
+      <Player v={cur} playing={playing} onPlay={() => setPlaying(true)} />
+      <ul className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+        {vids.map((v) => (
+          <li key={v.id}>
+            <button onClick={() => { setCur(v); setPlaying(true) }} className="group block w-full text-left" aria-label={`Ver ${v.title}`}>
+              <span className={`relative block aspect-video overflow-hidden border ${cur.id === v.id ? 'border-acc' : 'border-line'}`}>
+                <img src={ytThumb(v.id)} alt="" loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
+                <span className="absolute right-2 bottom-2 grid size-8 place-items-center rounded-full bg-ink/75 text-paper backdrop-blur group-hover:bg-acc group-hover:text-ink"><Play size={13} fill="currentColor" className="translate-x-px" /></span>
+              </span>
+              <span className="mt-2 block text-[13px] leading-snug font-bold group-hover:text-acc">{v.title}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <a href={YT_CHANNEL.url} target="_blank" rel="noopener noreferrer" className="mono mt-4 inline-flex items-center gap-2 text-[10.5px] text-muted hover:text-paper"><YtIcon size={16} /> Más en el canal de YouTube de RPC ↗</a>
+    </div>
+  )
+}
+
+/** Un video de YouTube en una ventana (botón "ver su set"). */
+export function YouTubeEmbed({ id, title }: { id: string; title: string }) {
+  return (
+    <div className="relative aspect-video w-full bg-black">
+      <iframe src={ytEmbed(id)} title={title} className="absolute inset-0 h-full w-full" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
     </div>
   )
 }
