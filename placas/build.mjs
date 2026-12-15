@@ -3,6 +3,7 @@
  *   node build.mjs            → todas
  *   node build.mjs instagram  → solo el carrusel de Instagram
  *   node build.mjs jefe       → solo las 5 para presentar
+ *   node build.mjs web        → las 10 del lanzamiento de la web (placas/web/)
  * Salida: placas/instagram/*.png y placas/jefe/*.png (1080×1350).
  * Todo es referencial: la app de RPC todavía no está en las tiendas.
  */
@@ -47,7 +48,7 @@ const tag = (t, color = C.lime, filled = false) => box({ alignSelf: 'flex-start'
 
 const LOGO = img('RPC LOGO BLANCO.png')
 const RPCPNG = img('RPC.png')
-function appIcon() { return `data:image/png;base64,${fs.readFileSync(path.resolve(ROOT, '../v6-src/public/icons/icon-192.png')).toString('base64')}` }
+function appIcon() { return `data:image/png;base64,${fs.readFileSync(path.resolve(ROOT, '../public/icons/icon-192.png')).toString('base64')}` }
 const APPICON = appIcon()
 
 /** Cabeza del alien cromado (RPC.png 1000×800, cabeza en x 165–456 · y 188–587) */
@@ -238,6 +239,119 @@ const BOSS = [
   ],
 ]
 
+// ---------- LANZAMIENTO DE LA WEB (10) ----------
+// Dominio tentativo: cambiarlo acá si queda otro.
+const DOMAIN = 'ravepartiescorp.com.ar'
+const ORANGE = '#FF6A1A'
+const cap = (f) => `data:image/jpeg;base64,${fs.readFileSync(path.join(ROOT, 'capturas', f)).toString('base64')}`
+/** Celular con una captura real del sitio adentro (390×844). */
+const phone = (file, w = 380, style = {}) => {
+  const ih = Math.round(w * 844 / 390)
+  return box({ padding: 14, background: '#000', borderRadius: w * 0.16, border: '2px solid rgba(255,255,255,.22)', ...style },
+    box({ width: w, height: ih, borderRadius: w * 0.12, overflow: 'hidden' }, h('img', { src: cap(file), style: { width: w, height: ih } })))
+}
+const two = (left, right, glow = 'rgba(22,139,255,.30)') => box({ alignItems: 'center', justifyContent: 'space-between', gap: 40 }, box({ flexDirection: 'column', width: 520, gap: 30 }, ...left),
+  box({ position: 'relative', alignItems: 'center', justifyContent: 'center' }, box({ position: 'absolute', top: -80, left: -120, right: -120, bottom: -80, backgroundImage: `radial-gradient(circle at 50% 50%, ${glow} 0%, transparent 62%)` }), right))
+const domainPill = (size = 40) => box({ alignSelf: 'flex-start', alignItems: 'center', gap: 16, background: C.paper, padding: '18px 28px' },
+  text({ fontFamily: 'Display', fontWeight: 900, fontSize: size, letterSpacing: -1, color: C.ink }, DOMAIN))
+const check = (t, color = C.lime) => box({ alignItems: 'center', gap: 16 }, box({ width: 14, height: 14, background: color }), text({ fontFamily: 'Display', fontWeight: 700, fontSize: 30, color: C.paper }, t))
+const blurPhone = (w = 400) => box({ width: w, height: w * 2.05, borderRadius: w * 0.16, border: '2px solid rgba(255,255,255,.22)', background: 'linear-gradient(160deg,#0f4585 0%,#061426 45%,#02040A 85%)', flexDirection: 'column', alignItems: 'center', paddingTop: 120 },
+  text({ fontFamily: 'Display', fontWeight: 500, fontSize: 92, color: 'rgba(255,255,255,.9)', letterSpacing: -3 }, '04:41'),
+  box({ marginTop: 50, flexDirection: 'column', gap: 18, width: w - 60 },
+    ...[0, 1].map((k) => box({ background: 'rgba(255,255,255,.12)', borderRadius: 26, padding: 22, gap: 18, alignItems: 'center' },
+      h('img', { src: APPICON, style: { width: 58, height: 58, borderRadius: 14 } }),
+      box({ flexDirection: 'column', gap: 10, flexGrow: 1 },
+        box({ justifyContent: 'space-between' }, mono('RPC', { fontSize: 18, color: '#fff', letterSpacing: 2 }), mono(k ? 'hace 6 min' : 'ahora', { fontSize: 16, letterSpacing: 1 })),
+        box({ height: 16, width: '85%', background: 'rgba(255,255,255,.55)', borderRadius: 8 }),
+        box({ height: 12, width: '95%', background: 'rgba(255,255,255,.28)', borderRadius: 6 }),
+        box({ height: 12, width: '60%', background: 'rgba(255,255,255,.28)', borderRadius: 6 }))))),
+  box({ marginTop: 'auto', marginBottom: 60, border: `2px solid ${C.lime}`, padding: '12px 22px', background: 'rgba(2,4,10,.7)' }, mono('Muy pronto', { color: C.lime, fontSize: 20 })))
+const soonBadge = (icon, store) => box({ alignItems: 'center', gap: 16, background: '#000', border: '2px solid rgba(255,255,255,.45)', borderRadius: 18, padding: '16px 26px' },
+  h('img', { src: icon, style: { width: 40, height: 40 } }),
+  box({ flexDirection: 'column' }, text({ fontFamily: 'Display', fontWeight: 500, fontSize: 18, color: '#fff' }, 'Próximamente en'), text({ fontFamily: 'Display', fontWeight: 700, fontSize: 32, color: '#fff', letterSpacing: -1 }, store)))
+
+const WEB = [
+  // 1 · portada
+  () => [two([
+    tag('Nueva web', C.lime, true),
+    title('RPC tiene', 'casa nueva.', 104, C.blue),
+    body('Fechas, entradas, RRPP, videos y la Radio RPC. Todo en un solo lugar.'),
+    domainPill(38),
+  ], phone('home-getout.jpg', 360))],
+  // 2 · tickets
+  () => [two([
+    tag('Comprá tus tickets', C.blue),
+    title('Todas las', 'fechas.', 110, C.blue),
+    body('Tocás una fecha y ves todas las entradas con su precio. Sin vueltas.'),
+    box({ flexDirection: 'column', gap: 16 }, check('Passline o CentralTicket'), check('O con un RRPP oficial')),
+  ], phone('tickets-precios.jpg', 360))],
+  // 3 · RRPP
+  () => [two([
+    tag('RRPP oficiales', ORANGE),
+    title('Sin service', 'charge.', 104, ORANGE),
+    body('Escribile por WhatsApp a un RRPP oficial y te ahorrás el cargo.'),
+    body('¿No sabés a quién? Tirate un Random RRPP.', { color: C.paper, fontWeight: 700 }),
+  ], phone('rrpp-random.jpg', 360))],
+  // 4 · landing Año Nuevo
+  () => [two([
+    tag('Cada fecha, su landing', ORANGE),
+    title('Año nuevo', 'en Groove.', 100, ORANGE),
+    body('Javier Bússola open to close. Lineup, cómo llegar, entradas y RRPP en su página.'),
+    mono('31 DIC · Después del brindis', { color: ORANGE, fontSize: 22 }),
+  ], phone('landing-ny-artista.jpg', 360))],
+  // 5 · landing Get Out
+  () => [two([
+    tag('Get Out of the City', C.warn),
+    title('Mirala antes', 'de ir.', 100, C.warn),
+    body('Sets completos de ediciones anteriores, en video, dentro de la landing de Get Out.'),
+    mono('20 & 21 FEB · Estancia Shibumi', { color: C.warn, fontSize: 22 }),
+  ], phone('landing-go-videos.jpg', 360))],
+  // 6 · Radio RPC
+  () => [two([
+    tag('Radio RPC', C.blue, true),
+    title('Javi en', 'modo random.', 96, C.blue),
+    body('Todos los sets de Javier Bússola, al azar, desde SoundCloud. Sigue sonando mientras navegás.'),
+    check('Un toque y suena', C.blue),
+  ], phone('radio.jpg', 360))],
+  // 7 · RPC HQ
+  () => [two([
+    tag('RPC HQ', C.lime),
+    title('RPC', 'HQ.', 150, C.lime),
+    body('Sets en video, docus y series del canal de YouTube de RPC. Sets y fotos: muy pronto.'),
+  ], phone('hq-videos.jpg', 360))],
+  // 8 · la app (sin mostrar lo que hace)
+  () => [two([
+    tag('La app de RPC', C.lime, true),
+    title('Se viene', 'la app.', 112, C.lime),
+    body('Va a ser real. Lo que hace, todavía no lo contamos.'),
+    body('Muy pronto vas a descubrirla.', { color: C.paper, fontWeight: 700 }),
+  ], blurPhone(380))],
+  // 9 · la app: el lema
+  () => [
+    box({ flexDirection: 'column', alignItems: 'center', gap: 40 },
+      mono('Estás bailando y te llega…', { color: C.lime, fontSize: 24 }),
+      title('Esa noti que', 'te la sube.', 118, C.lime),
+      box({ width: 820, background: 'rgba(255,255,255,.10)', border: '1px solid rgba(255,255,255,.16)', borderRadius: 34, padding: 30, gap: 24, alignItems: 'center' },
+        h('img', { src: APPICON, style: { width: 76, height: 76, borderRadius: 18 } }),
+        box({ flexDirection: 'column', gap: 14, flexGrow: 1 },
+          box({ justifyContent: 'space-between' }, mono('RPC', { fontSize: 22, color: '#fff', letterSpacing: 2 }), mono('ahora', { fontSize: 20, letterSpacing: 1 })),
+          box({ height: 22, width: '70%', background: 'rgba(255,255,255,.6)', borderRadius: 10 }),
+          box({ height: 16, width: '92%', background: 'rgba(255,255,255,.28)', borderRadius: 8 }))),
+      box({ gap: 22 }, soonBadge(APPLE, 'App Store'), soonBadge(PLAY, 'Google Play')),
+      mono('Cuándo sale: lo anunciamos acá', { fontSize: 22 })),
+  ],
+  // 10 · cierre
+  () => [
+    box({ flexDirection: 'column', alignItems: 'center', gap: 34 },
+      alien(220),
+      title('Guardala en', 'favoritos.', 100, C.blue),
+      domainPill(52),
+      box({ gap: 14, flexWrap: 'wrap', justifyContent: 'center', width: 900 }, ...['Tickets', 'RRPP', 'Radio RPC', 'RPC HQ'].map((t) => box({ border: `2px solid ${C.line}`, padding: '10px 18px' }, mono(t, { color: C.paper, fontSize: 20 })))),
+      text({ fontFamily: 'Display', fontWeight: 700, fontSize: 34, color: C.paper, textAlign: 'center' }, 'No venimos del pasado, nos adelantamos al futuro.'),
+      mono('+30 años en la escena · Since 1996', { color: C.lime, fontSize: 20 })),
+  ],
+]
+
 async function render(content, meta, out) {
   const tree = frame(meta, ...content())
   const svgStr = await satori(tree, { width: W, height: H, fonts: FONTS })
@@ -250,3 +364,5 @@ async function render(content, meta, out) {
 const only = process.argv[2]
 if (!only || only === 'instagram') for (let i = 0; i < IG.length; i++) await render(IG[i], { n: i + 1, total: IG.length, kind: 'ig' }, path.join(ROOT, 'instagram', `rpc-app-${String(i + 1).padStart(2, '0')}.png`))
 if (!only || only === 'jefe') for (let i = 0; i < BOSS.length; i++) await render(BOSS[i], { n: i + 1, total: BOSS.length, kind: 'jefe' }, path.join(ROOT, 'jefe', `rpc-app-ventas-${i + 1}.png`))
+if (!only || only === 'web') for (let i = 0; i < WEB.length; i++) await render(WEB[i], { n: i + 1, total: WEB.length, kind: 'ig' }, path.join(ROOT, 'web', `rpc-web-${String(i + 1).padStart(2, '0')}.png`))
+if (only && only.startsWith('web:')) { const i = +only.split(':')[1] - 1; await render(WEB[i], { n: i + 1, total: WEB.length, kind: 'ig' }, path.join(ROOT, 'web', `rpc-web-${String(i + 1).padStart(2, '0')}.png`)) }

@@ -19,3 +19,11 @@ node build.mjs jefe       # solo las 5 para presentar
 Textos, colores y orden están en `build.mjs` (arrays `IG` y `BOSS`).
 Tipografía: Montserrat (reemplazo de Gotham) e IBM Plex Mono, en `fonts/`.
 Imágenes: se toman de `/assets` (logo, alien, flyers) y del ícono de la app de la V6.
+
+## Lanzamiento de la web (10 placas)
+
+`node build.mjs web` → `web/rpc-web-01.png` … `rpc-web-10.png` (1080×1350).
+
+- Usan capturas reales del sitio en celular (`capturas/*.jpg`, 390 px de ancho ×3). Si el sitio cambia, hay que volver a sacarlas.
+- El dominio está en la constante `DOMAIN` de `build.mjs` (por ahora `ravepartiescorp.com.ar`, tentativo).
+- La app se muestra sin contar qué hace (pedido de RPC: no avisarle a la competencia).
