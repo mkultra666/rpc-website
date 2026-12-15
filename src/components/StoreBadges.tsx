@@ -1,7 +1,8 @@
 import { toast } from '../store/toast'
 
 /**
- * BOTONES DE LAS TIENDAS — REFERENCIALES.
+ * BOTONES DE LAS TIENDAS — PRÓXIMAMENTE.
+ * La web sale primero; la app de RPC se lanza después. Las insignias dicen "Próximamente en".
  * Son insignias dibujadas a mano para la muestra del proyecto, no las
  * oficiales. La app de RPC todavía no está publicada.
  * TODO PRODUCCIÓN: reemplazar por las insignias oficiales de Apple y Google
@@ -27,20 +28,23 @@ function PlayMark() {
   )
 }
 
-const soon = (store: string) => toast(`Demo: la app de RPC todavía no está en ${store}`, 'info')
+const soon = (store: string) => {
+  toast(`La app de RPC llega pronto a ${store}. Dejanos tu contacto y te avisamos cuando salga.`, 'info')
+  document.getElementById('avisame')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+}
 
 export function StoreBadges({ className = '', size = 'md' }: { className?: string; size?: 'sm' | 'md' }) {
   const pad = size === 'sm' ? 'h-11 px-3 gap-2' : 'h-14 px-4 gap-3'
   const big = size === 'sm' ? 'text-[15px]' : 'text-[19px]'
   return (
     <div className={`flex flex-wrap items-center gap-3 ${className}`}>
-      <button onClick={() => soon('la App Store')} className={`flex items-center rounded-[10px] border border-white/35 bg-black text-white transition hover:border-white ${pad}`} aria-label="Descargá la app de RPC en la App Store (referencial)">
+      <button onClick={() => soon('la App Store')} className={`flex items-center rounded-[10px] border border-white/35 bg-black text-white transition hover:border-white ${pad}`} aria-label="La app de RPC, próximamente en la App Store">
         <AppleMark />
-        <span className="text-left leading-none"><span className="block text-[10px]">Descargalo en el</span><span className={`block font-semibold tracking-tight ${big}`}>App Store</span></span>
+        <span className="text-left leading-none"><span className="block text-[10px]">Próximamente en</span><span className={`block font-semibold tracking-tight ${big}`}>App Store</span></span>
       </button>
-      <button onClick={() => soon('Google Play')} className={`flex items-center rounded-[10px] border border-white/35 bg-black text-white transition hover:border-white ${pad}`} aria-label="Descargá la app de RPC en Google Play (referencial)">
+      <button onClick={() => soon('Google Play')} className={`flex items-center rounded-[10px] border border-white/35 bg-black text-white transition hover:border-white ${pad}`} aria-label="La app de RPC, próximamente en Google Play">
         <PlayMark />
-        <span className="text-left leading-none"><span className="block text-[10px] uppercase">Disponible en</span><span className={`block font-semibold tracking-tight ${big}`}>Google Play</span></span>
+        <span className="text-left leading-none"><span className="block text-[10px]">Próximamente en</span><span className={`block font-semibold tracking-tight ${big}`}>Google Play</span></span>
       </button>
     </div>
   )

@@ -47,6 +47,7 @@ export default function App() {
           <Route element={<PublicLayout />}>
             <Route index element={<Home />} />
             <Route path="agenda" element={<Agenda />} />
+            <Route path="tickets" element={<Agenda />} />
             <Route path="fiestas" element={<FiestasIndex />} />
             <Route path="fiesta/:slug" element={<Fiesta />} />
             <Route path="evento/:id" element={<EventoPage />} />

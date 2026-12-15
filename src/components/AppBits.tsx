@@ -108,8 +108,8 @@ export function InstallCard() {
       <button onClick={() => { localStorage.setItem('rpc-v6-install-card', '0'); setHidden(true) }} className="absolute top-2.5 right-2.5 text-muted hover:text-paper" aria-label="Ocultar"><X size={15} /></button>
       <img src={rootFile('icons/icon-192.png')} alt="" className="size-14 rounded-[14px]" />
       <div>
-        <b className="block text-lg leading-tight font-black uppercase">{installed ? 'Activá los avisos de la noche' : 'Bajate la app de RPC'}</b>
-        <p className="text-sm text-muted">{installed ? 'Premios, sorteos y set times te llegan al celu durante la fiesta.' : 'Preventas exclusivas, sin service charge y sorteos en plena fiesta, solo con la app.'}</p>
+        <b className="block text-lg leading-tight font-black uppercase">{installed ? 'Activá los avisos de la noche' : 'Se viene la app de RPC'}</b>
+        <p className="text-sm text-muted">{installed ? 'Premios, sorteos y set times te llegan al celu durante la fiesta.' : 'Preventas exclusivas, sin service charge y sorteos en plena fiesta. Llega pronto: te avisamos.'}</p>
       </div>
       <div className="flex flex-wrap gap-2">
         {!installed && <StoreBadges size="sm" />}
