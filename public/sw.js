@@ -5,10 +5,13 @@
  * TODO PRODUCCIÓN: escuchar el evento `push` que manda el servidor (Web Push
  * con claves VAPID) en vez de que la página dispare la notificación.
  */
-const CACHE = 'rpc-v6'
+// cambiar el nombre cuando haya que forzar que todos reciban archivos nuevos (p. ej. el favicon)
+const CACHE = 'rpc-v7'
 
 self.addEventListener('install', () => self.skipWaiting())
-self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()))
+self.addEventListener('activate', (e) => e.waitUntil(
+  caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
+))
 
 self.addEventListener('fetch', (e) => {
   const req = e.request
