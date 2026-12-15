@@ -25,7 +25,6 @@ export default function GetOutHero({ landing = false }: { landing?: boolean }) {
                 <img src={file('blazy-logo.png')} alt="Blazy" width={975} height={194} />
                 <span className="getout-artist-flag" role="img" aria-label="Brasil">🇧🇷</span>
               </div>
-              <p>El primer nombre de un fin de semana afuera de todo.</p>
             </div>
           </motion.div>
           <motion.img className="getout-portrait" src={file('blazy-cutout.webp')} alt="Blazy, primer artista confirmado de Get Out of the City 2027" width={1024} height={1536} fetchPriority="high" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .9 }} />
