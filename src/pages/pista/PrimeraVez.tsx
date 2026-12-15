@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Check, ChevronDown, Droplets, Heart, Moon, Music, Play, Pause, RotateCcw, Shirt, Sparkles, Sun, Users, IdCard, Smartphone, Ear } from 'lucide-react'
-import { PARTY_BRANDS, brandBySlug, brandFullName, type BrandSlug } from '../../data/brands'
+import { brandBySlug, type BrandSlug } from '../../data/brands'
 import { EVENTS } from '../../data/events'
 import { BrandMark, BrandScope, BrandTexture } from '../../components/brand'
 import { EventArt } from '../../components/Flyer'
@@ -125,7 +124,6 @@ function Quiz() {
                 <p className="mt-4 max-w-[52ch] text-[#C2D2E2]">{b.manifesto}</p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   {next && <Btn to={`/evento/${next.id}`}>Ver la próxima · {shortDate(new Date(next.date))}</Btn>}
-                  <Btn to={`/fiesta/${b.slug}`} variant="ghost">Conocer la fiesta</Btn>
                   <button onClick={reset} className="mono flex items-center gap-1.5 text-[10.5px] text-muted hover:text-paper"><RotateCcw size={13} /> Hacerlo de nuevo</button>
                 </div>
               </div>
@@ -270,11 +268,8 @@ export default function PrimeraVez() {
           <div className="display text-[clamp(40px,7vw,96px)]">Te esperamos<br /><span className="text-acc">en la pista.</span></div>
           <p className="mx-auto mt-4 max-w-[46ch] text-[#C2D2E2]">Tu primera entrada te suma el primer sello del pasaporte. Desde ahí, cada noche cuenta.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Btn to="/agenda" size="lg">Ver la agenda</Btn>
-            <Btn to="/sets" variant="ghost" size="lg">Escuchar sets primero</Btn>
-          </div>
-          <div className="mt-12 flex flex-wrap justify-center gap-2">
-            {PARTY_BRANDS.map((b) => <BrandScope key={b.slug} brand={b.slug}><Link to={`/fiesta/${b.slug}`} className="mono block border border-line px-3 py-2 text-[10.5px] text-acc hover:border-acc">{brandFullName(b)}</Link></BrandScope>)}
+            <Btn to="/tickets" size="lg">Comprá tus tickets</Btn>
+            <Btn to="/hq" variant="ghost" size="lg">Ver los videos primero</Btn>
           </div>
         </section>
       </div>

@@ -40,7 +40,7 @@ function BlurredFeatures({ count = HIDDEN_FEATURES, cols = 'sm:grid-cols-2 xl:gr
         ))}
       </div>
       <div className="absolute inset-0 grid place-items-center">
-        <span className="label flex items-center gap-2 border border-line-2 bg-ink/85 px-4 py-2.5 text-[10.5px]! text-paper backdrop-blur"><Lock size={13} className="text-acc" /> Muy pronto · lo vas a descubrir cuando salga</span>
+        <span className="label flex items-center gap-2 border border-line-2 bg-ink/85 px-4 py-2.5 text-[10.5px]! text-paper backdrop-blur"><Lock size={13} className="text-acc" /> Muy pronto vas a descubrirla</span>
       </div>
     </div>
   )

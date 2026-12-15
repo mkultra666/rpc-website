@@ -1,9 +1,8 @@
 import { Link, useParams, Navigate } from 'react-router'
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Bell, BellRing, Check, Play } from 'lucide-react'
+import { ArrowUpRight, Bell, BellRing, Play } from 'lucide-react'
 import { PARTY_BRANDS, brandBySlug, brandFullName } from '../../data/brands'
 import { EVENTS } from '../../data/events'
-import { PAST_EVENTS } from '../../data/pastEvents'
 import { SETS } from '../../data/sets'
 import { GALLERY } from '../../data/gallery'
 import { BrandMark, BrandScope, BrandTexture, useBrandTheme } from '../../components/brand'
@@ -11,7 +10,6 @@ import { EventPanel } from '../../components/EventPanel'
 import { Btn, Reveal, SectionHead } from '../../components/ui'
 import { Lightbox, useLightbox } from '../../components/Lightbox'
 import { asset, bg } from '../../lib/assets'
-import { num } from '../../lib/format'
 import { useDemo } from '../../store/demo'
 import { toast } from '../../store/toast'
 
@@ -51,7 +49,6 @@ export default function Fiesta() {
   const { follows, toggleFollow } = useDemo()
   const following = follows.includes(b.slug)
   const next = EVENTS.filter((e) => e.brand === b.slug)
-  const past = PAST_EVENTS.filter((p) => p.brand === b.slug)
   const sets = SETS.filter((s) => s.brand === b.slug && !s.exclusiveFor)
   const photos = [...new Set([...b.photos, ...GALLERY.filter((g) => g.brand === b.slug).map((g) => g.src)])]
   const lb = useLightbox(photos.map((p) => ({ src: p, cap: GALLERY.find((g) => g.src === p)?.cap ?? brandFullName(b) })))
@@ -91,8 +88,6 @@ export default function Fiesta() {
         </Reveal>
         <Reveal delay={0.1} className="grid grid-cols-2 gap-px self-start bg-line">
           {b.facts.map(([k, v]) => <div key={k} className="bg-ink p-5"><div className="eyebrow mb-2">{k}</div><div className="text-lg font-semibold">{v}</div></div>)}
-          <div className="bg-ink p-5"><div className="eyebrow mb-2">En la pista (últimas)</div><div className="text-lg font-semibold">{num(past.reduce((a, p) => a + p.attendance, 0))}</div></div>
-          <div className="bg-ink p-5"><div className="eyebrow mb-2">Seguidores en RPC OS</div><div className="text-lg font-semibold">{num(2140 + b.slug.length * 311 + (following ? 1 : 0))}</div></div>
         </Reveal>
       </section>
 
@@ -131,17 +126,6 @@ export default function Fiesta() {
         </section>
       )}
 
-      <section className="mx-auto max-w-[1400px] px-[clamp(14px,4vw,56px)] py-10">
-        <SectionHead n="04" title="Historia" eyebrow="Ediciones recientes" />
-        <div className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-3">
-          {past.map((p) => (
-            <div key={p.id} className="flex gap-4 bg-ink p-5">
-              <Check className="mt-1 shrink-0 text-acc" size={16} />
-              <div><div className="mono text-[10.5px] text-acc">{new Date(p.date).getFullYear()} · {p.venue}</div><div className="font-semibold">{p.name} · {p.sub}</div><div className="mt-1 text-sm text-muted">{p.highlight}</div></div>
-            </div>
-          ))}
-        </div>
-      </section>
     </div>
   )
 }

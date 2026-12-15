@@ -3,7 +3,6 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, Smartphone, Ticket, X } from 'lucide-react'
 import { RpcLogo, Btn } from '../ui'
-import { useDemo } from '../../store/demo'
 import { StoreBadges } from '../StoreBadges'
 import { ChromeGrid, Cursor } from '../ChromeGrid'
 import { realEventById } from '../../data/realEvents'
@@ -11,13 +10,11 @@ import { IG_HANDLE, IG_URL, IgBanner, IgHandle, IgNavButton } from '../Instagram
 
 const LINKS = [
   { to: '/agenda', label: 'Agenda' },
-  { to: '/fiestas', label: 'Propuestas' },
   { to: '/hq', label: 'RPC HQ' },
 ]
 
 function Nav() {
   const [open, setOpen] = useState(false)
-  const raverIn = useDemo((s) => s.raverIn)
   const loc = useLocation()
   useEffect(() => setOpen(false), [loc.pathname])
   useEffect(() => { document.body.style.overflow = open ? 'hidden' : '' }, [open])
@@ -31,7 +28,6 @@ function Nav() {
             {LINKS.map((l) => (
               <NavLink key={l.to} to={l.to} className={({ isActive }) => `label px-3 py-2 transition ${isActive ? 'text-paper [text-shadow:0_0_12px_var(--acc)]' : 'text-muted hover:text-paper'}`}>{l.label}</NavLink>
             ))}
-            <NavLink to="/tribu" data-tour="tribu-link" className={({ isActive }) => `label px-3 py-2 transition ${isActive ? 'text-paper [text-shadow:0_0_12px_var(--acc)]' : 'text-muted hover:text-paper'}`}>{raverIn ? 'Mi cuenta' : 'Ingresar'}</NavLink>
           </div>
           {/* las dos prioridades, siempre a la vista: 1) entradas (REGLA: siempre a la agenda con todas las fechas, nunca a una ticketera) 2) la app */}
           <IgNavButton className="ml-1 max-[429px]:ml-0 max-[359px]:size-8" />
@@ -54,7 +50,7 @@ function Nav() {
             </div>
             <IgBanner className="mt-3" text="Ahí anunciamos todo y vendemos las entradas." />
             <div className="mt-6 flex flex-col">
-              {[{ to: '/', label: 'Inicio' }, ...LINKS, { to: '/tribu', label: raverIn ? 'Mi cuenta' : 'Ingresar' }].map((l) => (
+              {[{ to: '/', label: 'Inicio' }, ...LINKS].map((l) => (
                 <Link key={l.to} to={l.to} className="display border-b border-line py-3 text-[clamp(34px,10vw,52px)] hover:text-acc">{l.label}</Link>
               ))}
             </div>
@@ -80,7 +76,6 @@ function Footer() {
         <div className="flex flex-col gap-2">
           <span className="eyebrow mb-1">Explorar</span>
           <Link to="/agenda" className="text-muted hover:text-paper">Agenda</Link>
-          <Link to="/fiestas" className="text-muted hover:text-paper">Propuestas</Link>
           <Link to="/hq" className="text-muted hover:text-paper">RPC HQ · Videos</Link>
           <Link to="/hq/sets" className="text-muted hover:text-paper">Sets</Link>
           <Link to="/hq/fotos" className="text-muted hover:text-paper">Fotos</Link>
@@ -89,7 +84,6 @@ function Footer() {
         </div>
         <div className="flex flex-col gap-2">
           <span className="eyebrow mb-1">Entradas</span>
-          <Link to="/tribu" className="text-muted hover:text-paper">Mi cuenta</Link>
           <Link to="/tickets" className="text-muted hover:text-paper">Comprá tus tickets</Link>
           <Link to="/tickets" state={{ rrpp: true }} className="text-muted hover:text-paper">RRPP oficiales</Link>
         </div>

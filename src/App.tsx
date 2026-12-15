@@ -5,10 +5,10 @@ import PublicLayout from './components/layout/Public'
 import { Toaster } from './components/widgets'
 import { LiveBanner } from './components/AppBits'
 import { useScrollTop } from './lib/live'
+import { RadioRPC } from './components/RadioRPC'
 import { rootFile } from './lib/assets'
 import Home from './pages/pista/Home'
 import Agenda from './pages/pista/Agenda'
-import Fiesta, { FiestasIndex } from './pages/pista/Fiestas'
 import Evento from './pages/pista/Evento'
 import Checkout from './pages/pista/Checkout'
 import { Historia } from './pages/pista/Media'
@@ -16,7 +16,6 @@ import PrimeraVez from './pages/pista/PrimeraVez'
 import LaApp from './pages/pista/LaApp'
 import HQ from './pages/pista/HQ'
 import { realEventById } from './data/realEvents'
-import { Beneficios, Billetera, Comunidad, Exclusivo, MisFotos, Pasaporte, Preferencias, TribuLayout } from './pages/tribu/Tribu'
 const EventLanding = lazy(() => import('./pages/pista/EventLanding'))
 
 /** Las fechas reales tienen landing propia; las de ejemplo, la página de fecha de la demo. */
@@ -43,8 +42,9 @@ export default function App() {
             <Route index element={<Home />} />
             <Route path="agenda" element={<Agenda />} />
             <Route path="tickets" element={<Agenda />} />
-            <Route path="fiestas" element={<FiestasIndex />} />
-            <Route path="fiesta/:slug" element={<Fiesta />} />
+            {/* Propuestas: ocultas por ahora */}
+            <Route path="fiestas" element={<Navigate to="/" replace />} />
+            <Route path="fiesta/:slug" element={<Navigate to="/" replace />} />
             <Route path="evento/:id" element={<EventoPage />} />
             <Route path="checkout/:id" element={<Checkout />} />
             <Route path="hq" element={<HQ />} />
@@ -55,20 +55,14 @@ export default function App() {
             <Route path="manifiesto" element={<Historia />} />
             <Route path="primera-vez" element={<PrimeraVez />} />
             <Route path="app" element={<LaApp />} />
-            <Route path="tribu" element={<TribuLayout />}>
-              <Route index element={<Billetera />} />
-              <Route path="pasaporte" element={<Pasaporte />} />
-              <Route path="beneficios" element={<Beneficios />} />
-              <Route path="fotos" element={<MisFotos />} />
-              <Route path="exclusivo" element={<Exclusivo />} />
-              <Route path="comunidad" element={<Comunidad />} />
-              <Route path="preferencias" element={<Preferencias />} />
-            </Route>
+            {/* Mi cuenta: oculta por ahora (la cuenta todavía no existe de verdad) */}
+            <Route path="tribu/*" element={<Navigate to="/" replace />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
           <Route path="backstage/*" element={<ToStaff />} />
         </Routes>
       </Suspense>
+      <RadioRPC />
       <Toaster />
       <LiveBanner />
     </MotionConfig>
