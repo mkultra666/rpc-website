@@ -170,7 +170,7 @@ export const GET_OUT_2027: RealEvent = {
       text: 'Sets completos de ediciones anteriores, filmados en la pista. Así suena un día entero afuera de la ciudad.',
       ids: ['zbt0fSQocDk', 'Osx8fxTIzu4', '6VXS8EYF8kQ', 'CI0ECA4AwHE'],
     },
-    place: { eyebrow: '03 / El punto de encuentro', h: ['Estancia', 'Shibumi.'], img: 'landscape.webp', imgAlt: 'Paisaje de la gráfica de Get Out of the City: campo y cielo al atardecer', imgPosition: '50% 74%', note: ['La ciudad queda atrás.', 'Nos vemos al aire libre.'], credit: 'Gráfica oficial del evento' },
+    place: { eyebrow: '03 / El punto de encuentro', h: ['Estancia', 'Shibumi.'], img: 'landscape.webp', imgAlt: 'Paisaje de la gráfica de Get Out of the City: campo y cielo al atardecer', imgPosition: '50% 74%', note: ['La ciudad queda atrás.', 'Nos vemos fuera de la ciudad.'], credit: 'Gráfica oficial del evento' },
     tickets: { eyebrow: '04 / Tu próxima salida', h: ['Vení a vivir', 'Get Out of the City.'], sub: '20 & 21 de febrero · Estancia Shibumi' },
     faq: [
       ['¿Cuándo es?', 'El sábado 20 y domingo 21 de febrero de 2027. CentralTicket publica el inicio a las 14:00 del sábado y el cierre a las 08:00 del domingo.'],
