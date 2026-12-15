@@ -39,7 +39,7 @@ const text = (style, t) => h('div', { style: { display: 'flex', ...style } }, t)
 const mono = (t, style = {}) => text({ fontFamily: 'Mono', fontWeight: 600, fontSize: 22, letterSpacing: 4, textTransform: 'uppercase', color: C.muted, ...style }, t)
 const display = (t, style = {}) => text({ fontFamily: 'Display', fontWeight: 900, textTransform: 'uppercase', letterSpacing: -3, lineHeight: 0.92, color: C.paper, ...style }, t)
 /** Título en dos tonos: "parte blanca" + "parte de color" */
-const title = (a, b, size = 112, color = C.blue) => h('div', { style: { display: 'flex', flexWrap: 'wrap', fontFamily: 'Display', fontWeight: 900, textTransform: 'uppercase', letterSpacing: -4, lineHeight: 0.9, fontSize: size, color: C.paper } },
+const title = (a, b, size = 112, color = C.blue, extra = {}) => h('div', { style: { display: 'flex', flexWrap: 'wrap', fontFamily: 'Display', fontWeight: 900, textTransform: 'uppercase', letterSpacing: -4, lineHeight: 0.9, fontSize: size, color: C.paper, ...extra } },
   ...a.split(' ').map((w) => h('span', { style: { marginRight: size * 0.24 } }, w)),
   ...(b ? b.split(' ').map((w) => h('span', { style: { marginRight: size * 0.24, color } }, w)) : []))
 const body = (t, style = {}) => text({ fontFamily: 'Display', fontWeight: 500, fontSize: 36, lineHeight: 1.4, color: '#C2D2E2', ...style }, t)
@@ -252,7 +252,7 @@ const phone = (file, w = 380, style = {}) => {
 }
 const two = (left, right, glow = 'rgba(22,139,255,.30)') => box({ alignItems: 'center', justifyContent: 'space-between', gap: 40 }, box({ flexDirection: 'column', width: 520, gap: 30 }, ...left),
   box({ position: 'relative', alignItems: 'center', justifyContent: 'center' }, box({ position: 'absolute', top: -80, left: -120, right: -120, bottom: -80, backgroundImage: `radial-gradient(circle at 50% 50%, ${glow} 0%, transparent 62%)` }), right))
-const domainPill = (size = 40) => box({ alignSelf: 'flex-start', alignItems: 'center', gap: 16, background: C.paper, padding: '18px 28px' },
+const domainPill = (size = 40, align = 'flex-start') => box({ alignSelf: align, alignItems: 'center', gap: 16, background: C.paper, padding: '18px 28px' },
   text({ fontFamily: 'Display', fontWeight: 900, fontSize: size, letterSpacing: -1, color: C.ink }, DOMAIN))
 const check = (t, color = C.lime) => box({ alignItems: 'center', gap: 16 }, box({ width: 14, height: 14, background: color }), text({ fontFamily: 'Display', fontWeight: 700, fontSize: 30, color: C.paper }, t))
 const blurPhone = (w = 400) => box({ width: w, height: w * 2.05, borderRadius: w * 0.16, border: '2px solid rgba(255,255,255,.22)', background: 'linear-gradient(160deg,#0f4585 0%,#061426 45%,#02040A 85%)', flexDirection: 'column', alignItems: 'center', paddingTop: 120 },
@@ -330,7 +330,7 @@ const WEB = [
   () => [
     box({ flexDirection: 'column', alignItems: 'center', gap: 40 },
       mono('Estás bailando y te llega…', { color: C.lime, fontSize: 24 }),
-      title('Esa noti que', 'te la sube.', 118, C.lime),
+      title('Esa noti que', 'te la sube.', 112, C.lime, { justifyContent: 'center', lineHeight: 1.02 }),
       box({ width: 820, background: 'rgba(255,255,255,.10)', border: '1px solid rgba(255,255,255,.16)', borderRadius: 34, padding: 30, gap: 24, alignItems: 'center' },
         h('img', { src: APPICON, style: { width: 76, height: 76, borderRadius: 18 } }),
         box({ flexDirection: 'column', gap: 14, flexGrow: 1 },
@@ -344,8 +344,8 @@ const WEB = [
   () => [
     box({ flexDirection: 'column', alignItems: 'center', gap: 34 },
       alien(220),
-      title('Guardala en', 'favoritos.', 100, C.blue),
-      domainPill(52),
+      title('Guardala en', 'favoritos.', 100, C.blue, { justifyContent: 'center' }),
+      domainPill(52, 'center'),
       box({ gap: 14, flexWrap: 'wrap', justifyContent: 'center', width: 900 }, ...['Tickets', 'RRPP', 'Radio RPC', 'RPC HQ'].map((t) => box({ border: `2px solid ${C.line}`, padding: '10px 18px' }, mono(t, { color: C.paper, fontSize: 20 })))),
       text({ fontFamily: 'Display', fontWeight: 700, fontSize: 34, color: C.paper, textAlign: 'center' }, 'No venimos del pasado, nos adelantamos al futuro.'),
       mono('+30 años en la escena · Since 1996', { color: C.lime, fontSize: 20 })),
