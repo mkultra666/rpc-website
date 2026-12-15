@@ -28,16 +28,16 @@ function ensurePrize() {
   if (S().inbox.some((p) => p.kind === 'premio')) return
   const pr = PRIZES[0]
   S().sendLive(
-    { kind: 'sorteo', eventId: 'infected-ago26', title: `${pr.emoji} ${pr.item}`, audience: POOLS[0].label, reach: 1, winners: [RAVER.name] },
-    { kind: 'premio', eventId: 'infected-ago26', title: pr.title, body: pr.body.replace('{n}', '25'), prize: { item: pr.item, emoji: pr.emoji, where: pr.where, code: prizeCode() } },
+    { kind: 'sorteo', eventId: 'happy-new-year-2027-javier-bussola', title: `${pr.emoji} ${pr.item}`, audience: POOLS[0].label, reach: 1, winners: [RAVER.name] },
+    { kind: 'premio', eventId: 'happy-new-year-2027-javier-bussola', title: pr.title, body: pr.body.replace('{n}', '25'), prize: { item: pr.item, emoji: pr.emoji, where: pr.where, code: prizeCode() } },
   )
 }
 
 export const PUBLIC_STEPS: Step[] = [
   { to: '/', title: 'La portada', text: 'Las fechas reales pasan en el hero: año nuevo con Javier Bússola en Groove y Get Out of the City con Blazy. Cada una tiene su landing con precios, RRPP y compra. Abajo, la agenda de RPC.', focus: 'hero-cta' },
-  { to: '/app', title: 'La app de RPC', text: 'La estrella: comprar entradas, preventas exclusivas, cero service charge, sorteos en plena fiesta y happy hours, como este: 20% OFF en Infected Mushroom por 3 horas, solo en la app.', focus: 'happy-hour' },
-  { to: '/evento/infected-ago26', title: 'La fecha', text: 'Tandas en vivo: el stock baja solo con cada compra y la siguiente tanda abre cuando se agota la anterior.', focus: 'tiers' },
-  { to: '/checkout/infected-ago26?tier=gral-1&qty=2', title: 'La compra', text: 'Dos pasos. Entradas a nombre de cada uno y el QR de cada amigo por WhatsApp.' },
+  { to: '/app', title: 'La app de RPC', text: 'La estrella: comprar entradas, preventas exclusivas, cero service charge, sorteos en plena fiesta y happy hours, como este de ejemplo: 20% OFF en Año Nuevo por 3 horas, solo en la app.', focus: 'happy-hour' },
+  { to: '/agenda', title: 'La agenda', text: 'Todas las fechas, la más próxima primero. Tocá una y se despliega con todos sus precios y el botón de compra.' },
+  { to: '/evento/happy-new-year-2027-javier-bussola', title: 'La landing', text: 'Cada fecha tiene la suya: lineup, cómo llegar, precios, y los RRPP oficiales para comprar sin service charge. Si no sabés a quién, Random RRPP.', focus: 'hero-cta' },
   { to: '/tribu', title: 'Ingresá a tu cuenta', text: 'Sin contraseña: link al mail, Google o código por WhatsApp. Tocá "Entrar como raver demo".', focus: 'raver-demo', prep: () => S().logoutRaver(), waitFor: () => S().raverIn },
   { to: '/tribu', title: 'Tus entradas', text: 'Tu entrada vive en la app de RPC y funciona sin señal. Desde acá se baja la app: preventas exclusivas y sin service charge.', focus: 'wallet', prep: () => { if (!S().raverIn) S().loginRaver() } },
   { to: '/tribu/pasaporte', title: 'El pasaporte', text: 'Un sello por cada noche, niveles y beneficios para los que vienen siempre.', focus: 'unlock-stamp', prep: () => { if (!S().raverIn) S().loginRaver() } },
@@ -47,11 +47,11 @@ export const PUBLIC_STEPS: Step[] = [
 
 export const STAFF_STEPS: Step[] = [
   { to: '/backstage', title: 'Entrá', text: 'Los cuatro entran con su nombre y ven exactamente lo mismo. Tocá "Javi".', focus: 'login-javi', prep: () => S().logoutAdmin(), waitFor: () => S().role !== null },
-  { to: '/backstage', title: 'Un solo panel', text: 'Alertas, las cuatro fechas, la plata de cada una y lo que hizo cada uno del equipo.', focus: 'alerts', prep: () => { if (!S().role) S().loginAdmin('javi'); S().setEvent('infected-ago26') } },
-  { to: '/backstage/ventas', title: 'Ventas', text: 'Infected Mushroom contra la edición anterior, pronóstico de sold out y cuándo abrir la 2ª tanda. Se mueve en vivo.', focus: 'curve', prep: () => { if (!S().role) S().loginAdmin('javi'); S().setEvent('infected-ago26') } },
-  { to: '/backstage/produccion', title: 'Producción', text: 'Cada fecha es un proyecto con su lista de tareas. Lo atrasado se marca y se avisa por WhatsApp.', focus: 'kanban', prep: () => { if (!S().role) S().loginAdmin('javi'); S().setEvent('jb-sep26') } },
-  { to: '/backstage/ezpost', title: 'Comunicación', text: 'Tocá "Generar campaña": flyer, historia, textos y WhatsApp de toda la fecha, en segundos.', focus: 'ezpost-generate', prep: () => { if (!S().role) S().loginAdmin('javi'); S().setEvent('ace-oct26') } },
-  { to: '/backstage/puerta', title: 'La puerta', text: 'La noche de la fiesta: escaneás el QR y la pantalla se pone verde, amarilla o roja. Funciona sin conexión.', focus: 'door', prep: () => { if (!S().role) S().loginAdmin('javi'); S().setEvent('infected-ago26') } },
-  { to: '/backstage/envivo', title: 'Sorteos en vivo', text: 'Tocá "Sortear y avisar": una cerveza entre los 25 más fieles que están adentro. Si tenés el sitio abierto en otra pestaña con la cuenta demo, le llega ahí.', focus: 'raffle-go', prep: () => { if (!S().role) S().loginAdmin('javi'); S().setEvent('infected-ago26') } },
+  { to: '/backstage', title: 'Un solo panel', text: 'Alertas, las fechas activas, la plata de cada una y lo que hizo cada uno del equipo.', focus: 'alerts', prep: () => { if (!S().role) S().loginAdmin('javi'); S().setEvent('happy-new-year-2027-javier-bussola') } },
+  { to: '/backstage/ventas', title: 'Ventas', text: 'Año Nuevo con Javier Bússola contra la edición anterior, pronóstico de sold out y cuándo abrir la 2ª tanda. Se mueve en vivo.', focus: 'curve', prep: () => { if (!S().role) S().loginAdmin('javi'); S().setEvent('happy-new-year-2027-javier-bussola') } },
+  { to: '/backstage/produccion', title: 'Producción', text: 'Cada fecha es un proyecto con su lista de tareas. Lo atrasado se marca y se avisa por WhatsApp.', focus: 'kanban', prep: () => { if (!S().role) S().loginAdmin('javi'); S().setEvent('get-out-of-the-city-2027') } },
+  { to: '/backstage/ezpost', title: 'Comunicación', text: 'Tocá "Generar campaña": flyer, historia, textos y WhatsApp de toda la fecha, en segundos.', focus: 'ezpost-generate', prep: () => { if (!S().role) S().loginAdmin('javi'); S().setEvent('get-out-of-the-city-2027') } },
+  { to: '/backstage/puerta', title: 'La puerta', text: 'La noche de la fiesta: escaneás el QR y la pantalla se pone verde, amarilla o roja. Funciona sin conexión.', focus: 'door', prep: () => { if (!S().role) S().loginAdmin('javi'); S().setEvent('happy-new-year-2027-javier-bussola') } },
+  { to: '/backstage/envivo', title: 'Sorteos en vivo', text: 'Tocá "Sortear y avisar": una cerveza entre los 25 más fieles que están adentro. Si tenés el sitio abierto en otra pestaña con la cuenta demo, le llega ahí.', focus: 'raffle-go', prep: () => { if (!S().role) S().loginAdmin('javi'); S().setEvent('happy-new-year-2027-javier-bussola') } },
   { to: '/backstage', title: 'Listo', text: 'Esta app se instala aparte en el celu de cada uno (Compartir → Agregar a inicio). El sitio público es otra app, la de la gente.', link: { href: rootFile(''), label: 'Ver el sitio público' } },
 ]

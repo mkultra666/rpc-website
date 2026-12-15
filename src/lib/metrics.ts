@@ -129,13 +129,13 @@ export function segments() {
   const dormant = PEOPLE.filter((p) => p.lastPurchase < now - 180 * DAY)
   const allAccess = PEOPLE.filter((p) => p.purchases.length > 0 && p.purchases.every((x) => x.kind === 'allaccess'))
   const founders = PEOPLE.filter((p) => p.editions.length >= 4)
-  const magicNoTicket = PEOPLE.filter((p) => p.brands.includes('temple') && !p.purchases.some((x) => x.eventId === 'infected-ago26'))
+  const magicNoTicket = PEOPLE.filter((p) => p.brands.includes('temple') && !p.purchases.some((x) => x.eventId === 'happy-new-year-2027-javier-bussola'))
   return [
     { id: 'tr-no-temple', name: 'Fue a Trance Resistance pero nunca a Psychedelic Temple', size: trNotTemple.length, idea: 'Cruzarlos a Temple con un set de muestra', brand: 'temple' as const },
     { id: 'dormant', name: 'No compra hace 6 meses', size: dormant.length, idea: '"Te extrañamos": preventa con precio de 1ª tanda', brand: 'rpc' as const },
     { id: 'all-access', name: 'Siempre compra All Access', size: allAccess.length, idea: 'Upgrade a Stage Boiler antes que nadie', brand: 'magic' as const },
-    { id: 'temple-loyal', name: 'Fueron al Templo y todavía no compraron Infected', size: magicNoTicket.length, idea: 'Aviso: la General está por agotarse', brand: 'temple' as const },
-    { id: 'core', name: 'Núcleo duro: 4 o más ediciones', size: founders.length, idea: 'Invitarlos a la preventa de Ace Ventura', brand: 'rpc' as const },
+    { id: 'temple-loyal', name: 'Fueron al Templo y todavía no compraron Año Nuevo', size: magicNoTicket.length, idea: 'Aviso: la 1ª tanda está por agotarse', brand: 'temple' as const },
+    { id: 'core', name: 'Núcleo duro: 4 o más ediciones', size: founders.length, idea: 'Invitarlos a la preventa de Get Out of the City', brand: 'rpc' as const },
   ]
 }
 

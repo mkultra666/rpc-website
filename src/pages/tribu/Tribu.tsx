@@ -294,7 +294,7 @@ export function Beneficios() {
   const { level, nextLevel, points } = useRaverStats()
   const { referrals, addReferral } = useDemo()
   const presale = useMemo(() => new Date(clock() + 1.6 * DAY), [])
-  const rpc30 = EVENTS.find((e) => e.id === 'ace-oct26')!
+  const rpc30 = EVENTS.find((e) => e.id === 'get-out-of-the-city-2027') ?? EVENTS[0]
   const link = `rpc.ar/i/${RAVER.inviteCode.toLowerCase()}`
   return (
     <div className="space-y-12">

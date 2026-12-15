@@ -160,20 +160,20 @@ const H = 3600_000
 const seedActivity = (): Activity[] => {
   const now = clock()
   return [
-    { id: uid(), ts: now - 0.4 * H, who: 'caro', text: 'Caro aprobó la historia de cuenta regresiva de Infected Mushroom' },
-    { id: uid(), ts: now - 2.1 * H, who: 'jimmy', text: 'Jimmy cambió el precio de la General 2ª tanda (Infected Mushroom) a $65.000' },
-    { id: uid(), ts: now - 5 * H, who: 'isa', text: 'Isa marcó como hecho "Recibir rider técnico" de Trance Resistance' },
-    { id: uid(), ts: now - 9 * H, who: 'javi', text: 'Javi confirmó el vuelo de Ace Ventura (TLV → EZE, 1 oct)' },
-    { id: uid(), ts: now - 26 * H, who: 'sistema', text: 'ezpost publicó el lineup de Infected Mushroom en el feed' },
+    { id: uid(), ts: now - 0.4 * H, who: 'caro', text: 'Caro aprobó la historia de cuenta regresiva de Año Nuevo con Javier Bússola' },
+    { id: uid(), ts: now - 2.1 * H, who: 'jimmy', text: 'Jimmy cargó la promo 4×3 de Año Nuevo en Passline' },
+    { id: uid(), ts: now - 5 * H, who: 'isa', text: 'Isa marcó como hecho "Recibir rider técnico" de Get Out of the City' },
+    { id: uid(), ts: now - 9 * H, who: 'javi', text: 'Javi confirmó el vuelo de Blazy (GRU → EZE, 19 feb)' },
+    { id: uid(), ts: now - 26 * H, who: 'sistema', text: 'ezpost publicó el anuncio de Blazy en el feed' },
   ]
 }
 
 const seedNotices = (): Notice[] => {
   const now = clock()
   return [
-    { id: uid(), ts: now - 0.2 * H, text: 'Infected Mushroom: la General superó el 95 %', read: false },
-    { id: uid(), ts: now - 3 * H, text: 'Contrato de Ace Ventura enviado, falta firma', read: false },
-    { id: uid(), ts: now - 20 * H, text: 'Nueva sugerencia de ezpost para Trance Resistance', read: true },
+    { id: uid(), ts: now - 0.2 * H, text: 'Año Nuevo: la General 1ª tanda pasó el 50 %', read: false },
+    { id: uid(), ts: now - 3 * H, text: 'Contrato de Javier Bússola para Get Out enviado, falta firma', read: false },
+    { id: uid(), ts: now - 20 * H, text: 'Nueva sugerencia de ezpost para Get Out of the City', read: true },
   ]
 }
 
@@ -183,12 +183,12 @@ const seedSales = (): Sale[] => {
   const now = clock()
   let k = 0
   for (const e of EVENTS) {
-    const n = e.id === 'infected-ago26' ? 38 : e.id === 'tr-ago26' ? 22 : 10
+    const n = e.id === 'happy-new-year-2027-javier-bussola' ? 34 : 22
     for (let i = 0; i < n; i++) {
       k++
       const ch: Channel[] = ['instagram', 'historias', 'rrpp', 'tiktok', 'qr', 'directo']
       out.push({
-        id: 's' + k, eventId: e.id, tierId: i % 4 === 0 ? 'aa-1' : 'gral-1', qty: 1 + (k % 3),
+        id: 's' + k, eventId: e.id, tierId: e.tiers[i % 4 === 0 && e.tiers[1] ? 1 : 0].id, qty: 1 + (k % 3),
         area: LIVE_AREAS[(k * 7) % LIVE_AREAS.length], channel: ch[k % 6],
         rrpp: k % 6 === 2 ? RRPP[k % RRPP.length].code : undefined,
         ts: now - ((k * 37) % 1440) * 60_000, live: false,
@@ -200,14 +200,13 @@ const seedSales = (): Sale[] => {
 
 /** Entrada que Martina ya tiene comprada (para el hero "Tu próxima fecha") */
 const seedWallet = (): Ticket[] => [
-  { code: 'RPC-IM-7A3F-C21B', eventId: 'infected-ago26', tierId: 'gral-1', tierName: 'General', holder: RAVER.name, dni: RAVER.dni, ts: clock() - 6 * 86400000 },
+  { code: 'RPC-NY-7A3F-C21B', eventId: 'happy-new-year-2027-javier-bussola', tierId: 'gral-1', tierName: 'General · 1ª tanda', holder: RAVER.name, dni: RAVER.dni, ts: clock() - 6 * 86400000 },
 ]
 
 const seedResale = (): ResaleListing[] => [
-  { id: 'r1', eventId: 'infected-ago26', tierId: 'aa-1', tierName: 'All Access', price: 75000, seller: 'Nico F.', code: 'RPC-IM-1B9E-44D0' },
-  { id: 'r2', eventId: 'infected-ago26', tierId: 'gral-1', tierName: 'General', price: 55000, seller: 'Cami R.', code: 'RPC-IM-93AC-0E7F' },
-  { id: 'r3', eventId: 'ace-oct26', tierId: 'boiler', tierName: 'Stage / Boiler', price: 70000, seller: 'Joaco S.', code: 'RPC-ACE-5D12-AA8C' },
-  { id: 'r4', eventId: 'ace-oct26', tierId: 'pre-gral', tierName: 'Preventa · General', price: 35000, seller: 'Flor P.', code: 'RPC-ACE-0C44-91B2' },
+  { id: 'r1', eventId: 'happy-new-year-2027-javier-bussola', tierId: 'aa-1', tierName: 'All Access · 1ª tanda', price: 30000, seller: 'Nico F.', code: 'RPC-NY-1B9E-44D0' },
+  { id: 'r2', eventId: 'happy-new-year-2027-javier-bussola', tierId: 'boiler', tierName: 'Stage (Boiler) · 1ª tanda', price: 50000, seller: 'Cami R.', code: 'RPC-NY-93AC-0E7F' },
+  { id: 'r3', eventId: 'get-out-of-the-city-2027', tierId: 'pre-gral', tierName: 'Preventa · Entrada general', price: 60000, seller: 'Joaco S.', code: 'RPC-GO-5D12-AA8C' },
 ]
 
 const initial = () => ({
@@ -231,10 +230,10 @@ const initial = () => ({
   photosOptIn: false,
   route: [],
   role: null,
-  eventId: 'infected-ago26',
+  eventId: 'happy-new-year-2027-javier-bussola',
   tasks: INITIAL_TASKS.map((t) => ({ ...t })),
   drafts: [],
-  campaigns: ['infected-ago26', 'tr-ago26'],
+  campaigns: ['happy-new-year-2027-javier-bussola'],
   pieces: {},
   activity: seedActivity(),
   notices: seedNotices(),
@@ -295,7 +294,7 @@ export const useDemo = create<State>()(
         const candidates = EVENTS.flatMap((e) => s.tiers[e.id].filter((t) => t.status === 'active' && t.sold < t.stock).map((t) => ({ e, t })))
         if (!candidates.length) return null
         // las fechas más cercanas venden más
-        const weights = candidates.map(({ e, t }) => (e.id === 'infected-ago26' ? 6 : e.id === 'tr-ago26' ? 4 : 1.4) * (t.kind === 'general' ? 3 : 1))
+        const weights = candidates.map(({ e, t }) => (e.id === 'happy-new-year-2027-javier-bussola' ? 5 : 3) * (t.kind === 'general' ? 3 : 1))
         let r = Math.random() * weights.reduce((a, b) => a + b, 0)
         let pick = candidates[0]
         for (let i = 0; i < candidates.length; i++) { if ((r -= weights[i]) <= 0) { pick = candidates[i]; break } }
@@ -474,7 +473,9 @@ export const useDemo = create<State>()(
     }),
     {
       name: 'rpc-os-v6',
-      version: 1,
+      // v2: se fueron las fechas de ejemplo; el estado guardado de antes se descarta
+      version: 2,
+      migrate: (persisted, version) => (version < 2 ? {} : persisted) as never,
       // fechas nuevas: el estado guardado no las tiene, se completan con sus valores iniciales
       merge: (persisted, current) => {
         const p = (persisted ?? {}) as Partial<typeof current>

@@ -5,7 +5,7 @@ import { brandBySlug } from '../../data/brands'
 import type { RpcEvent } from '../../data/events'
 import { BrandScope } from '../../components/brand'
 import { HeroSlider } from '../../components/EventHero'
-import { REAL_EVENTS } from '../../data/realEvents'
+import { HERO_SLIDES } from '../../data/realEvents'
 import { AppSection } from './LaApp'
 import { asset } from '../../lib/assets'
 import { money } from '../../lib/format'
@@ -71,7 +71,7 @@ export default function Home() {
   const all = upcoming()
   return (
     <div>
-      <HeroSlider events={REAL_EVENTS} />
+      <HeroSlider events={HERO_SLIDES} />
       <Ticker events={all} />
 
       <section className="mx-auto mt-24 max-w-[1400px] px-[clamp(16px,4vw,56px)]">
@@ -79,7 +79,7 @@ export default function Home() {
           <h2 className="display text-[clamp(40px,6vw,84px)]">Lo que viene</h2>
           <Link to="/agenda" className="label flex items-center gap-1.5 text-muted hover:text-paper">Agenda completa <ArrowRight size={13} /></Link>
         </div>
-        <div className={`grid gap-4 sm:grid-cols-2 ${all.length === 5 ? 'lg:grid-cols-3 xl:grid-cols-5' : all.length % 3 === 0 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
+        <div className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${all.length <= 2 ? 'mx-auto max-w-[900px]' : all.length === 5 ? 'lg:grid-cols-3 xl:grid-cols-5' : all.length % 3 === 0 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
           {all.map((e, i) => <DateCard key={e.id} event={e} i={i} />)}
         </div>
       </section>

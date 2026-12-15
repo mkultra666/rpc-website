@@ -187,7 +187,6 @@ export default function Evento() {
             <div className="mt-5 border border-lime/50 bg-lime/5 p-4">
               <div className="label text-[10px]! text-lime">Mejor en la app de RPC</div>
               <p className="mt-1.5 text-sm text-[#C2D2E2]">Sin service charge, preventas exclusivas, happy hours y sorteos en plena fiesta.</p>
-              {ev.id === 'infected-ago26' && <p className="label mt-2 flex items-center gap-1.5 text-[10px]! text-lime">⚡ Happy hour: 20% OFF en la app · próximas 3 h</p>}
               <StoreBadges size="sm" className="mt-3" />
             </div>
 

@@ -34,6 +34,8 @@ export interface RealEvent {
   lineup: string[]
   lede: string
   capacity: number
+  /** apertura de la venta (curva de ventas de la app del equipo) */
+  onSale: string
   /** edición anterior (data/pastEvents.ts) para comparar ventas en la app del equipo */
   prevEdition?: string
   ticketsUrl: string
@@ -99,7 +101,7 @@ export const GET_OUT_2027: RealEvent = {
   venue: 'Estancia Shibumi', address: 'Ruta 6 km 74 · San Vicente · Buenos Aires', mapsQuery: '-35.0780044,-58.5667244',
   lineup: ['blazy', 'javier-bussola'],
   lede: 'Una jornada a puro psytrance y naturaleza, con el atardecer de San Vicente. Blazy, primer artista internacional confirmado.',
-  capacity: 2500, prevEdition: 'past-gooc-25',
+  capacity: 2500, prevEdition: 'past-gooc-25', onSale: '2026-11-20T12:00:00-03:00',
   ticketsUrl: 'https://centralticket.net/event/getoutofthecityfestival', ticketsVendor: 'CentralTicket', pricesChecked: '15/12/2026',
   tickets: [
     { id: 'pre-gral', name: 'Preventa · Entrada general', price: 60000, kind: 'entrada' },
@@ -164,7 +166,7 @@ export const JB_NY_2027: RealEvent = {
   venue: 'Groove', address: 'Av. Santa Fe 4389 · CABA', mapsQuery: 'Groove Av. Santa Fe 4389 Buenos Aires',
   lineup: ['javier-bussola'],
   lede: 'Año nuevo en Groove: una noche de clásicos del psy después del brindis. Javier Bússola open to close.',
-  capacity: 1500, prevEdition: 'past-jb-26',
+  capacity: 1500, prevEdition: 'past-jb-26', onSale: '2026-11-10T12:00:00-03:00',
   ticketsUrl: 'https://www.passline.com/eventos/happy-new-year-2027-javier-bussola-open-to-close-groove', ticketsVendor: 'Passline', pricesChecked: '15/12/2026',
   tickets: [
     { id: 'gral-1', name: 'General · 1ª tanda', price: 20000, kind: 'entrada', tier: 'general' },
@@ -221,4 +223,6 @@ export const JB_NY_2027: RealEvent = {
 
 /** Todas las fechas reales, en orden cronológico. */
 export const REAL_EVENTS: RealEvent[] = [JB_NY_2027, GET_OUT_2027].sort((a, b) => +new Date(a.startsAt) - +new Date(b.startsAt))
+/** Orden de los slides del hero en la portada (lo decide RPC; no es cronológico). */
+export const HERO_SLIDES: RealEvent[] = [GET_OUT_2027, JB_NY_2027]
 export const realEventById = (id?: string) => REAL_EVENTS.find((e) => e.id === id)

@@ -68,13 +68,9 @@ export interface Booking {
 }
 
 export const BOOKINGS: Booking[] = [
-  { artistId: 'infected-mushroom', eventId: 'infected-ago26', fee: 'USD 35.000', feeArs: 42_000_000, rider: ['Escenario para live band', 'Backline completo', '3× CDJ-3000', 'Mixer DJM-V10', 'In-ears ×4'], hospitality: ['Cena para 8', 'Agua ×24', 'Frutas', 'Camarín privado'], flight: 'TLV → EZE · 20 ago', hotel: 'Recoleta · 3 noches · 4 habitaciones', contract: 'firmado', payment: 'pagado' },
-  { artistId: 'nax', eventId: 'infected-ago26', fee: 'ARS 1.200.000', feeArs: 1_200_000, rider: ['2× CDJ-3000', 'Mixer DJM-V10'], hospitality: ['Agua ×6'], flight: 'Local · no aplica', hotel: 'No aplica', contract: 'firmado', payment: 'seña 50%' },
-  { artistId: 'ina', eventId: 'infected-ago26', fee: 'ARS 600.000', feeArs: 600_000, rider: ['2× CDJ-3000'], hospitality: ['Agua ×6'], flight: 'Local · no aplica', hotel: 'No aplica', contract: 'firmado', payment: 'pendiente' },
-  { artistId: 'emiliano-pavon', eventId: 'tr-ago26', fee: 'ARS 1.800.000', feeArs: 1_800_000, rider: ['2× CDJ-3000', 'Mixer DJM-V10', 'Monitores de cabina 2×', 'Mic inalámbrico'], hospitality: ['Agua sin gas ×12', 'Energizante ×6', 'Frutas', 'Camarín con espejo'], flight: 'Local · no aplica', hotel: 'No aplica', contract: 'firmado', payment: 'seña 50%' },
-  { artistId: 'korrosiv', eventId: 'tr-ago26', fee: 'ARS 1.400.000', feeArs: 1_400_000, rider: ['2× CDJ-3000', 'Mixer DJM-A9', 'Sub extra en cabina'], hospitality: ['Agua ×8', 'Café', 'Toallas negras'], flight: 'Local · no aplica', hotel: 'No aplica', contract: 'firmado', payment: 'pagado' },
-  { artistId: 'javier-bussola', eventId: 'jb-sep26', fee: 'ARS 4.000.000', feeArs: 4_000_000, rider: ['3× CDJ-3000', 'Mixer DJM-V10', 'Technics 1210 ×2', 'Silla alta (8 h)'], hospitality: ['Mate', 'Cena caliente a las 3 AM', 'Agua ×20'], flight: 'Local · no aplica', hotel: 'No aplica', contract: 'enviado', payment: 'pendiente' },
-  { artistId: 'ace-ventura', eventId: 'ace-oct26', fee: 'USD 25.000', feeArs: 30_000_000, rider: ['3× CDJ-3000', 'Mixer DJM-V10', 'Monitores KS', 'Laptop stand'], hospitality: ['Sushi', 'Agua de coco ×6', 'Traslado 24 h'], flight: 'TLV → EZE · 1 oct', hotel: 'Recoleta · 3 noches', contract: 'enviado', payment: 'seña 50%' },
+  { artistId: 'javier-bussola', eventId: 'happy-new-year-2027-javier-bussola', fee: 'ARS 4.000.000', feeArs: 4_000_000, rider: ['3× CDJ-3000', 'Mixer DJM-V10', 'Technics 1210 ×2', 'Silla alta (toda la noche)'], hospitality: ['Mate', 'Agua ×8', 'Fruta', 'Champagne para el brindis'], flight: 'Local · no aplica', hotel: 'No aplica', contract: 'firmado', payment: 'seña 50%' },
+  { artistId: 'blazy', eventId: 'get-out-of-the-city-2027', fee: 'USD 9.000', feeArs: 10_800_000, rider: ['3× CDJ-3000', 'Mixer DJM-V10', 'Monitores de cabina 2×'], hospitality: ['Agua ×12', 'Fruta', 'Traslado a San Vicente'], flight: 'GRU → EZE · 19 feb', hotel: 'Palermo · 3 noches', contract: 'firmado', payment: 'seña 50%' },
+  { artistId: 'javier-bussola', eventId: 'get-out-of-the-city-2027', fee: 'ARS 3.000.000', feeArs: 3_000_000, rider: ['3× CDJ-3000', 'Mixer DJM-V10'], hospitality: ['Mate', 'Agua ×8'], flight: 'Local · no aplica', hotel: 'No aplica', contract: 'enviado', payment: 'pendiente' },
 ]
 
 // ---------- staff ----------

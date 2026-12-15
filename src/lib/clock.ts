@@ -8,7 +8,7 @@
  * Poné `null` para usar la fecha real.
  * TODO PRODUCCIÓN: borrar este archivo y usar Date.now().
  */
-export const HOY_DEMO: string | null = '2026-08-15T21:00:00-03:00'
+export const HOY_DEMO: string | null = null
 
 const OFFSET = HOY_DEMO ? new Date(HOY_DEMO).getTime() - Date.now() : 0
 

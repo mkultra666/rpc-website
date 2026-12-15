@@ -29,7 +29,7 @@ export const APP_BENEFITS = [
 
 function LockScreen() {
   const notis = [
-    ['⚡ Happy hour en la app', 'Comprando en las próximas 3 h tenés 20% OFF en Infected Mushroom.', 'ahora'],
+    ['⚡ Happy hour en la app', 'Comprando en las próximas 3 h tenés 20% OFF en Año Nuevo con Javier Bússola.', 'ahora'],
     ['¡Te ganaste una cerveza!', 'Saliste sorteado/a entre los 25 fieles de RPC que están en la pista. Pasá por el puesto de merch y mostrá la app 🍺', 'hace 1 min'],
     ['⏰ En 10 minutos: NAX', 'Closing set en el main. Acercate.', 'hace 8 min'],
   ]
@@ -60,7 +60,7 @@ function LockScreen() {
 
 /**
  * HAPPY HOUR — ventana corta con descuento, solo comprando en la app.
- * Ejemplo fijo para la demo: 20% OFF en Infected Mushroom durante 3 horas.
+ * Ejemplo fijo para la demo (no es una promo real): 20% OFF en Año Nuevo con Javier Bússola durante 3 horas.
  * TODO PRODUCCIÓN: los arma el equipo desde su app (fecha, % y duración) y salen por notificación.
  */
 export function HappyHour() {
@@ -73,8 +73,8 @@ export function HappyHour() {
         <div className="flex items-start gap-4">
           <span className="grid size-12 shrink-0 place-items-center bg-lime text-ink"><Zap size={24} fill="currentColor" /></span>
           <div>
-            <div className="label text-[10px]! text-lime">Happy hour · solo en la app</div>
-            <div className="mt-1 text-[clamp(22px,2.6vw,32px)] leading-none font-black uppercase tracking-tight">20% OFF en Infected Mushroom</div>
+            <div className="label text-[10px]! text-lime">Happy hour · solo en la app · ejemplo</div>
+            <div className="mt-1 text-[clamp(22px,2.6vw,32px)] leading-none font-black uppercase tracking-tight">20% OFF en Año Nuevo con Javier Bússola</div>
             <p className="mt-1.5 text-sm text-[#C2D2E2]">Comprando en las próximas 3 horas desde la app de RPC.</p>
           </div>
         </div>
@@ -83,7 +83,7 @@ export function HappyHour() {
             <div className="eyebrow text-[9px]!">Termina en</div>
             <div className="text-3xl leading-none font-black tabular-nums">{pad(c.h)}:{pad(c.m)}:{pad(c.s)}</div>
           </div>
-          <Link to="/evento/infected-ago26" className="label clip-cut bg-lime px-4 py-3 font-semibold text-ink hover:brightness-110">Ver la fecha</Link>
+          <Link to="/evento/happy-new-year-2027-javier-bussola" className="label clip-cut bg-lime px-4 py-3 font-semibold text-ink hover:brightness-110">Ver la fecha</Link>
         </div>
       </div>
     </div>
@@ -142,7 +142,7 @@ export default function LaApp() {
           {[
             ['Preventas', 'Cada fecha abre primero en la app. Si tenés la app, te enterás antes y pagás menos.'],
             ['Sorteos de la noche', 'Durante la fiesta, sorteamos entre los que están adentro y tienen la app. Retirás el premio en el puesto de merch.'],
-            ['Happy hours', 'De golpe, por unas horas, una fecha con descuento. Ejemplo: comprando en las próximas 3 h, 20% OFF en Infected Mushroom.'],
+            ['Happy hours', 'De golpe, por unas horas, una fecha con descuento. Ejemplo: comprando en las próximas 3 h, 20% OFF en Año Nuevo con Javier Bússola.'],
             ['Sin cargos extra', 'El precio que ves es el que pagás. Sin service charge comprando desde la app.'],
           ].map(([t, d]) => (
             <div key={t} className="border border-line bg-ink-2/70 p-6"><div className="text-xl font-black uppercase tracking-tight">{t}</div><p className="mt-2 text-sm text-muted">{d}</p></div>
