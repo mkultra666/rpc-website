@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { ArrowDown, ArrowUpRight, CalendarDays, Clock, MapPin, MessageCircle, Shuffle, Ticket } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, CalendarDays, Clock, MapPin, MessageCircle, Shuffle, Ticket, Volume2, VolumeX } from 'lucide-react'
 import { EventHero, eventTheme } from '../../components/EventHero'
 import { Btn, Modal } from '../../components/ui'
 import { RRPP, eventFile, rrppWhatsApp, type RealEvent } from '../../data/realEvents'
@@ -66,7 +66,23 @@ function BgVideo({ src, poster }: { src: string; poster: string }) {
     return () => io.disconnect()
   }, [])
   useEffect(() => { if (on) ref.current?.play().catch(() => {}) }, [on])
-  return <video ref={ref} className="evl-javi-photo" src={on ? asset(src) : undefined} poster={asset(poster)} muted loop playsInline preload="none" aria-hidden />
+  const [muted, setMuted] = useState(true)
+  const toggle = () => {
+    const v = ref.current
+    if (!v) return
+    if (!on) setOn(true)
+    v.muted = !muted
+    setMuted(!muted)
+    v.play().catch(() => {})
+  }
+  return (
+    <>
+      <video ref={ref} className="evl-javi-photo" src={on ? asset(src) : undefined} poster={asset(poster)} muted={muted} loop playsInline preload="none" aria-label="Video de Javier Bússola en cabina" />
+      <button type="button" onClick={toggle} className="evl-sound" aria-pressed={!muted} aria-label={muted ? 'Activar el sonido del video' : 'Silenciar el video'}>
+        {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}<span>{muted ? 'Activar sonido' : 'Sonido activado'}</span>
+      </button>
+    </>
+  )
 }
 
 /** Landing de una fecha real: todo sale de data/realEvents.ts. */
