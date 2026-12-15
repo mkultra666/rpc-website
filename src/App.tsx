@@ -1,8 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { Navigate, Route, Routes, useParams } from 'react-router'
-import { TourButton, TourOverlay } from './tour/Tour'
-import { PUBLIC_STEPS } from './tour/steps'
 import PublicLayout from './components/layout/Public'
 import { Toaster } from './components/widgets'
 import { LiveBanner } from './components/AppBits'
@@ -82,8 +80,6 @@ export default function App() {
       <Toaster />
       <LiveBanner />
       <RadioBar />
-      <TourButton steps={PUBLIC_STEPS} storageKey="rpc-v6-tour-invite" />
-      <TourOverlay steps={PUBLIC_STEPS} />
     </MotionConfig>
   )
 }

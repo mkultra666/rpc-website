@@ -73,6 +73,7 @@ export function HeroSlider({ events }: { events: RealEvent[] }) {
   const [dir, setDir] = useState(1)
   const [paused, setPaused] = useState(false)
   const [moved, setMoved] = useState(false)
+  const touch = useRef<{ x: number; y: number } | null>(null)
   const reduce = useRef(typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches)
   const n = events.length
   const go = useCallback((to: number, d = to > i ? 1 : -1) => { setDir(d); setMoved(true); setI(((to % n) + n) % n) }, [i, n])
@@ -84,7 +85,16 @@ export function HeroSlider({ events }: { events: RealEvent[] }) {
   const e = events[i]
   if (!e) return null
   return (
-    <div className="ev-slider" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)}
+    <div className="ev-slider"
+      // deslizar el dedo cambia de fecha, sin arrastrar nada de costado
+      onTouchStart={(ev) => { touch.current = { x: ev.touches[0].clientX, y: ev.touches[0].clientY } }}
+      onTouchEnd={(ev) => {
+        const t = touch.current; touch.current = null
+        if (!t || n < 2) return
+        const dx = ev.changedTouches[0].clientX - t.x, dy = ev.changedTouches[0].clientY - t.y
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? i + 1 : i - 1, dx < 0 ? 1 : -1)
+      }}
+      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)}
       role="region" aria-roledescription="carrusel" aria-label="Próximas fechas">
       <AnimatePresence initial={false} custom={dir} mode="popLayout">
         <motion.div key={e.id} custom={dir} className="ev-slide"
@@ -95,8 +105,6 @@ export function HeroSlider({ events }: { events: RealEvent[] }) {
             exit: (d: number) => ({ zIndex: 1, scale: 0.94, x: d * -80, filter: 'brightness(0.35)', transition: { duration: 1.15, ease: [0.77, 0, 0.18, 1] } }),
           }}
           initial="enter" animate="center" exit="exit"
-          drag={n > 1 ? 'x' : false} dragConstraints={{ left: 0, right: 0 }} dragElastic={0.18}
-          onDragEnd={(_, info) => { if (info.offset.x < -70) go(i + 1, 1); else if (info.offset.x > 70) go(i - 1, -1) }}
           aria-roledescription="slide" aria-label={`${i + 1} de ${n}: ${e.name}`}>
           <EventHero event={e} priority={i === 0} />
           {moved && !reduce.current && <span className={`ev-wipe-edge ${dir < 0 ? 'is-back' : ''}`} aria-hidden />}

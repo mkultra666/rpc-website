@@ -165,3 +165,7 @@ html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
 
 select option { background: #07101D; color: #F7FBFF; }
 
+
+/* nunca desplazamiento horizontal en la página */
+html, body { overflow-x: hidden; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
