@@ -5,7 +5,7 @@ import { Menu, Smartphone, Ticket, X } from 'lucide-react'
 import { RpcLogo, Btn } from '../ui'
 import { StoreBadges } from '../StoreBadges'
 import { ChromeGrid, Cursor } from '../ChromeGrid'
-import { realEventById } from '../../data/realEvents'
+import { menuLandings, realEventById } from '../../data/realEvents'
 import { IG_HANDLE, IG_URL, IgBanner, IgHandle, IgNavButton } from '../Instagram'
 
 const LINKS = [
@@ -25,7 +25,7 @@ function Nav() {
         <div className="mx-auto flex h-16 max-w-[1400px] items-center gap-1 px-[clamp(16px,4vw,56px)]">
           <Link to="/" className="mr-auto flex shrink-0 items-center gap-3 max-[359px]:[&_img]:h-8 max-[359px]:[&_img]:w-auto" aria-label="Inicio · Rave Parties Corp"><RpcLogo small className="drop-shadow-[0_0_14px_var(--acc)]" /><span className="label hidden text-[9.5px]! text-muted lg:block">Est. 1996 · Buenos Aires</span></Link>
           <div className="hidden items-center md:flex">
-            {LINKS.map((l) => (
+            {[...menuLandings().map((e) => ({ to: `/evento/${e.id}`, label: e.menuLabel })), ...LINKS].map((l) => (
               <NavLink key={l.to} to={l.to} className={({ isActive }) => `label px-3 py-2 transition ${isActive ? 'text-paper [text-shadow:0_0_12px_var(--acc)]' : 'text-muted hover:text-paper'}`}>{l.label}</NavLink>
             ))}
           </div>
@@ -50,7 +50,7 @@ function Nav() {
             </div>
             <IgBanner className="mt-3" text="Ahí anunciamos todo y vendemos las entradas." />
             <div className="mt-6 flex flex-col">
-              {[{ to: '/', label: 'Inicio' }, ...LINKS].map((l) => (
+              {[{ to: '/', label: 'Inicio' }, ...menuLandings().map((e) => ({ to: `/evento/${e.id}`, label: e.menuLabel })), ...LINKS].map((l) => (
                 <Link key={l.to} to={l.to} className="display border-b border-line py-3 text-[clamp(34px,10vw,52px)] hover:text-acc">{l.label}</Link>
               ))}
             </div>

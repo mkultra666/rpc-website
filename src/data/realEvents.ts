@@ -1,3 +1,5 @@
+import { now as clock } from '../lib/clock'
+
 /**
  * FECHAS REALES — cada una tiene su slide en el hero de la portada, su landing (/evento/<id>),
  * su lugar en la agenda con precios desplegables, en "Lo que viene", en la barra verde y en la app del equipo.
@@ -26,6 +28,10 @@ export interface RealEvent {
   sub: string
   /** apertura, ISO con -03:00 (ordena la agenda) */
   startsAt: string
+  /** cierre, ISO con -03:00 (si falta, se toma apertura + 12 h) */
+  endsAt?: string
+  /** nombre corto para el menú */
+  menuLabel: string
   hours: string
   /** día corto para listas cuando no alcanza con el número del día (p. ej. '20 & 21') */
   dayLabel?: string
@@ -110,7 +116,7 @@ export const eventFile = (e: RealEvent, name: string) => `events/${e.folder}/${n
 export const GET_OUT_2027: RealEvent = {
   id: 'get-out-of-the-city-2027', folder: 'get-out-2027', brand: 'gooc',
   name: 'Get Out of the City', sub: 'International Edition · Open Air',
-  startsAt: '2027-02-20T14:00:00-03:00', hours: '14:00 — 08:00', dayLabel: '20 & 21',
+  startsAt: '2027-02-20T14:00:00-03:00', endsAt: '2027-02-21T08:00:00-03:00', menuLabel: 'Get Out', hours: '14:00 — 08:00', dayLabel: '20 & 21',
   venue: 'Estancia Shibumi', address: 'Ruta 6 km 74 · San Vicente · Buenos Aires', mapsQuery: '-35.0780044,-58.5667244',
   lineup: ['blazy', 'javier-bussola'],
   lede: 'Una jornada a puro psytrance y naturaleza, con el atardecer de San Vicente. Blazy, primer artista internacional confirmado.',
@@ -180,7 +186,7 @@ export const GET_OUT_2027: RealEvent = {
 export const JB_NY_2027: RealEvent = {
   id: 'happy-new-year-2027-javier-bussola', folder: 'jb-ny-2027', flyer: 'flyer.jpg', brand: 'temple',
   name: 'Javier Bússola', sub: 'Happy New Year · Himnos del Psytrance · Boiler Psy',
-  startsAt: '2026-12-31T23:59:00-03:00', hours: 'Después del brindis · open 01:30',
+  startsAt: '2026-12-31T23:59:00-03:00', endsAt: '2027-01-01T09:00:00-03:00', menuLabel: 'Año Nuevo', hours: 'Después del brindis · open 01:30',
   venue: 'Groove', address: 'Av. Santa Fe 4389 · CABA', mapsQuery: 'Groove Av. Santa Fe 4389 Buenos Aires',
   lineup: ['javier-bussola'],
   lede: 'Año nuevo en Groove: una noche de clásicos del psy después del brindis. Javier Bússola open to close.',
@@ -247,4 +253,11 @@ export const JB_NY_2027: RealEvent = {
 export const REAL_EVENTS: RealEvent[] = [JB_NY_2027, GET_OUT_2027].sort((a, b) => +new Date(a.startsAt) - +new Date(b.startsAt))
 /** Orden de los slides del hero en la portada (lo decide RPC; no es cronológico). */
 export const HERO_SLIDES: RealEvent[] = [GET_OUT_2027, JB_NY_2027]
+/** Las landings que van en el menú: cada fecha queda hasta 2 días después de que termina. */
+export const MENU_GRACE_DAYS = 2
+export const menuLandings = (now = clock()) => REAL_EVENTS.filter((e) => {
+  const end = e.endsAt ? +new Date(e.endsAt) : +new Date(e.startsAt) + 12 * 3600_000
+  return now < end + MENU_GRACE_DAYS * 86400_000
+})
+
 export const realEventById = (id?: string) => REAL_EVENTS.find((e) => e.id === id)

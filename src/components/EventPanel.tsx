@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, ChevronDown, MapPin, MessageCircle, Ticket } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, MapPin, MessageCircle, Ticket } from 'lucide-react'
 import type { RpcEvent, Tier } from '../data/events'
 import { brandBySlug, brandFullName } from '../data/brands'
 import { BrandScope, BrandTexture } from './brand'
@@ -122,10 +122,6 @@ function PriceList({ event, tiers }: { event: RpcEvent; tiers: Tier[] }) {
           </li>
         ))}
       </ul>
-      <Link to={`/evento/${event.id}`} className="group mt-5 flex items-center justify-between gap-3 border border-line-2 px-4 py-3.5 hover:border-acc">
-        <span><span className="eyebrow block">{event.real ? 'Landing del evento' : 'Página de la fecha'}</span><span className="mt-1 block font-bold">Lineup, cómo llegar, info útil{event.real ? ' y RRPP' : ' y Set Times'}</span></span>
-        <ArrowRight size={18} className="shrink-0 text-acc transition group-hover:translate-x-1" />
-      </Link>
     </div>
   )
 }
