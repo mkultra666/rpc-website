@@ -31,7 +31,8 @@ El botón **Entradas** del menú siempre lleva a la agenda, nunca a la ticketera
    - **Logos que se repiten** (fiestas, artistas, marcas, venues) van a la biblioteca compartida `assets/logos/`:
      - `fiestas/psychedelic-temple.png`
      - `artistas/javier-bussola.png`
-     - `marcas/happy-new-year.png`, `marcas/boiler-psy.png`, `marcas/himnos-del-psytrance.png`, `marcas/rpc-30.png`
+     - `marcas/happy-new-year.png`, `marcas/boiler-psy.png`, `marcas/himnos-del-psytrance.png`
+     - `marcas/rpc-30.png`: se usó por última vez en Año Nuevo (31/12/2026). No va en fechas posteriores.
      - `venues/groove.png`
 
      Antes de pedir un logo, fijate si ya está. En los datos se usan con su ruta (`logos/artistas/…`); sin carpeta, se buscan en la carpeta de la fecha.

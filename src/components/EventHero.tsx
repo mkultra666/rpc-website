@@ -29,7 +29,12 @@ export function EventHero({ event: e, landing = false, priority = true }: { even
         <img className="ev-landscape" src={f(h.bg)} alt="" fetchPriority={priority ? 'high' : 'auto'} />
         <div className="ev-shade" />
         <div className="ev-copy">
-          {h.brandMark && <img className="ev-brandmark" src={f(h.brandMark.src)} alt={h.brandMark.alt} width={h.brandMark.w} height={h.brandMark.h} />}
+          {h.brandMark && (
+            <div className="ev-brandmarks">
+              <img className="ev-brandmark" src={f(h.brandMark.src)} alt={h.brandMark.alt} width={h.brandMark.w} height={h.brandMark.h} />
+              {h.brandMark2 && <img className="ev-brandmark2" src={f(h.brandMark2.src)} alt={h.brandMark2.alt} width={h.brandMark2.w} height={h.brandMark2.h} />}
+            </div>
+          )}
           {h.edition && <div className="ev-edition">{h.edition[0]} <span>{h.edition[1]}</span></div>}
           {h.preMark && <img className="ev-premark" src={f(h.preMark.src)} alt={h.preMark.alt} width={h.preMark.w} height={h.preMark.h} />}
           <h1 id={`t-${e.id}`}><img src={f(h.mark.src)} alt={h.mark.alt} width={h.mark.w} height={h.mark.h} /></h1>

@@ -28,7 +28,9 @@
 .ev-details > :is(button,a) { margin-left: auto; white-space: nowrap; }
 .ev-details > :is(button,a) svg { color: inherit; }
 /* piezas opcionales */
-.ev-brandmark { display:block; width:130px; height:auto; margin-bottom:18px; }
+.ev-brandmarks { display:flex; align-items:center; gap:22px; margin-bottom:18px; }
+.ev-brandmark { display:block; width:130px; height:auto; }
+.ev-brandmark2 { display:block; height:52px; width:auto; }
 .ev-marksub { display:block; width:80%; max-width:400px; height:auto; margin-top:14px; }
 .is-photo .ev-copy h1 img { max-width:460px; }
 .is-photo .ev-artist-name { margin-top:24px; }
@@ -38,7 +40,8 @@
 /* logos centrados en su columna, como en el flyer */
 .ev-premark { display:block; width:56%; max-width:250px; height:auto; margin:0 0 6px; }
 .is-centered .ev-copy { display:flex; flex-direction:column; align-items:center; text-align:center; }
-.is-centered .ev-brandmark { width:150px; margin:0 0 20px; filter:none; }
+.is-centered .ev-brandmarks { justify-content:center; margin-bottom:20px; }
+.is-centered .ev-brandmark { width:150px; filter:none; }
 .is-centered .ev-copy h1 img { max-width:470px; margin:0 auto; filter:drop-shadow(0 4px 18px rgb(0 0 0 / .45)); }
 .is-centered .ev-marksub { width:90%; max-width:430px; margin:16px auto 0; }
 .is-centered .ev-extra-marks { justify-content:center; margin-top:16px; }
@@ -94,11 +97,15 @@
 @media(max-width:600px) {
   .is-right .ev-copy { width:100%; margin:0; padding:250px 26px 0; text-align:center; }
   .is-photo .ev-landscape { height:430px; object-position:var(--bg-pos-m, center); -webkit-mask-image:linear-gradient(#000 55%,transparent); mask-image:linear-gradient(#000 55%,transparent); }
-  .is-photo .ev-brandmark { display:none; }
+  .is-photo .ev-brandmarks { position:absolute; top:16px; left:20px; justify-content:flex-start; gap:14px; margin:0; }
+  .is-photo .ev-brandmark { width:96px; }
+  .is-photo .ev-brandmark2 { height:34px; }
   .is-right .ev-shade { background:linear-gradient(180deg,transparent 30%,rgb(var(--ev-shade-rgb) / .7) 46%,transparent 52%); }
   .is-photo .ev-artist-name { position:static; margin-top:18px; }
   .is-photo .ev-bottom-shade { display:none; }
-  .ev-brandmark { width:116px; margin:0 auto 14px; }
+  .ev-brandmarks { justify-content:center; margin-bottom:14px; }
+  .ev-brandmark { width:116px; }
+  .ev-brandmark2 { height:40px; }
   .ev-marksub { margin:12px auto 0; max-width:300px; }
   .is-photo .ev-confirmed { font-size:8px; background:none; padding:0; justify-content:center; }
   .is-photo .ev-copy h1 img { max-width:300px; margin:auto; }

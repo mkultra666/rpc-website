@@ -57,6 +57,8 @@ export interface RealEvent {
     /** logo chico arriba del principal (p. ej. Happy New Year) */
     preMark?: Img
     brandMark?: Img
+    /** segundo logo al lado del de la fiesta (p. ej. RPC 30) */
+    brandMark2?: Img
     edition?: [string, string]
     mark: Img
     markSub?: { text?: string; img?: Img }
@@ -188,6 +190,8 @@ export const JB_NY_2027: RealEvent = {
     bg: 'fondo.webp', bgPosition: '30% 30%', bgPositionMobile: '37% 10%', align: 'right',
     center: true,
     brandMark: { src: 'logos/fiestas/psychedelic-temple.png', w: 467, h: 129, alt: 'Psychedelic Temple' },
+    // ÚLTIMA vez que se usa el logo RPC 30 (1996-2026): no va en fechas posteriores al 31/12/2026
+    brandMark2: { src: 'logos/marcas/rpc-30.png', w: 185, h: 241, alt: 'RPC 30 · 1996-2026' },
     preMark: { src: 'logos/marcas/happy-new-year.png', w: 562, h: 193, alt: 'Happy New Year' },
     mark: { src: 'logos/artistas/javier-bussola.png', w: 1134, h: 361, alt: 'Javier Bússola' },
     markSub: { img: { src: 'logos/marcas/himnos-del-psytrance.png', w: 1080, h: 122, alt: 'Himnos del Psytrance' } },
