@@ -6,7 +6,7 @@ import type { RpcEvent, Tier } from '../data/events'
 import { brandBySlug, brandFullName } from '../data/brands'
 import { BrandScope, BrandTexture } from './brand'
 import { EventArt } from './Flyer'
-import { Badge } from './ui'
+import { Badge, Btn } from './ui'
 import { money, shortDate, longDate, num } from '../lib/format'
 import { activeTier, fromPrice, useEventTiers } from '../store/demo'
 
@@ -122,6 +122,10 @@ function PriceList({ event, tiers }: { event: RpcEvent; tiers: Tier[] }) {
           </li>
         ))}
       </ul>
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+        <span className="max-w-[40ch] text-sm text-muted">{event.real ? 'Lineup, cómo llegar, info útil y RRPP en la página de la fecha.' : 'Lineup, cómo llegar e info útil en la página de la fecha.'}</span>
+        <Btn to={`/evento/${event.id}`} size="lg" icon={<ArrowUpRight size={17} />} className="max-sm:w-full">Ver landing del evento</Btn>
+      </div>
     </div>
   )
 }
