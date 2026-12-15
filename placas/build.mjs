@@ -250,6 +250,8 @@ const phone = (file, w = 380, style = {}) => {
   return box({ padding: 14, background: '#000', borderRadius: w * 0.16, border: '2px solid rgba(255,255,255,.22)', ...style },
     box({ width: w, height: ih, borderRadius: w * 0.12, overflow: 'hidden' }, h('img', { src: cap(file), style: { width: w, height: ih } })))
 }
+const capPng = (f) => `data:image/png;base64,${fs.readFileSync(path.join(ROOT, 'capturas', f)).toString('base64')}`
+const appPhone = (file, w = 300, style = {}) => box({ width: w, height: Math.round(w * 1617 / 780), borderRadius: w * 0.146, overflow: 'hidden', ...style }, h('img', { src: capPng(file), style: { width: w, height: Math.round(w * 1617 / 780) } }))
 const two = (left, right, glow = 'rgba(22,139,255,.30)') => box({ alignItems: 'center', justifyContent: 'space-between', gap: 40 }, box({ flexDirection: 'column', width: 520, gap: 30 }, ...left),
   box({ position: 'relative', alignItems: 'center', justifyContent: 'center' }, box({ position: 'absolute', top: -80, left: -120, right: -120, bottom: -80, backgroundImage: `radial-gradient(circle at 50% 50%, ${glow} 0%, transparent 62%)` }), right))
 const domainPill = (size = 40, align = 'flex-start') => box({ alignSelf: align, alignItems: 'center', gap: 16, background: C.paper, padding: '18px 28px' },
@@ -308,10 +310,10 @@ const WEB = [
   ], phone('landing-go-videos.jpg', 360))],
   // 6 · Radio RPC
   () => [two([
-    tag('Radio RPC', C.blue, true),
-    title('Javi en', 'modo random.', 96, C.blue),
-    body('Todos los sets de Javier Bússola, al azar, desde SoundCloud. Sigue sonando mientras navegás.'),
-    check('Un toque y suena', C.blue),
+    tag('Radio RPC · 24 h', C.blue, true),
+    title('La radio', 'de RPC.', 104, C.blue),
+    body('Sonando las 24 horas: el archivo histórico de sets de Javier Bússola, en modo random.'),
+    box({ flexDirection: 'column', gap: 16 }, check('+30 años de música', C.blue), check('BAT, Magic, Groove y más', C.blue), check('Suena mientras navegás', C.blue)),
   ], phone('radio.jpg', 360))],
   // 7 · RPC HQ
   () => [two([
@@ -319,26 +321,22 @@ const WEB = [
     title('RPC', 'HQ.', 150, C.lime),
     body('Sets en video, docus y series del canal de YouTube de RPC. Sets y fotos: muy pronto.'),
   ], phone('hq-videos.jpg', 360))],
-  // 8 · la app (sin mostrar lo que hace)
+  // 8 · la app: en vivo, quién está en la cabina
   () => [two([
-    tag('La app de RPC', C.lime, true),
+    tag('La app de RPC · Muy pronto', C.lime, true),
     title('Se viene', 'la app.', 112, C.lime),
-    body('Va a ser real. Lo que hace, todavía no lo contamos.'),
-    body('Muy pronto vas a descubrirla.', { color: C.paper, fontWeight: 700 }),
-  ], blurPhone(380))],
-  // 9 · la app: el lema
+    body('Así se va a ver en plena fiesta: quién está en la cabina, ahora.'),
+    body('Lo demás, muy pronto vas a descubrirlo.', { color: C.paper, fontWeight: 700 }),
+  ], appPhone('app-live.png', 360), 'rgba(157,255,0,.22)')],
+  // 9 · la app: el lema, con la pantalla bloqueada
   () => [
-    box({ flexDirection: 'column', alignItems: 'center', gap: 40 },
+    box({ flexDirection: 'column', alignItems: 'center', gap: 26 },
       mono('Estás bailando y te llega…', { color: C.lime, fontSize: 24 }),
-      title('Esa noti que', 'te la sube.', 112, C.lime, { justifyContent: 'center', lineHeight: 1.02 }),
-      box({ width: 820, background: 'rgba(255,255,255,.10)', border: '1px solid rgba(255,255,255,.16)', borderRadius: 34, padding: 30, gap: 24, alignItems: 'center' },
-        h('img', { src: APPICON, style: { width: 76, height: 76, borderRadius: 18 } }),
-        box({ flexDirection: 'column', gap: 14, flexGrow: 1 },
-          box({ justifyContent: 'space-between' }, mono('RPC', { fontSize: 22, color: '#fff', letterSpacing: 2 }), mono('ahora', { fontSize: 20, letterSpacing: 1 })),
-          box({ height: 22, width: '70%', background: 'rgba(255,255,255,.6)', borderRadius: 10 }),
-          box({ height: 16, width: '92%', background: 'rgba(255,255,255,.28)', borderRadius: 8 }))),
-      box({ gap: 22 }, soonBadge(APPLE, 'App Store'), soonBadge(PLAY, 'Google Play')),
-      mono('Cuándo sale: lo anunciamos acá', { fontSize: 22 })),
+      title('Esa noti que', 'te la sube.', 92, C.lime, { justifyContent: 'center', lineHeight: 1.02 }),
+      box({ position: 'relative', justifyContent: 'center' },
+        box({ position: 'absolute', top: -40, left: -200, right: -200, bottom: -40, backgroundImage: 'radial-gradient(circle at 50% 45%, rgba(22,139,255,.35) 0%, transparent 60%)' }),
+        appPhone('app-lock.png', 250)),
+      box({ gap: 22 }, soonBadge(APPLE, 'App Store'), soonBadge(PLAY, 'Google Play'))),
   ],
   // 10 · cierre
   () => [
