@@ -227,7 +227,6 @@ export const JB_NY_2027: RealEvent = {
       items: [
         { src: 'web/javi-pano.mp4', poster: 'javi.jpg', kicker: 'Retrato en movimiento', title: 'Javier Bússola', meta: 'Vertical · tocá para reproducir', portrait: true },
         { src: 'web/javi-otc.mp4', poster: 'events/jb-ny-2027/fondo.webp', kicker: 'Registro completo', title: 'Open to Close', meta: 'Vertical · con sonido', portrait: true },
-        { src: 'web/javi-pista.mp4', poster: 'events/jb-ny-2027/fondo.webp', kicker: 'Registro de pista', title: 'La noche', meta: 'Horizontal · tocá para reproducir' },
       ],
     },
     place: { eyebrow: '03 / El punto de encuentro', h: ['Groove', 'Palermo.'], logo: { src: 'logos/venues/groove.png', w: 356, h: 244, alt: 'Groove · Av. Santa Fe 4389, CABA' }, img: 'events/jb-ny-2027/fondo.webp', imgAlt: 'La pista de Groove con luces rojas', imgPosition: '35% 20%', note: ['Brindá donde quieras.', 'Después, nos vemos en la pista.'] },

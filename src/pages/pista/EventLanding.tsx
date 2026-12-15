@@ -119,7 +119,7 @@ export default function EventLanding({ event: e }: { event: RealEvent }) {
       {L.videos && (
         <section id="videos" className="evl-section evl-videos">
           <div className="evl-section-heading"><div><span className="evl-eyebrow">{L.videos.eyebrow}</span><h2>{L.videos.h[0]} <em>{L.videos.h[1]}</em></h2></div>{L.videos.text && <p className="evl-rrpp-lead">{L.videos.text}</p>}</div>
-          <div className="evl-video-grid">
+          <div className={`evl-video-grid ${L.videos.items.every((v) => v.portrait) ? 'is-portraits' : ''}`}>
             {L.videos.items.map((v) => <div key={v.src} className={v.portrait ? '' : 'is-wide'}><Video {...v} /></div>)}
           </div>
         </section>
