@@ -74,12 +74,12 @@ export interface RealEvent {
   landing: {
     title: string
     navLabel: string
-    intro: { eyebrow: string; h: [string, string]; body: string[] }
+    intro: { eyebrow: string; h: [string, string]; body: string[]; marks?: Img[] }
     facts: { label: string; value: string; icon: 'date' | 'time' | 'place' }[]
-    artists: { eyebrow: string; h: [string, string]; note?: string; cards: ({ kind: 'cutout'; bg: string; photo: Img; logo: Img; eyebrow: string; flag?: [string, string] } | { kind: 'photo'; img: string; alt: string; title: [string, string]; eyebrow: string })[]; footnote?: string }
+    artists: { eyebrow: string; h: [string, string]; note?: string; cards: ({ kind: 'cutout'; bg: string; photo: Img; logo: Img; eyebrow: string; flag?: [string, string] } | { kind: 'photo'; img: string; alt: string; title: [string, string]; eyebrow: string; logo?: Img; marks?: Img[] })[]; footnote?: string }
     /** videos (rutas desde assets/) */
     videos?: { eyebrow: string; h: [string, string]; text?: string; items: { src: string; poster: string; kicker: string; title: string; meta: string; portrait?: boolean }[] }
-    place: { eyebrow: string; h: [string, string]; img: string; imgAlt: string; imgPosition?: string; note: [string, string]; credit?: string }
+    place: { eyebrow: string; h: [string, string]; logo?: Img; img: string; imgAlt: string; imgPosition?: string; note: [string, string]; credit?: string }
     tickets: { eyebrow: string; h: [string, string]; sub: string }
     faq: [string, string][]
   }
@@ -204,6 +204,7 @@ export const JB_NY_2027: RealEvent = {
     navLabel: 'Año nuevo / Groove',
     intro: {
       eyebrow: '01 / Año nuevo en Groove', h: ['Volvemos a empezar', 'el año juntos.'],
+      marks: [{ src: 'logos/fiestas/psychedelic-temple.png', w: 467, h: 129, alt: 'Psychedelic Temple' }, { src: 'logos/marcas/happy-new-year.png', w: 562, h: 193, alt: 'Happy New Year' }],
       body: [
         'Una noche de clásicos del psy muy esperada por todos. Después del brindis, la pista de Groove abre para arrancar juntos la primera noche del año.',
         'Javier Bússola de principio a fin: Himnos del Psytrance, con el Boiler al lado de la cabina.',
@@ -217,11 +218,11 @@ export const JB_NY_2027: RealEvent = {
     artists: {
       eyebrow: '02 / El mejor psytrance del mundo', h: ['Open', 'to close.'],
       cards: [
-        { kind: 'photo', img: 'events/jb-ny-2027/fondo.webp', alt: 'Javier Bússola en cabina con la pista llena', title: ['Javier', 'Bússola'], eyebrow: 'Himnos del Psytrance · Boiler Psy' },
+        { kind: 'photo', img: 'events/jb-ny-2027/fondo.webp', alt: 'Javier Bússola en cabina con la pista llena', title: ['Javier', 'Bússola'], eyebrow: 'Open to close', logo: { src: 'logos/artistas/javier-bussola.png', w: 1134, h: 361, alt: 'Javier Bússola' }, marks: [{ src: 'logos/marcas/himnos-del-psytrance.png', w: 1080, h: 122, alt: 'Himnos del Psytrance' }, { src: 'logos/marcas/boiler-psy.png', w: 505, h: 56, alt: 'Boiler Psy' }] },
       ],
     },
     videos: {
-      eyebrow: 'Así se vive', h: ['Una noche', 'open to close.'],
+      eyebrow: 'Videos', h: ['Así', 'se vive.'],
       text: 'Javier Bússola solo en cabina de principio a fin, recorriendo los himnos que hicieron grande al psytrance.',
       items: [
         { src: 'web/javi-pano.mp4', poster: 'javi.jpg', kicker: 'Retrato en movimiento', title: 'Javier Bússola', meta: 'Vertical · tocá para reproducir', portrait: true },
@@ -229,7 +230,7 @@ export const JB_NY_2027: RealEvent = {
         { src: 'web/javi-pista.mp4', poster: 'events/jb-ny-2027/fondo.webp', kicker: 'Registro de pista', title: 'La noche', meta: 'Horizontal · tocá para reproducir' },
       ],
     },
-    place: { eyebrow: '03 / El punto de encuentro', h: ['Groove', 'Palermo.'], img: 'events/jb-ny-2027/fondo.webp', imgAlt: 'La pista de Groove con luces rojas', imgPosition: '35% 20%', note: ['Brindá donde quieras.', 'Después, nos vemos en la pista.'] },
+    place: { eyebrow: '03 / El punto de encuentro', h: ['Groove', 'Palermo.'], logo: { src: 'logos/venues/groove.png', w: 356, h: 244, alt: 'Groove · Av. Santa Fe 4389, CABA' }, img: 'events/jb-ny-2027/fondo.webp', imgAlt: 'La pista de Groove con luces rojas', imgPosition: '35% 20%', note: ['Brindá donde quieras.', 'Después, nos vemos en la pista.'] },
     tickets: { eyebrow: '04 / Primera tanda a la venta', h: ['Arrancá el año', 'en la pista.'], sub: '31 de diciembre · Groove · open 01:30' },
     faq: [
       ['¿Cuándo es?', 'La noche del 31 de diciembre, después del brindis. Abre a la 1:30 AM del 1° de enero.'],

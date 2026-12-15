@@ -76,3 +76,13 @@
 .evl-video-grid .bg-acc { background:var(--ev); }
 .evl-video-grid .text-acc { color:var(--ev-soft); }
 @media(max-width:700px) { .evl-video-grid { grid-template-columns:1fr 1fr; } .evl-video-grid .is-wide { grid-column:1/-1; } }
+
+/* logos de la fecha dentro de la landing */
+.evl-marks { display:flex; align-items:center; gap:24px; margin-bottom:26px; }
+.evl-marks img { height:auto; width:auto; max-height:64px; max-width:46%; }
+.evl-artist-logo img { display:block; width:min(560px,82%); height:auto; filter:drop-shadow(0 4px 18px rgb(0 0 0 / .5)); }
+.evl-card-marks { display:flex; flex-wrap:wrap; align-items:center; gap:18px 26px; margin-top:16px; }
+.evl-card-marks img { height:auto; width:auto; max-height:34px; max-width:70%; }
+.evl-card-marks img:last-child { max-height:22px; }
+.evl-place-logo { display:block; width:150px; height:auto; margin-bottom:22px; opacity:.92; }
+@media(max-width:600px) { .evl-marks { gap:16px; } .evl-marks img { max-height:48px; } .evl-card-marks img { max-height:24px; } .evl-card-marks img:last-child { max-height:16px; } .evl-place-logo { width:120px; } }

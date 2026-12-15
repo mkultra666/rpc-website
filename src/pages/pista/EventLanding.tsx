@@ -74,7 +74,7 @@ export default function EventLanding({ event: e }: { event: RealEvent }) {
       </nav>
 
       <section id="experiencia" className="evl-section evl-intro">
-        <div><span className="evl-eyebrow">{L.intro.eyebrow}</span><h2>{L.intro.h[0]}<br /><em>{L.intro.h[1]}</em></h2></div>
+        <div>{L.intro.marks && <div className="evl-marks">{L.intro.marks.map((m) => <img key={m.src} src={f(m.src)} alt={m.alt} width={m.w} height={m.h} loading="lazy" />)}</div>}<span className="evl-eyebrow">{L.intro.eyebrow}</span><h2>{L.intro.h[0]}<br /><em>{L.intro.h[1]}</em></h2></div>
         <div className="evl-intro-copy">{L.intro.body.map((p) => <p key={p}>{p}</p>)}<button onClick={() => setFlyerOpen(true)} className="evl-text-link">Ver flyer oficial <ArrowUpRight size={16} /></button></div>
         <div className="evl-facts">
           {L.facts.map((x) => { const I = ICONS[x.icon]; return <div key={x.label}><I /><span>{x.label}</span><strong>{x.value}</strong></div> })}
@@ -94,7 +94,7 @@ export default function EventLanding({ event: e }: { event: RealEvent }) {
             ) : (
               <article key={c.alt} className="evl-javi-card">
                 <img className="evl-javi-photo" src={asset(c.img)} alt={c.alt} loading="lazy" />
-                <div className="evl-artist-caption"><span className="evl-eyebrow">{c.eyebrow}</span><h3>{c.title[0]}<br />{c.title[1]}</h3></div>
+                <div className="evl-artist-caption"><span className="evl-eyebrow">{c.eyebrow}</span>{c.logo ? <h3 className="evl-artist-logo"><img src={f(c.logo.src)} alt={c.logo.alt} width={c.logo.w} height={c.logo.h} loading="lazy" /></h3> : <h3>{c.title[0]}<br />{c.title[1]}</h3>}{c.marks && <div className="evl-card-marks">{c.marks.map((m) => <img key={m.src} src={f(m.src)} alt={m.alt} width={m.w} height={m.h} loading="lazy" />)}</div>}</div>
               </article>
             ))}
         </div>
@@ -112,7 +112,7 @@ export default function EventLanding({ event: e }: { event: RealEvent }) {
 
       <section id="lugar" className="evl-place">
         <img src={f(L.place.img)} alt={L.place.imgAlt} loading="lazy" style={L.place.imgPosition ? { objectPosition: L.place.imgPosition } : undefined} />
-        <div className="evl-place-content"><span className="evl-eyebrow">{L.place.eyebrow}</span><h2>{L.place.h[0]}<br /><em>{L.place.h[1]}</em></h2><p>{e.address}</p><p className="evl-place-note">{L.place.note[0]}<br />{L.place.note[1]}</p><Btn href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.mapsQuery)}`} size="lg" icon={<MapPin size={16} />}>Cómo llegar</Btn></div>
+        <div className="evl-place-content">{L.place.logo && <img className="evl-place-logo" src={f(L.place.logo.src)} alt={L.place.logo.alt} width={L.place.logo.w} height={L.place.logo.h} loading="lazy" />}<span className="evl-eyebrow">{L.place.eyebrow}</span><h2>{L.place.h[0]}<br /><em>{L.place.h[1]}</em></h2><p>{e.address}</p><p className="evl-place-note">{L.place.note[0]}<br />{L.place.note[1]}</p><Btn href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.mapsQuery)}`} size="lg" icon={<MapPin size={16} />}>Cómo llegar</Btn></div>
         {L.place.credit && <span className="evl-place-credit">{L.place.credit}</span>}
       </section>
 
