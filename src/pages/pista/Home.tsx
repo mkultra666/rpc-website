@@ -1,119 +1,17 @@
-import { useRef } from 'react'
 import { Link } from 'react-router'
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight, Ticket } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { ArrowRight } from 'lucide-react'
 import { brandBySlug } from '../../data/brands'
 import type { RpcEvent } from '../../data/events'
 import { BrandScope } from '../../components/brand'
-import { Btn } from '../../components/ui'
-import { Countdown } from '../../components/widgets'
-import { StoreBadges } from '../../components/StoreBadges'
+import GetOutHero from '../../components/GetOutHero'
 import { AppSection } from './LaApp'
 import { asset } from '../../lib/assets'
-import { longDate, money, num } from '../../lib/format'
-import { activeTier, fromPrice, nextEvent, upcoming, useEventTiers } from '../../store/demo'
+import { money } from '../../lib/format'
+import { fromPrice, upcoming, useEventTiers } from '../../store/demo'
 
 const MES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC']
 const easeOut = [0.16, 1, 0.3, 1] as const
-
-// ---------- 1. hero: Rave Parties Corp + la próxima fecha ----------
-
-/** Cabeza del alien en alta: el mismo alien cromado del menú, recortado de RPC.png (1000×800; cabeza en x 165–456, y 188–587). */
-function Alien({ className = '' }: { className?: string }) {
-  return (
-    <div className={`relative aspect-[292/400] overflow-hidden ${className}`} aria-hidden>
-      <img src={asset('RPC.png')} alt="" className="absolute" style={{ top: '-47%', left: '-56.5%', width: '342.5%', maxWidth: 'none' }} />
-    </div>
-  )
-}
-
-function NextCard({ event }: { event: RpcEvent }) {
-  const tiers = useEventTiers(event.id)
-  const b = brandBySlug(event.brand)
-  const d = new Date(event.date)
-  const t = activeTier(tiers)
-  const left = t ? t.stock - t.sold : 0
-  const from = fromPrice(tiers)
-  return (
-    <BrandScope brand={event.brand}>
-      <div className="relative" data-tour="hero-cta">
-        <div className="absolute -inset-6 -z-10 bg-[rgba(var(--acc-rgb),.28)] blur-3xl" />
-        <div className="border border-line-2 bg-ink-2/85 backdrop-blur-xl">
-          <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
-            <span className="label flex items-center gap-2 text-[10px]! text-acc"><span className="pulse-dot" /> Próxima fecha</span>
-            <span className="label text-[9.5px]! text-muted">{b.short}</span>
-          </div>
-          <Link to={`/evento/${event.id}`} className="group block overflow-hidden" aria-label={`Ver ${event.name}`}>
-            <img src={asset(event.art!)} alt={`Flyer de ${event.name}`} className="block aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
-          </Link>
-          <div className="space-y-4 p-4">
-            <div>
-              <div className="text-2xl leading-none font-black uppercase tracking-tight">{event.name}</div>
-              <div className="mono mt-1.5 text-[11px] text-muted first-letter:uppercase">{longDate(d).replace(/ de \d{4}$/, '')} · {event.hours} · {event.venue}</div>
-            </div>
-            <Countdown target={d} small />
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <Btn to={`/evento/${event.id}`} icon={<Ticket size={14} />}>Comprar entradas</Btn>
-              <span className="mono text-[11px] text-muted">{from !== Infinity && <>desde <b className="text-paper">{money(from)}</b></>}{t && left <= 60 && <><br /><span className="text-warn">quedan {num(left)} {t.name}</span></>}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </BrandScope>
-  )
-}
-
-function Hero({ event }: { event: RpcEvent }) {
-  const ref = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], [0, 90])
-  return (
-    <section ref={ref} className="relative isolate overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_25%_40%,rgba(22,139,255,.22),transparent_55%)]" />
-      <div className="mx-auto grid min-h-[calc(100svh-64px)] max-w-[1400px] items-center gap-12 px-[clamp(16px,4vw,56px)] py-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,.65fr)] lg:gap-14">
-        <div>
-          <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="flex flex-wrap items-center gap-3">
-            <span className="label border border-lime bg-lime px-2.5 py-1 text-[10px]! font-bold text-ink">Temporada 2027</span>
-            <span className="eyebrow text-acc2!">Since 1996 · +30 años en la escena</span>
-          </motion.div>
-          <div className="mt-5 flex items-center gap-[clamp(14px,2.4vw,36px)]">
-            <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, ease: easeOut }} style={{ y }} className="shrink-0">
-              <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}>
-                <Alien className="w-[clamp(76px,11vw,180px)] drop-shadow-[0_0_50px_rgba(22,139,255,.65)]" />
-              </motion.div>
-            </motion.div>
-            <motion.h1 initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.9, delay: 0.15, ease: easeOut }}
-              className="display text-[clamp(44px,7vw,116px)] [text-shadow:0_0_60px_rgba(22,139,255,.3)]">
-              Rave<br />Parties<br /><span className="chrome-text">Corp</span>
-            </motion.h1>
-          </div>
-          <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.7, ease: easeOut }} className="mt-7 text-[clamp(20px,2.1vw,28px)] font-black uppercase tracking-tight">
-            No venimos del pasado. <span className="text-acc">Nos adelantamos al futuro.</span>
-          </motion.p>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55 }} className="mt-4 max-w-[52ch] text-[#C2D2E2]">
-            Treinta años de cultura electrónica en Buenos Aires. Diferentes sonidos, escenarios y experiencias. Del open air a las noches de club, siempre explorando nuevas formas de vivir la música.
-          </motion.p>
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.62, duration: 0.7, ease: easeOut }}
-            className="mt-6 max-w-[58ch] border-l-2 border-lime bg-lime/[.06] py-3 pr-4 pl-4">
-            <div className="text-[clamp(18px,1.8vw,24px)] leading-tight font-black uppercase tracking-tight">2027 va a ser <span className="text-lime">un año enorme</span> para RPC.</div>
-            <p className="mt-1 text-sm text-[#C2D2E2]">Más fechas, más artistas internacionales, nuevas propuestas y la app de RPC en tu celu. Lo que viene, se vive acá primero.</p>
-          </motion.div>
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }} className="mt-8 flex flex-wrap gap-3">
-            <Btn to="/agenda" size="lg">Ver la agenda</Btn>
-          </motion.div>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.85 }} className="mt-8 border-t border-line pt-6">
-            <div className="label mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px]!"><span className="text-lime">Bajate la app de RPC</span><span className="text-muted">Preventas exclusivas · happy hours · sin service charge · sorteos en la fiesta</span></div>
-            <StoreBadges size="sm" />
-          </motion.div>
-        </div>
-
-        <motion.div className="mx-auto w-full max-w-[360px]" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.25, ease: easeOut }}>
-          <NextCard event={event} />
-        </motion.div>
-      </div>
-    </section>
-  )
-}
 
 // ---------- 2. cinta con todas las fechas ----------
 
@@ -165,12 +63,10 @@ function DateCard({ event, i }: { event: RpcEvent; i: number }) {
 // ---------- landing ----------
 
 export default function Home() {
-  const next = nextEvent()
   const all = upcoming()
-  const rest = all.filter((e) => e.id !== next.id)
   return (
     <div>
-      <Hero event={next} />
+      <GetOutHero />
       <Ticker events={all} />
 
       <section className="mx-auto mt-24 max-w-[1400px] px-[clamp(16px,4vw,56px)]">
@@ -178,8 +74,8 @@ export default function Home() {
           <h2 className="display text-[clamp(40px,6vw,84px)]">Lo que viene</h2>
           <Link to="/agenda" className="label flex items-center gap-1.5 text-muted hover:text-paper">Agenda completa <ArrowRight size={13} /></Link>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {rest.map((e, i) => <DateCard key={e.id} event={e} i={i} />)}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {all.map((e, i) => <DateCard key={e.id} event={e} i={i} />)}
         </div>
       </section>
 
