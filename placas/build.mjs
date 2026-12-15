@@ -277,7 +277,7 @@ const WEB = [
   () => [two([
     tag('Nueva web', C.lime, true),
     title('RPC tiene', 'casa nueva.', 104, C.blue),
-    body('Fechas, entradas, RRPP, videos y la Radio RPC. Todo en un solo lugar.'),
+    body('Todas las fechas, las entradas y lo nuevo de RPC antes que nadie. En un solo lugar.'),
     domainPill(38),
   ], phone('home-getout.jpg', 360))],
   // 2 · tickets
@@ -308,18 +308,19 @@ const WEB = [
     body('Sets completos de ediciones anteriores, en video, dentro de la landing de Get Out.'),
     mono('20 & 21 FEB · Estancia Shibumi', { color: C.warn, fontSize: 22 }),
   ], phone('landing-go-videos.jpg', 360))],
-  // 6 · Radio RPC
+  // 6 · enterate primero
   () => [two([
-    tag('Radio RPC · 24 h', C.blue, true),
-    title('La radio', 'de RPC.', 104, C.blue),
-    body('Sonando las 24 horas: el archivo histórico de sets de Javier Bússola, en modo random.'),
-    box({ flexDirection: 'column', gap: 16 }, check('+30 años de música', C.blue), check('BAT, Magic, Groove y más', C.blue), check('Suena mientras navegás', C.blue)),
-  ], phone('radio.jpg', 360))],
-  // 7 · RPC HQ
+    tag('Antes que nadie', C.lime, true),
+    title('Enterate', 'primero.', 90, C.lime),
+    body('Cada fecha nueva se publica en la web con su landing: lineup, precios y RRPP, el mismo día que se anuncia.'),
+    box({ flexDirection: 'column', gap: 16 }, check('Cada fecha, en el menú'), check('Precios y tandas al día'), check('@ravepartiescorp, siempre')),
+  ], phone('menu.jpg', 360), 'rgba(157,255,0,.22)')],
+  // 7 · conocenos (RPC HQ)
   () => [two([
-    tag('RPC HQ', C.lime),
-    title('RPC', 'HQ.', 150, C.lime),
-    body('Sets en video, docus y series del canal de YouTube de RPC. Sets y fotos: muy pronto.'),
+    tag('RPC HQ', C.blue),
+    title('Conocenos', 'más.', 80, C.blue),
+    body('Sets completos, docus y series en video. +30 años en la escena, desde adentro.'),
+    check('Del canal de YouTube de RPC', C.blue),
   ], phone('hq-videos.jpg', 360))],
   // 8 · la app: en vivo, quién está en la cabina
   () => [two([
@@ -344,7 +345,7 @@ const WEB = [
       alien(220),
       title('Guardala en', 'favoritos.', 100, C.blue, { justifyContent: 'center' }),
       domainPill(52, 'center'),
-      box({ gap: 14, flexWrap: 'wrap', justifyContent: 'center', width: 900 }, ...['Tickets', 'RRPP', 'Radio RPC', 'RPC HQ'].map((t) => box({ border: `2px solid ${C.line}`, padding: '10px 18px' }, mono(t, { color: C.paper, fontSize: 20 })))),
+      box({ gap: 14, flexWrap: 'wrap', justifyContent: 'center', width: 900 }, ...['Fechas', 'Tickets', 'RRPP', 'RPC HQ'].map((t) => box({ border: `2px solid ${C.line}`, padding: '10px 18px' }, mono(t, { color: C.paper, fontSize: 20 })))),
       text({ fontFamily: 'Display', fontWeight: 700, fontSize: 34, color: C.paper, textAlign: 'center' }, 'No venimos del pasado, nos adelantamos al futuro.'),
       mono('+30 años en la escena · Since 1996', { color: C.lime, fontSize: 20 })),
   ],
