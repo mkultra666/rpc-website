@@ -107,7 +107,7 @@ export default function GetOut2027() {
       </section>
 
       <section id="entradas" className="go-section go-tickets">
-        <div><span className="go-eyebrow">04 / Tu próxima salida</span><h2>La pista<br /><em>te espera.</em></h2><p>20 & 21 de febrero · Estancia Shibumi</p></div>
+        <div><span className="go-eyebrow">04 / Tu próxima salida</span><h2>Vení a vivir<br /><em>Get Out<br />of the City.</em></h2><p>20 & 21 de febrero · Estancia Shibumi</p></div>
         <div className="go-ticket-box"><Ticket size={32} /><h3>Entradas en CentralTicket</h3><p>Elegí tu entrada y completá la compra en la ticketera oficial del evento.</p><Btn href={event.tickets} size="lg" icon={<ArrowUpRight size={17} />}>Comprar entradas</Btn><span>Precios, tandas y disponibilidad actualizados en CentralTicket. ¿Sin service charge? <a href="#rrpp" onClick={(e) => { e.preventDefault(); document.getElementById('rrpp')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}>Comprale a un RRPP ↓</a></span></div>
       </section>
 
