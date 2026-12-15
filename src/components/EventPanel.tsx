@@ -80,7 +80,7 @@ function PriceList({ event, tiers }: { event: RpcEvent; tiers: Tier[] }) {
     <div className="border-t border-line p-5 md:p-7">
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
         <span className="eyebrow">Entradas</span>
-        <span className="mono text-[10.5px] text-muted">{ext ? 'Venta oficial en CentralTicket · con los RRPP, sin service charge' : 'Sin service charge comprando en la app de RPC'}</span>
+        <span className="mono text-[10.5px] text-muted">{ext ? `Venta oficial en ${event.ticketsVendor ?? 'la ticketera'} · con los RRPP, sin service charge` : 'Sin service charge comprando en la app de RPC'}</span>
       </div>
       <ul className="divide-y divide-line border-y border-line">
         {rows.map((t) => {

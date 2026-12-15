@@ -34,7 +34,7 @@ function ensurePrize() {
 }
 
 export const PUBLIC_STEPS: Step[] = [
-  { to: '/', title: 'La portada', text: 'Get Out of the City 2027: Blazy es el primer artista confirmado. Entrá a la landing para ver artistas, ubicación y comprar tu entrada en CentralTicket. Abajo, la agenda de RPC.', focus: 'hero-cta' },
+  { to: '/', title: 'La portada', text: 'Las fechas reales pasan en el hero: año nuevo con Javier Bússola en Groove y Get Out of the City con Blazy. Cada una tiene su landing con precios, RRPP y compra. Abajo, la agenda de RPC.', focus: 'hero-cta' },
   { to: '/app', title: 'La app de RPC', text: 'La estrella: comprar entradas, preventas exclusivas, cero service charge, sorteos en plena fiesta y happy hours, como este: 20% OFF en Infected Mushroom por 3 horas, solo en la app.', focus: 'happy-hour' },
   { to: '/evento/infected-ago26', title: 'La fecha', text: 'Tandas en vivo: el stock baja solo con cada compra y la siguiente tanda abre cuando se agota la anterior.', focus: 'tiers' },
   { to: '/checkout/infected-ago26?tier=gral-1&qty=2', title: 'La compra', text: 'Dos pasos. Entradas a nombre de cada uno y el QR de cada amigo por WhatsApp.' },

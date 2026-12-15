@@ -4,7 +4,8 @@ import { ArrowRight } from 'lucide-react'
 import { brandBySlug } from '../../data/brands'
 import type { RpcEvent } from '../../data/events'
 import { BrandScope } from '../../components/brand'
-import GetOutHero from '../../components/GetOutHero'
+import { HeroSlider } from '../../components/EventHero'
+import { REAL_EVENTS } from '../../data/realEvents'
 import { AppSection } from './LaApp'
 import { asset } from '../../lib/assets'
 import { money } from '../../lib/format'
@@ -23,7 +24,7 @@ function Ticker({ events }: { events: RpcEvent[] }) {
   })
   const row = [...items, ...items, ...items]
   return (
-    <div className="marquee -rotate-1 border-y border-ink bg-lime py-3 text-ink" aria-label="Próximas fechas">
+    <div className="marquee -rotate-1 border-y border-ink bg-orange py-3 text-ink" aria-label="Próximas fechas">
       <div>{[0, 1].map((k) => <span key={k} className="flex">{row.map((t, i) => <span key={k + '-' + i} className="label px-6 text-[12px]! font-bold">{t} <span className="pl-6">✦</span></span>)}</span>)}</div>
     </div>
   )
@@ -70,7 +71,7 @@ export default function Home() {
   const all = upcoming()
   return (
     <div>
-      <GetOutHero />
+      <HeroSlider events={REAL_EVENTS} />
       <Ticker events={all} />
 
       <section className="mx-auto mt-24 max-w-[1400px] px-[clamp(16px,4vw,56px)]">
@@ -78,7 +79,7 @@ export default function Home() {
           <h2 className="display text-[clamp(40px,6vw,84px)]">Lo que viene</h2>
           <Link to="/agenda" className="label flex items-center gap-1.5 text-muted hover:text-paper">Agenda completa <ArrowRight size={13} /></Link>
         </div>
-        <div className={`grid gap-4 sm:grid-cols-2 ${all.length === 5 ? 'lg:grid-cols-3 xl:grid-cols-5' : 'lg:grid-cols-4'}`}>
+        <div className={`grid gap-4 sm:grid-cols-2 ${all.length === 5 ? 'lg:grid-cols-3 xl:grid-cols-5' : all.length % 3 === 0 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
           {all.map((e, i) => <DateCard key={e.id} event={e} i={i} />)}
         </div>
       </section>

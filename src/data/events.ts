@@ -128,6 +128,7 @@ export interface RpcEvent {
   real?: boolean
   /** venta en una ticketera externa: los botones de compra llevan acá */
   ticketsUrl?: string
+  ticketsVendor?: string
   /** adicionales que se venden con la fecha (estacionamiento, etc.) */
   addOns?: { id: string; name: string; price: number; desc?: string }[]
 }
@@ -135,7 +136,7 @@ export interface RpcEvent {
 const GROOVE = { venue: 'Groove', addr: 'Av. Santa Fe 4389, CABA', mapsQuery: 'Groove Av. Santa Fe 4389 Buenos Aires' }
 const UNICLUB = { venue: 'Uniclub', addr: 'Guardia Vieja 3360, CABA', mapsQuery: 'Uniclub Guardia Vieja 3360 Buenos Aires' }
 
-import { GET_OUT_2027, GET_OUT_TICKETS } from './getOut2027'
+import { REAL_EVENTS, type RealEvent } from './realEvents'
 
 type T = Omit<Tier, 'desc'> & { desc?: string }
 const tiers = (list: T[]): Tier[] => list.map((t) => ({ desc: 'Acceso general · +18', ...t }))
@@ -221,27 +222,31 @@ export const EVENTS: RpcEvent[] = [
     ]),
     prevEdition: 'past-temple-im',
   },
-  {
-    // FECHA REAL. El id es la ruta de su landing (/evento/get-out-of-the-city-2027), así todas las tarjetas llevan ahí.
-    // Precios reales de CentralTicket (ver data/getOut2027.ts); las vendidas son de ejemplo para la app del equipo.
-    id: GET_OUT_2027.route.split('/').pop()!, real: true, ticketsUrl: GET_OUT_2027.tickets, brand: 'gooc', name: 'Get Out of the City', sub: 'International Edition · Open Air',
-    date: GET_OUT_2027.startsAt, dayLabel: '20 & 21', hours: '14:00 — 08:00', venue: GET_OUT_2027.venue, addr: 'Ruta 6 km 74, San Vicente',
-    mapsQuery: '-35.0780044,-58.5667244',
-    art: 'events/get-out-2027/flyer.webp',
-    lede: 'Una jornada a puro psytrance y naturaleza, con el atardecer de San Vicente. Blazy, primer artista internacional confirmado.',
-    lineup: ['blazy', 'javier-bussola'],
-    timetable: [],
-    onSale: '2026-07-20T12:00:00-03:00', capacity: 2500,
-    tiers: tiers(GET_OUT_TICKETS.filter((t) => t.kind !== 'extra').map((t, i) => ({
-      id: t.id, name: t.name, kind: 'general' as const, phase: 0 as const, price: t.price,
-      stock: i === 0 ? 900 : 120, sold: i === 0 ? 312 : [0, 71, 70, 64, 38][i], status: 'active' as const,
-      ...('desc' in t ? { desc: t.desc } : {}),
-    }))),
-    addOns: GET_OUT_TICKETS.filter((t) => t.kind === 'extra'),
-    prevEdition: 'past-gooc-25',
-    note: 'Venta en CentralTicket o con los RRPP oficiales, sin service charge.',
-  },
 ]
+
+/** Una fecha real (data/realEvents.ts) como fecha del sistema. Precios reales; las vendidas son de ejemplo para la app del equipo. */
+function fromReal(r: RealEvent, k: number): RpcEvent {
+  const sellable = r.tickets.filter((t) => t.kind !== 'extra')
+  return {
+    id: r.id, real: true, ticketsUrl: r.ticketsUrl, ticketsVendor: r.ticketsVendor, brand: r.brand, name: r.name, sub: r.sub,
+    date: r.startsAt, dayLabel: r.dayLabel, hours: r.hours, venue: r.venue, addr: r.address.replace(/ · /g, ', '), mapsQuery: r.mapsQuery,
+    art: `events/${r.folder}/${r.flyer ?? 'flyer.webp'}`, lede: r.lede, lineup: r.lineup, timetable: [],
+    onSale: '2026-07-20T12:00:00-03:00', capacity: r.capacity,
+    tiers: tiers(sellable.map((t, i) => {
+      const promo = t.kind === 'promo'
+      const stock = promo ? 40 : i === 0 ? Math.round(r.capacity * 0.4) : Math.round(r.capacity * 0.08)
+      return {
+        id: t.id, name: t.name, kind: t.tier ?? 'general', phase: 1 as const, price: t.price, stock,
+        sold: Math.round(stock * [0.36, 0.52, 0.44, 0.3, 0.22, 0.18][(i + k) % 6]), status: 'active' as const,
+        ...(t.desc ? { desc: t.desc } : {}),
+      }
+    })),
+    addOns: r.tickets.filter((t) => t.kind === 'extra'),
+    prevEdition: r.prevEdition,
+    note: `Venta en ${r.ticketsVendor} o con los RRPP oficiales, sin service charge.`,
+  }
+}
+EVENTS.push(...REAL_EVENTS.map(fromReal))
 
 export const eventById = (id: string) => EVENTS.find((e) => e.id === id)
 
@@ -254,7 +259,7 @@ export const eventDate = (e: { date: string }) => new Date(e.date)
 
 /** Prefijo corto para los códigos de entrada */
 export const EVENT_CODE: Record<string, string> = {
-  'infected-ago26': 'IM', 'tr-ago26': 'TR', 'jb-sep26': 'JB', 'ace-oct26': 'ACE', 'get-out-of-the-city-2027': 'GO',
+  'infected-ago26': 'IM', 'tr-ago26': 'TR', 'jb-sep26': 'JB', 'ace-oct26': 'ACE', 'get-out-of-the-city-2027': 'GO', 'happy-new-year-2027-javier-bussola': 'NY',
 }
 
 export const MAX_PER_PURCHASE = 4

@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { MotionConfig } from 'framer-motion'
-import { Navigate, Route, Routes } from 'react-router'
+import { Navigate, Route, Routes, useParams } from 'react-router'
 import { TourButton, TourOverlay } from './tour/Tour'
 import { PUBLIC_STEPS } from './tour/steps'
 import PublicLayout from './components/layout/Public'
@@ -18,11 +18,18 @@ import { Historia } from './pages/pista/Media'
 import PrimeraVez from './pages/pista/PrimeraVez'
 import LaApp from './pages/pista/LaApp'
 import HQ from './pages/pista/HQ'
-import { GET_OUT_2027 } from './data/getOut2027'
+import { realEventById } from './data/realEvents'
 import { RadioBar } from './components/Radio'
 import { Beneficios, Billetera, Comunidad, Exclusivo, MisFotos, Pasaporte, Preferencias, TribuLayout } from './pages/tribu/Tribu'
 const Sistema = lazy(() => import('./pages/Sistema'))
-const GetOut2027 = lazy(() => import('./pages/pista/GetOut2027'))
+const EventLanding = lazy(() => import('./pages/pista/EventLanding'))
+
+/** Las fechas reales tienen landing propia; las de ejemplo, la página de fecha de la demo. */
+function EventoPage() {
+  const { id } = useParams()
+  const real = realEventById(id)
+  return real ? <EventLanding key={real.id} event={real} /> : <Evento />
+}
 
 /** Los links viejos a /backstage van a la app del equipo, que vive aparte. */
 function ToStaff() {
@@ -42,8 +49,7 @@ export default function App() {
             <Route path="agenda" element={<Agenda />} />
             <Route path="fiestas" element={<FiestasIndex />} />
             <Route path="fiesta/:slug" element={<Fiesta />} />
-            <Route path={GET_OUT_2027.route.slice(1)} element={<GetOut2027 />} />
-            <Route path="evento/:id" element={<Evento />} />
+            <Route path="evento/:id" element={<EventoPage />} />
             <Route path="checkout/:id" element={<Checkout />} />
             <Route path="reventa" element={<Reventa />} />
             <Route path="gift" element={<GiftCards />} />

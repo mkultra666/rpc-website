@@ -6,7 +6,7 @@ import { RpcLogo, Btn } from '../ui'
 import { useDemo } from '../../store/demo'
 import { StoreBadges } from '../StoreBadges'
 import { ChromeGrid, Cursor } from '../ChromeGrid'
-import { GET_OUT_2027 } from '../../data/getOut2027'
+import { realEventById } from '../../data/realEvents'
 
 const LINKS = [
   { to: '/agenda', label: 'Agenda' },
@@ -63,7 +63,7 @@ function Nav() {
 }
 
 function Footer() {
-  const isGetOut = useLocation().pathname === GET_OUT_2027.route
+  const real = realEventById(useLocation().pathname.split('/evento/')[1])
   return (
     <footer className="relative border-t border-line bg-ink/80 px-[clamp(16px,4vw,56px)] pt-12 pb-16 text-sm backdrop-blur">
       <div className="mx-auto grid max-w-[1400px] gap-10 sm:grid-cols-2 md:grid-cols-4">
@@ -100,7 +100,7 @@ function Footer() {
       </div>
       <div className="label mx-auto mt-12 flex max-w-[1400px] flex-wrap justify-between gap-3 border-t border-line pt-6 text-[9.5px]! text-muted">
         <span>© 1996 — 2027 Rave Parties Corp · +18</span>
-        <span>{isGetOut ? 'Get Out 2027 · Venta oficial en CentralTicket' : 'Demo · datos de ejemplo · V6'}</span>
+        <span>{real ? `${real.name} · Venta oficial en ${real.ticketsVendor}` : 'Demo · datos de ejemplo · V6'}</span>
       </div>
     </footer>
   )
