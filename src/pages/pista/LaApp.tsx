@@ -69,16 +69,20 @@ export function AppSection({ page = false }: { page?: boolean }) {
           <p className="mono mt-3 text-[10.5px] text-muted">iPhone y Android · gratis · llega pronto</p>
           <Notify className="mt-8" />
 
-          <div className="mt-6 grid gap-px bg-line sm:grid-cols-2 xl:grid-cols-4">
-            {APP_BENEFITS.map((b, i) => (
-              <motion.div key={b.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05, duration: 0.6, ease: easeOut }}
-                className="bg-ink/85 p-5 backdrop-blur">
-                <b.icon size={22} className="text-acc" />
-                <div className="mt-3 text-lg leading-tight font-black uppercase tracking-tight">{b.title}</div>
-                <p className="mt-1.5 text-sm text-muted">{b.text}</p>
-              </motion.div>
+          {/* entrada suave: la grilla aparece entera con un fundido lento y el contenido se enciende de a poco */}
+          <motion.div className="mt-6 grid gap-px bg-line sm:grid-cols-2 xl:grid-cols-4"
+            initial="off" whileInView="on" viewport={{ once: true, amount: 0.25 }}
+            variants={{ off: { opacity: 0 }, on: { opacity: 1, transition: { duration: 1.2, ease: 'easeOut', staggerChildren: 0.12, delayChildren: 0.25 } } }}>
+            {APP_BENEFITS.map((b) => (
+              <div key={b.title} className="bg-ink/85 p-5 backdrop-blur">
+                <motion.div variants={{ off: { opacity: 0, y: 6 }, on: { opacity: 1, y: 0, transition: { duration: 1.3, ease: [0.25, 0.1, 0.25, 1] } } }}>
+                  <b.icon size={22} className="text-acc" />
+                  <div className="mt-3 text-lg leading-tight font-black uppercase tracking-tight">{b.title}</div>
+                  <p className="mt-1.5 text-sm text-muted">{b.text}</p>
+                </motion.div>
+              </div>
             ))}
-          </div>
+          </motion.div>
         </div>
 
         <div className="mx-auto">
