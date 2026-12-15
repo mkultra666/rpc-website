@@ -29,7 +29,7 @@ function PlayMark() {
 }
 
 const soon = (store: string) => {
-  toast(`La app de RPC llega pronto a ${store}. Dejanos tu contacto y te avisamos cuando salga.`, 'info')
+  toast(`La app de RPC llega pronto a ${store}. Te vas a enterar en el Instagram @ravepartiescorp.`, 'info')
   document.getElementById('avisame')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
 }
 

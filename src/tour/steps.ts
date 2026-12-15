@@ -35,7 +35,7 @@ function ensurePrize() {
 
 export const PUBLIC_STEPS: Step[] = [
   { to: '/', title: 'La portada', text: 'Las fechas reales pasan en el hero: año nuevo con Javier Bússola en Groove y Get Out of the City con Blazy. Cada una tiene su landing con precios, RRPP y compra. Abajo, la agenda de RPC.', focus: 'hero-cta' },
-  { to: '/app', title: 'La app de RPC', text: 'Próximamente: la app de RPC. Vas a comprar entradas, tener preventas exclusivas, cero service charge, sorteos en plena fiesta y happy hours. Dejá tu contacto y te avisamos cuando salga.', focus: 'happy-hour' },
+  { to: '/app', title: 'La app de RPC', text: 'Próximamente: la app de RPC. Vas a comprar entradas, tener preventas exclusivas, cero service charge, sorteos y regalos en plena fiesta, y saber qué DJ está en la cabina. Cuándo sale, te enterás en el Instagram @ravepartiescorp.', focus: 'app-badges' },
   { to: '/agenda', title: 'La agenda', text: 'Todas las fechas, la más próxima primero. Tocá una y se despliega con todos sus precios y el botón de compra.' },
   { to: '/evento/happy-new-year-2027-javier-bussola', title: 'La landing', text: 'Cada fecha tiene la suya: lineup, cómo llegar, precios, y los RRPP oficiales para comprar sin service charge. Si no sabés a quién, Random RRPP.', focus: 'hero-cta' },
   { to: '/tribu', title: 'Ingresá a tu cuenta', text: 'Sin contraseña: link al mail, Google o código por WhatsApp. Tocá "Entrar como raver demo".', focus: 'raver-demo', prep: () => S().logoutRaver(), waitFor: () => S().raverIn },

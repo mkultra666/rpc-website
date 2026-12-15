@@ -1,12 +1,10 @@
 import { motion } from 'framer-motion'
 import { useState } from 'react'
-import { BadgePercent, BellRing, Clock, Gift, Lock, Ticket, WifiOff, Zap } from 'lucide-react'
-import { useCountdown } from '../../components/widgets'
-import { now as clock } from '../../lib/clock'
+import { BadgePercent, Bell, BellRing, Clock, Gift, Headphones, Lock, Ticket, WifiOff } from 'lucide-react'
 import { Phone } from '../../components/widgets'
 import { StoreBadges } from '../../components/StoreBadges'
-import { rootFile } from '../../lib/assets'
-import { toast } from '../../store/toast'
+import { asset, rootFile } from '../../lib/assets'
+import { IgBanner } from '../../components/Instagram'
 
 /**
  * LA APP DE RPC — PRÓXIMAMENTE. La web sale primero; esta sección vende la app que viene:
@@ -19,26 +17,26 @@ const easeOut = [0.16, 1, 0.3, 1] as const
 export const APP_BENEFITS = [
   { icon: Ticket, title: 'Tus entradas', text: 'Vas a comprar en dos toques y a tu nombre. Quedan guardadas en el celu.' },
   { icon: Lock, title: 'Preventas exclusivas', text: 'Vas a enterarte antes que nadie y comprar al mejor precio, solo en la app.' },
-  { icon: Zap, title: 'Happy hours', text: 'Ventanas cortas con descuento, solo en la app. Te va a llegar una notificación cuando arranquen.' },
+  { icon: Headphones, title: 'Quién toca ahora', text: 'Te avisamos qué DJ está en la cabina y quién sigue, para que no te pierdas a nadie.' },
   { icon: BadgePercent, title: 'Sin service charge', text: 'Comprando en la app no vas a pagar cargo por servicio. Nunca.' },
   { icon: Gift, title: 'Sorteos en plena fiesta', text: 'Solo para quienes tengan la app: cerveza, helado, remera, upgrade al Boiler. Lo vas a retirar en el puesto de merch.' },
   { icon: Clock, title: 'Set times y avisos', text: 'Los set times el día de la fecha y una noti 10 minutos antes de los que no te querés perder.' },
   { icon: WifiOff, title: 'Tu entrada sin señal', text: 'Vas a abrir la app en la puerta y entrar, aunque en el lugar no haya señal.' },
-  { icon: BellRing, title: 'Todo por notificación', text: 'Preventas, happy hours, sorteos y set times: te va a llegar al celu, aunque lo tengas en el bolsillo.' },
+  { icon: BellRing, title: 'Todo por notificación', text: 'Preventas, sorteos, regalos y quién está tocando: te va a llegar al celu, aunque lo tengas en el bolsillo.' },
 ]
 
 function LockScreen() {
   const notis = [
-    ['¡Te ganaste una cerveza!', 'Saliste sorteado/a entre los 25 fieles de RPC que están en la pista. Pasá por el puesto de merch y mostrá la app 🍺', 'ahora'],
-    ['⏰ En 10 minutos: Blazy', 'Arranca en el main stage. Acercate.', 'hace 4 min'],
-    ['⚡ Happy hour en la app', 'Comprando en las próximas 3 h tenés 20% OFF en la próxima fecha.', 'hace 12 min'],
+    ['🔥 ¡Te regalamos el Boiler!', 'Acercate con 3 amigos a la entrada del Boiler y mostrá la app: los cuatro pasan gratis.', 'ahora'],
+    ['🎧 En la cabina ahora: NAX', 'Arrancó el closing set en el main. Acercate.', 'hace 2 min'],
+    ['¡Te ganaste una cerveza!', 'Saliste sorteado/a entre los 25 fieles de RPC que están en la pista. Pasá por el puesto de merch y mostrá la app 🍺', 'hace 9 min'],
   ]
   return (
     <Phone className="shadow-[0_40px_120px_-20px_rgba(22,139,255,.5)]">
       <div className="absolute inset-0 flex flex-col bg-[radial-gradient(circle_at_50%_0%,#0f4585_0%,#061426_45%,#02040A_80%)] px-2.5 pt-12">
         <div className="text-center">
-          <div className="text-[11px] text-white/70">Sábado 20 de febrero</div>
-          <div className="text-[52px] leading-none font-semibold tracking-tight tabular-nums">21:12</div>
+          <div className="text-[11px] text-white/70">Domingo</div>
+          <div className="text-[52px] leading-none font-semibold tracking-tight tabular-nums">04:41</div>
         </div>
         <div className="mt-6 space-y-2">
           {notis.map(([t, d, w], i) => (
@@ -58,37 +56,6 @@ function LockScreen() {
   )
 }
 
-/**
- * HAPPY HOUR — ventana corta con descuento, solo comprando en la app.
- * Vista previa de cómo va a ser (no es una promo real).
- * TODO PRODUCCIÓN: los arma el equipo desde su app (fecha, % y duración) y salen por notificación.
- */
-export function HappyHour() {
-  const [end] = useState(() => clock() + 3 * 3600_000 - 60_000)
-  const c = useCountdown(new Date(end))
-  const pad = (n: number) => String(n).padStart(2, '0')
-  return (
-    <div className="relative overflow-hidden border border-lime bg-lime/[.07] p-5 shadow-[0_0_50px_-16px_rgba(157,255,0,.7)] sm:p-6" data-tour="happy-hour">
-      <div className="flex flex-wrap items-center justify-between gap-5">
-        <div className="flex items-start gap-4">
-          <span className="grid size-12 shrink-0 place-items-center bg-lime text-ink"><Zap size={24} fill="currentColor" /></span>
-          <div>
-            <div className="label text-[10px]! text-lime">Así va a ser un happy hour · solo en la app</div>
-            <div className="mt-1 text-[clamp(22px,2.6vw,32px)] leading-none font-black uppercase tracking-tight">20% OFF en la próxima fecha</div>
-            <p className="mt-1.5 text-sm text-[#C2D2E2]">Te llega la noti y tenés 3 horas para comprar con descuento desde la app.</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-4">
-          <div className="text-right">
-            <div className="eyebrow text-[9px]!">Termina en</div>
-            <div className="text-3xl leading-none font-black tabular-nums">{pad(c.h)}:{pad(c.m)}:{pad(c.s)}</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
 export function AppSection({ page = false }: { page?: boolean }) {
   return (
     <section id="app" className={`relative isolate overflow-hidden border-y border-line ${page ? '' : 'my-28'}`}>
@@ -98,12 +65,10 @@ export function AppSection({ page = false }: { page?: boolean }) {
           <span className="label flex w-fit items-center gap-2 border border-lime px-2.5 py-1 text-[10px]! text-lime"><BellRing size={12} /> La app de RPC · Próximamente</span>
           <motion.h2 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: easeOut }}
             className="display mt-5 max-w-[14ch] text-[clamp(44px,7vw,104px)]">Se viene la app <span className="chrome-text">de RPC</span></motion.h2>
-          <p className="mt-6 max-w-[52ch] text-lg text-[#C2D2E2]">Vas a poder comprar tus entradas en dos toques, enterarte primero de las preventas, aprovechar happy hours y no pagar service charge. Y en plena fiesta, sorteos que te llegan por notificación: <b className="text-paper">esa noti que te la sube.</b></p>
+          <p className="mt-6 max-w-[52ch] text-lg text-[#C2D2E2]">Vas a poder comprar tus entradas en dos toques, enterarte primero de las preventas, saber qué DJ está en la cabina y no pagar service charge. Y en plena fiesta, sorteos que te llegan por notificación: <b className="text-paper">esa noti que te la sube.</b></p>
           <div data-tour="app-badges" className="mt-8 w-fit"><StoreBadges /></div>
           <p className="mono mt-3 text-[10.5px] text-muted">iPhone y Android · gratis · llega pronto</p>
           <Notify className="mt-8" />
-
-          <div className="mt-12"><HappyHour /></div>
 
           <div className="mt-6 grid gap-px bg-line sm:grid-cols-2 xl:grid-cols-4">
             {APP_BENEFITS.map((b, i) => (
@@ -122,42 +87,63 @@ export function AppSection({ page = false }: { page?: boolean }) {
             <span className="eyebrow text-acc2!">Estás bailando y te llega…</span>
             <div className="mt-2 text-[clamp(26px,3vw,36px)] leading-none font-black uppercase tracking-tight">¡Esa noti que <span className="text-acc">te la sube!</span></div>
           </div>
-          <motion.div initial={{ opacity: 0, y: 40, rotate: 3 }} whileInView={{ opacity: 1, y: 0, rotate: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: easeOut }}>
-            <LockScreen />
-          </motion.div>
+          <div className="flex flex-col items-center gap-8 sm:flex-row sm:items-start sm:gap-6">
+            <motion.div initial={{ opacity: 0, y: 40, rotate: 3 }} whileInView={{ opacity: 1, y: 0, rotate: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: easeOut }}>
+              <LockScreen />
+            </motion.div>
+            <motion.div className="sm:mt-16" initial={{ opacity: 0, y: 60, rotate: -3 }} whileInView={{ opacity: 1, y: 0, rotate: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.15, ease: easeOut }}>
+              <LiveScreen />
+            </motion.div>
+          </div>
         </div>
       </div>
     </section>
   )
 }
 
-/** "Avisame cuando salga": deja WhatsApp o mail para el lanzamiento de la app.
- * TODO PRODUCCIÓN: guardar en la base (tabla app_waitlist) y mandar el aviso el día del lanzamiento. */
-function Notify({ className = '' }: { className?: string }) {
-  const [v, setV] = useState('')
-  const [done, setDone] = useState(() => !!localStorage.getItem('rpc-app-avisame'))
-  const ok = /\S+@\S+\.\S+/.test(v) || v.replace(/\D/g, '').length >= 8
-  const send = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!ok) return
-    localStorage.setItem('rpc-app-avisame', v)
-    setDone(true)
-    toast('¡Listo! Vas a ser de los primeros en tener la app de RPC.', 'ok')
-  }
+/** Foto del DJ en cabina. Si todavía no está assets/artistas/nax.jpg, se ve una foto de pista. */
+const NAX_PHOTO = 'artistas/nax.jpg'
+const FALLBACK_PHOTO = 'notas_magic15-2000pista.jpg'
+
+/** La app abierta en plena noche: quién está en la cabina ahora y quién sigue. */
+function LiveScreen() {
+  const [src, setSrc] = useState(asset(NAX_PHOTO))
   return (
-    <div id="avisame" className={`border border-lime/60 bg-lime/[.06] p-5 ${className}`}>
-      <div className="label text-[10px]! text-lime">Avisame cuando salga</div>
-      {done
-        ? <p className="mt-2 text-sm text-[#C2D2E2]"><b className="text-paper">Ya estás en la lista.</b> Te avisamos apenas la app de RPC esté en las tiendas, con una preventa de bienvenida.</p>
-        : (
-          <form onSubmit={send} className="mt-3 flex flex-col gap-2 sm:flex-row">
-            <label className="sr-only" htmlFor="avisame-in">Tu WhatsApp o mail</label>
-            <input id="avisame-in" value={v} onChange={(e) => setV(e.target.value)} placeholder="Tu WhatsApp o mail" autoComplete="email"
-              className="min-w-0 flex-1 border border-line-2 bg-ink px-4 py-3 text-sm outline-none focus:border-lime" />
-            <button disabled={!ok} className="label clip-cut bg-lime px-5 py-3 text-[11px]! font-bold text-ink disabled:opacity-40">Avisame</button>
-          </form>
-        )}
-      <p className="mono mt-2 text-[10px] text-muted">Los primeros en la lista van a tener una preventa de bienvenida.</p>
+    <Phone className="shadow-[0_40px_120px_-20px_rgba(157,255,0,.35)]">
+      <div className="absolute inset-0 flex flex-col bg-ink" data-tour="app-live">
+        <div className="flex items-center justify-between px-4 pt-10 pb-2">
+          <img src={rootFile('icons/icon-192.png')} alt="" className="size-6 rounded-[6px]" />
+          <span className="label flex items-center gap-1.5 text-[8.5px]! text-lime"><span className="pulse-dot" /> En vivo · Groove</span>
+        </div>
+        <div className="relative mx-3 overflow-hidden rounded-[18px]">
+          <img src={src} onError={() => setSrc(asset(FALLBACK_PHOTO))} alt="NAX en la cabina" className="aspect-[4/5] w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 p-3.5">
+            <div className="label flex items-center gap-1.5 text-[8.5px]! text-lime"><Headphones size={11} /> En la cabina ahora</div>
+            <div className="display mt-1 text-[44px] leading-[.85]">NAX</div>
+            <div className="mono mt-1.5 text-[9.5px] text-white/70">Closing set · 04:30 → 07:00</div>
+            <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/15"><div className="h-full w-[16%] rounded-full bg-lime" /></div>
+          </div>
+        </div>
+        <div className="mx-3 mt-2.5 flex items-center justify-between rounded-[14px] bg-white/8 px-3 py-2.5">
+          <div><div className="mono text-[8.5px] text-white/50">Después</div><div className="text-[12px] font-bold">Cierre · luces arriba</div></div>
+          <span className="mono text-[9px] text-white/60">07:00</span>
+        </div>
+        <div className="mx-3 mt-2 flex items-center gap-2 rounded-[14px] border border-lime/40 bg-lime/10 px-3 py-2.5">
+          <Bell size={13} className="shrink-0 text-lime" />
+          <span className="text-[10.5px] leading-snug">Te avisamos cuando cambia el DJ</span>
+        </div>
+      </div>
+    </Phone>
+  )
+}
+
+/** "¿Cuándo sale?": el lanzamiento de la app se anuncia en el Instagram de RPC. */
+function Notify({ className = '' }: { className?: string }) {
+  return (
+    <div id="avisame" className={className}>
+      <div className="label mb-2 text-[10px]! text-lime">¿Cuándo sale?</div>
+      <IgBanner text="Te vas a enterar en el Instagram de Rave Parties Corp. Seguinos y sé de los primeros en tenerla." />
     </div>
   )
 }
@@ -173,7 +159,7 @@ export default function LaApp() {
           {[
             ['Preventas', 'Cada fecha va a abrir primero en la app. Con la app te enterás antes y pagás menos.'],
             ['Sorteos de la noche', 'Durante la fiesta vamos a sortear entre los que están adentro y tienen la app. El premio se retira en el puesto de merch.'],
-            ['Happy hours', 'De golpe, por unas horas, una fecha con descuento. Te llega la noti y tenés 3 horas para aprovecharlo.'],
+            ['Regalos sorpresa', 'En plena noche te puede llegar: "Acercate con 3 amigos al Boiler, les regalamos el acceso". Solo con la app.'],
             ['Sin cargos extra', 'El precio que ves va a ser el que pagás. Sin service charge comprando desde la app.'],
           ].map(([t, d]) => (
             <div key={t} className="border border-line bg-ink-2/70 p-6"><div className="text-xl font-black uppercase tracking-tight">{t}</div><p className="mt-2 text-sm text-muted">{d}</p></div>
