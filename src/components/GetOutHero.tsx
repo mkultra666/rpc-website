@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight, CalendarDays, MapPin, Ticket } from 'lucide-react'
-import { Btn, RpcLogo } from './ui'
+import { Btn } from './ui'
 import { asset } from '../lib/assets'
 import { GET_OUT_2027 } from '../data/getOut2027'
 import './get-out-hero.css'
@@ -12,11 +12,6 @@ export default function GetOutHero({ landing = false }: { landing?: boolean }) {
   return (
     <>
       <section className="getout-hero" aria-labelledby="getout-title">
-        <div className="getout-signature">
-          <RpcLogo />
-          <p>No venimos del pasado.<br /><span>Nos adelantamos al futuro.</span></p>
-          <span className="getout-season">RPC presenta <b>Temporada 2027</b></span>
-        </div>
         <div className="getout-stage">
           <img className="getout-landscape" src={file('landscape.webp')} alt="" fetchPriority="high" />
           <div className="getout-shade" />
