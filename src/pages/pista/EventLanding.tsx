@@ -54,6 +54,21 @@ function RandomRrpp({ event, onPick }: { event: RealEvent; onPick: (i: number | 
   )
 }
 
+/** Video de fondo de una tarjeta: muteado y en loop; se carga recién cuando aparece en pantalla y se pausa al salir. */
+function BgVideo({ src, poster }: { src: string; poster: string }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  const [on, setOn] = useState(false)
+  useEffect(() => {
+    const v = ref.current
+    if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const io = new IntersectionObserver(([x]) => { if (x.isIntersecting) { setOn(true); v.play().catch(() => {}) } else v.pause() }, { threshold: 0.15 })
+    io.observe(v)
+    return () => io.disconnect()
+  }, [])
+  useEffect(() => { if (on) ref.current?.play().catch(() => {}) }, [on])
+  return <video ref={ref} className="evl-javi-photo" src={on ? asset(src) : undefined} poster={asset(poster)} muted loop playsInline preload="none" aria-hidden />
+}
+
 /** Landing de una fecha real: todo sale de data/realEvents.ts. */
 export default function EventLanding({ event: e }: { event: RealEvent }) {
   const [flyerOpen, setFlyerOpen] = useState(false)
@@ -93,7 +108,7 @@ export default function EventLanding({ event: e }: { event: RealEvent }) {
               </article>
             ) : (
               <article key={c.alt} className="evl-javi-card">
-                <img className="evl-javi-photo" src={asset(c.img)} alt={c.alt} loading="lazy" />
+                {c.video ? <BgVideo src={c.video} poster={c.img} /> : <img className="evl-javi-photo" src={asset(c.img)} alt={c.alt} loading="lazy" />}
                 <div className="evl-artist-caption"><span className="evl-eyebrow">{c.eyebrow}</span>{c.logo ? <h3 className="evl-artist-logo"><img src={f(c.logo.src)} alt={c.logo.alt} width={c.logo.w} height={c.logo.h} loading="lazy" /></h3> : <h3>{c.title[0]}<br />{c.title[1]}</h3>}{c.marks && <div className="evl-card-marks">{c.marks.map((m) => <img key={m.src} src={f(m.src)} alt={m.alt} width={m.w} height={m.h} loading="lazy" />)}</div>}</div>
               </article>
             ))}

@@ -86,3 +86,4 @@
 .evl-card-marks img:last-child { max-height:22px; }
 .evl-place-logo { display:block; width:150px; height:auto; margin-bottom:22px; opacity:.92; }
 @media(max-width:600px) { .evl-marks { gap:16px; } .evl-marks img { max-height:48px; } .evl-card-marks img { max-height:24px; } .evl-card-marks img:last-child { max-height:16px; } .evl-place-logo { width:120px; } }
+.evl-javi-card video.evl-javi-photo { filter:brightness(.72) saturate(1.1); }

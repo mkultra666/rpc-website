@@ -76,7 +76,7 @@ export interface RealEvent {
     navLabel: string
     intro: { eyebrow: string; h: [string, string]; body: string[]; marks?: Img[] }
     facts: { label: string; value: string; icon: 'date' | 'time' | 'place' }[]
-    artists: { eyebrow: string; h: [string, string]; note?: string; cards: ({ kind: 'cutout'; bg: string; photo: Img; logo: Img; eyebrow: string; flag?: [string, string] } | { kind: 'photo'; img: string; alt: string; title: [string, string]; eyebrow: string; logo?: Img; marks?: Img[] })[]; footnote?: string }
+    artists: { eyebrow: string; h: [string, string]; note?: string; cards: ({ kind: 'cutout'; bg: string; photo: Img; logo: Img; eyebrow: string; flag?: [string, string] } | { kind: 'photo'; img: string; alt: string; title: [string, string]; eyebrow: string; logo?: Img; marks?: Img[]; /** video de fondo (ruta desde assets/), muteado y en loop */ video?: string })[]; footnote?: string }
     /** videos (rutas desde assets/) */
     videos?: { eyebrow: string; h: [string, string]; text?: string; items: { src: string; poster: string; kicker: string; title: string; meta: string; portrait?: boolean }[] }
     place: { eyebrow: string; h: [string, string]; logo?: Img; img: string; imgAlt: string; imgPosition?: string; note: [string, string]; credit?: string }
@@ -218,7 +218,7 @@ export const JB_NY_2027: RealEvent = {
     artists: {
       eyebrow: '02 / El mejor psytrance del mundo', h: ['Open', 'to close.'],
       cards: [
-        { kind: 'photo', img: 'events/jb-ny-2027/fondo.webp', alt: 'Javier Bússola en cabina con la pista llena', title: ['Javier', 'Bússola'], eyebrow: 'Open to close', logo: { src: 'logos/artistas/javier-bussola.png', w: 1134, h: 361, alt: 'Javier Bússola' }, marks: [{ src: 'logos/marcas/himnos-del-psytrance.png', w: 1080, h: 122, alt: 'Himnos del Psytrance' }, { src: 'logos/marcas/boiler-psy.png', w: 505, h: 56, alt: 'Boiler Psy' }] },
+        { kind: 'photo', img: 'events/jb-ny-2027/fondo.webp', alt: 'Javier Bússola en cabina con la pista llena', title: ['Javier', 'Bússola'], eyebrow: 'Open to close', video: 'web/javi-pista.mp4', logo: { src: 'logos/artistas/javier-bussola.png', w: 1134, h: 361, alt: 'Javier Bússola' }, marks: [{ src: 'logos/marcas/himnos-del-psytrance.png', w: 1080, h: 122, alt: 'Himnos del Psytrance' }, { src: 'logos/marcas/boiler-psy.png', w: 505, h: 56, alt: 'Boiler Psy' }] },
       ],
     },
     videos: {
