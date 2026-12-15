@@ -89,12 +89,6 @@ export default function Home() {
 
       <AppSection />
 
-      <section className="mx-auto mb-20 max-w-[1400px] px-[clamp(16px,4vw,56px)]">
-        <Link to="/primera-vez" className="group flex items-center justify-between gap-4 border-t border-line pt-6 text-sm text-muted hover:text-paper">
-          <span>¿Nunca viniste a una fiesta de RPC? Te contamos cómo es una noche.</span>
-          <ArrowRight size={16} className="shrink-0 transition group-hover:translate-x-1" />
-        </Link>
-      </section>
     </div>
   )
 }

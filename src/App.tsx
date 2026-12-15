@@ -11,7 +11,6 @@ import Home from './pages/pista/Home'
 import Agenda from './pages/pista/Agenda'
 import Evento from './pages/pista/Evento'
 import Checkout from './pages/pista/Checkout'
-import PrimeraVez from './pages/pista/PrimeraVez'
 import LaApp from './pages/pista/LaApp'
 import HQ from './pages/pista/HQ'
 import { realEventById } from './data/realEvents'
@@ -53,7 +52,8 @@ export default function App() {
             {/* Manifiesto / Historia RPC: oculto por ahora, se agrega más adelante */}
             <Route path="historia" element={<Navigate to="/" replace />} />
             <Route path="manifiesto" element={<Navigate to="/" replace />} />
-            <Route path="primera-vez" element={<PrimeraVez />} />
+            {/* ¿Primera vez?: oculta por ahora */}
+            <Route path="primera-vez" element={<Navigate to="/" replace />} />
             <Route path="app" element={<LaApp />} />
             {/* Mi cuenta: oculta por ahora (la cuenta todavía no existe de verdad) */}
             <Route path="tribu/*" element={<Navigate to="/" replace />} />
