@@ -24,3 +24,6 @@ dist/
 *.tsbuildinfo
 *.log
 placas/node_modules/
+
+# App de RPC: vive en su propio repo (github.com/mkultra666/rpc-app)
+app-rpc/
